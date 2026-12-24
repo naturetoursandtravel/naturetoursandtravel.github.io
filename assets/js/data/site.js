@@ -15,6 +15,7 @@ window.AC = window.AC || {};
      ------------------------------------------------------------------------ */
   AC.SITE = {
     name: 'Nature Tours and Travels Paro',
+    legalName: 'Nature Tours and Travel',   // as registered on the business licence
     shortName: 'Nature Tours',
     email: 'dorjichencho463@gmail.com', // where enquiries are sent
     whatsapp: '97517604618',             // digits only, incl. country code (975 = Bhutan)

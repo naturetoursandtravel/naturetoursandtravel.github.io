@@ -58,6 +58,8 @@ for (const f of ['site', 'owner', 'photos', 'trips', 'seasons', 'festivals', 'ge
 }
 const { SITE, OWNER, PHOTOS, JOURNEYS, STYLES, FESTIVALS, GEO } = win.AC;
 const BRAND = SITE.name;
+/* Short brand for the end of page titles: Google shows about 60 characters */
+const TITLE_BRAND = `${SITE.shortName}, Paro`;
 const SITE_URL = (OWNER.site || '').replace(/\/+$/, '');
 const abs = path => (SITE_URL ? `${SITE_URL}/${path === 'index.html' ? '' : path}` : path);
 
@@ -772,13 +774,14 @@ if (exists('content/regional.mjs')) {
    The page skeleton (the same as the hand-written pages)
    ------------------------------------------------------------------------ */
 function render({ file, opts, main }) {
-  const title = opts.fullTitle || `${opts.title} · ${BRAND}`;
+  const title = opts.fullTitle || `${opts.title} · ${TITLE_BRAND}`;
   const search = opts.search || `A page on a Bhutan tour company’s website: ${opts.description} Dark pages in the style of a product site, with large photos and rounded tiles.`;
   const css = (opts.css || []).map(c => `  <link rel="stylesheet" href="assets/css/${c}.css">`).join('\n');
   const js = (opts.js || []).map(s => `<script src="assets/js/${s}.js" defer></script>`).join('\n');
   const image = opts.image && PHOTOS[opts.image] ? `assets/photos/${opts.image}-1600.webp` : 'assets/photos/og.jpg';
   const alt = [];
   if (SITE_URL) {
+    alt.push(`  <meta property="og:url" content="${abs(file)}">`);
     alt.push(`  <link rel="canonical" href="${abs(file)}">`);
     for (const [lang, href] of Object.entries(opts.alternates || {})) alt.push(`  <link rel="alternate" hreflang="${lang}" href="${abs(href)}">`);
   }
@@ -860,14 +863,17 @@ const ORG = {
   '@type': 'TravelAgency',
   '@id': ORG_ID,
   name: BRAND,
+  ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
   description: 'Private tours, treks and festival trips in Bhutan, planned and guided from Paro.',
   email: SITE.email,
   telephone: SITE.phone,
-  address: { '@type': 'PostalAddress', addressLocality: 'Paro', addressCountry: 'BT' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Paro', addressRegion: 'Paro', addressCountry: 'BT' },
+  ...(GEO.places.paro ? { geo: { '@type': 'GeoCoordinates', latitude: GEO.places.paro[1], longitude: GEO.places.paro[2] } } : {}),
+  ...(SITE.licence && !/^0+$/.test(SITE.licence) ? { identifier: { '@type': 'PropertyValue', name: 'Business licence (Department of Industry, Bhutan)', value: SITE.licence } } : {}),
   areaServed: { '@type': 'Country', name: 'Bhutan' },
   priceRange: 'Price on request'
 };
-if (SITE_URL) { ORG.url = `${SITE_URL}/`; ORG.logo = `${SITE_URL}/assets/img/favicon.svg`; ORG.image = `${SITE_URL}/assets/photos/og.jpg`; }
+if (SITE_URL) { ORG.url = `${SITE_URL}/`; ORG.logo = `${SITE_URL}/assets/img/logo-512.png`; ORG.image = `${SITE_URL}/assets/photos/og.jpg`; }
 if (sameAs.length) ORG.sameAs = sameAs;
 if (OWNER.languages && OWNER.languages.length) ORG.knowsLanguage = OWNER.languages;
 if (OWNER.founded) ORG.foundingDate = String(OWNER.founded);
@@ -957,10 +963,22 @@ function jsonld(file, html) {
   return `<!-- jsonld -->\n<script type="application/ld+json">\n${json}\n</script>\n<!-- /jsonld -->`;
 }
 
+/* Link-preview and canonical tags for the hand-written pages too (the built
+   ones get them from render): a full address for the preview photo, the
+   page's own address, and the canonical link unless the page is noindex. */
+function headTags(file, html) {
+  if (!SITE_URL) return html;
+  const ogImage = /\n[ \t]*<meta property="og:image"[^>]*>/;
+  let h = html.replace(/(<meta property="og:image" content=")(?!https?:)([^"]+)"/, (m, a, p) => `${a}${abs(p)}"`);
+  if (!/rel="canonical"/.test(h) && !/name="robots" content="noindex"/.test(h)) h = h.replace(ogImage, m => `${m}\n  <link rel="canonical" href="${abs(file)}">`);
+  if (!/property="og:url"/.test(h)) h = h.replace(ogImage, m => `${m}\n  <meta property="og:url" content="${abs(file)}">`);
+  return h;
+}
+
 const allPages = readdirSync(root).filter(f => f.endsWith('.html')).sort();
 for (const file of allPages) {
   const html = read(file);
-  let out = html;
+  let out = headTags(file, html);
   if (!/<!-- jsonld -->/.test(out)) out = out.replace('</head>', '<!-- jsonld -->\n<!-- /jsonld -->\n</head>');
   out = out.replace(/<!-- jsonld -->[\s\S]*?<!-- \/jsonld -->/, () => jsonld(file, html));
   if (out !== html || check) write(file, out);

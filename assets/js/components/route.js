@@ -45,7 +45,7 @@
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.classList.toggle('rp-small', narrow);
       svg.innerHTML = `<defs>
-          <linearGradient id="rp-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5533d" stop-opacity=".34"/><stop offset="1" stop-color="#e5533d" stop-opacity="0"/></linearGradient>
+          <linearGradient id="rp-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9542c" stop-opacity=".22"/><stop offset="1" stop-color="#d9542c" stop-opacity="0"/></linearGradient>
           <clipPath id="rp-clip"><rect x="0" y="0" width="0" height="${h}"/></clipPath>
         </defs>
         <g class="rp-grid">${grid}</g>

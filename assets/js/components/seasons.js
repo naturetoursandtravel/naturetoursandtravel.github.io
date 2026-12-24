@@ -143,7 +143,7 @@
       }).join('');
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.innerHTML = `<defs>
-          <linearGradient id="yc-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0715c" stop-opacity=".18"/><stop offset="1" stop-color="#4a9bf0" stop-opacity=".18"/></linearGradient>
+          <linearGradient id="yc-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9542c" stop-opacity=".14"/><stop offset="1" stop-color="#2f6ea8" stop-opacity=".14"/></linearGradient>
           <clipPath id="yc-clip"><rect x="0" y="0" width="0" height="${h}"/></clipPath>
         </defs>
         <g class="yc-grid">${grid}</g>

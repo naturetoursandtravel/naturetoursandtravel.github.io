@@ -775,7 +775,7 @@ if (exists('content/regional.mjs')) {
    ------------------------------------------------------------------------ */
 function render({ file, opts, main }) {
   const title = opts.fullTitle || `${opts.title} · ${TITLE_BRAND}`;
-  const search = opts.search || `A page on a Bhutan tour company’s website: ${opts.description} Dark pages in the style of a product site, with large photos and rounded tiles.`;
+  const search = opts.search || `A page on a Bhutan tour company’s website: ${opts.description} Light, warm pages on a rice-paper background, with serif headlines, large photos and rounded white cards.`;
   const css = (opts.css || []).map(c => `  <link rel="stylesheet" href="assets/css/${c}.css">`).join('\n');
   const js = (opts.js || []).map(s => `<script src="assets/js/${s}.js" defer></script>`).join('\n');
   const image = opts.image && PHOTOS[opts.image] ? `assets/photos/${opts.image}-1600.webp` : 'assets/photos/og.jpg';

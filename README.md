@@ -165,7 +165,7 @@ The site sends nothing itself. The planner, the agents' enquiry form and the sig
 
 **Notes.** Each page's numbered notes are at the bottom of `<main>` (or in `notes` in a content file's settings). The note on festival dates is pointed to by number from the scripts: `data-fest-note="2"` on `#now` (home) and `data-fest-note="3"` on `#story` (When to go).
 
-**Colours.** The whole site is dark, like the Places page: a black page, near-black tiles, grey text with white for what matters, coral (`--data`, `--link`) for chart lines, links and anything picked. The tokens are at the top of `assets/css/base.css`. Only the notes and the footer are light. The sample quote is a light sheet on purpose, like a printed quote.
+**Colours and type.** "Himalayan morning": a warm rice-paper page (`--bg`) with a faint grain, white cards with soft warm shadows, pine-ink text (`--fg`), dzong red for buttons (`--accent`), marigold for highlights and section labels (`--eyebrow`, `--sun`), and a forest-green footer. A small five-colour prayer-flag mark sits before each section label (`--flags`). Headlines are Young Serif, text is Figtree (both from Google Fonts). Photo heroes keep white text over a dark shade, and the 3D maps are a light relief map (`assets/js/three/terrain.js`). The tokens are at the top of `assets/css/base.css`.
 
 **Photos.** Each photo has a key, such as `paroAerial`, and two files in `assets/photos/`: `paroAerial-800.webp` and `paroAerial-1600.webp`. To replace one, overwrite both files and update its line in `assets/js/data/photos.js`; the photographer's name there goes into the footer credits. `og.jpg` is the picture shown when a page is shared.
 

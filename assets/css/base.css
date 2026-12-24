@@ -1,36 +1,47 @@
 /* =============================================================================
    Nature Tours and Travels Paro: base
    Every page. Design tokens, base elements, type, buttons and controls, animations.
-   The whole site is dark, in the style of the Places page: a black page,
-   near-black tiles, grey text with white for what matters, coral for lines,
-   links and anything picked. Only the footer is light (layout.css).
+   "Himalayan morning": a warm rice-paper page with a faint grain, white
+   cards, pine-ink text, dzong red for actions, marigold for highlights and
+   a five-colour prayer-flag mark beside section labels. Headlines are set in
+   Young Serif, text in Figtree. The footer is a forest-green band (layout.css);
+   photos keep white text over a dark shade.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
    Tokens
    ------------------------------------------------------------------------ */
 :root {
-  color-scheme: dark;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+  --font: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
   --font-dz: "Jomolhari", "Kailasa", "Microsoft Himalaya", "Noto Serif Tibetan", "Noto Sans Tibetan", serif;
 
-  --fg: #f5f5f7;
-  --fg-2: #a1a1a6;
-  --fg-3: #86868b;
-  --bg: #000;
-  --bg-2: #161617;            /* tiles and cards on the page */
-  --bg-3: #232326;            /* panels inside a tile */
-  --ctrl: #2c2c2e;            /* buttons and fields inside a tile */
-  --line: #424245;
-  --line-2: #2c2c2e;
+  --fg: #1c2b27;              /* pine ink */
+  --fg-2: #4a5753;
+  --fg-3: #616b67;
+  --bg: #fbf7f0;              /* rice paper */
+  --bg-2: #ffffff;            /* tiles and cards on the page */
+  --bg-3: #f5efe4;            /* panels inside a tile, photo placeholders */
+  --ctrl: #ede5d6;            /* buttons and fields inside a tile */
+  --line: #dcd2c1;
+  --line-2: #ebe3d5;
+  --ink-a: rgba(28, 43, 39, .1); /* hairlines and chart grids */
 
-  --accent: #9e2a1c;          /* the red band painted round the top of dzong walls */
-  --accent-hover: #b5321f;
-  --accent-soft: rgba(255, 156, 138, .12);
-  --link: #ff9c8a;
-  --data: #f0715c;            /* chart lines, bars and dots, and options that are picked */
-  --eyebrow: #a1a1a6;
-  --focus: #ff9c8a;
+  --accent: #b8391d;          /* the red band painted round the top of dzong walls */
+  --accent-hover: #9d2f17;
+  --accent-soft: rgba(184, 57, 29, .08);
+  --link: #a8341b;
+  --data: #d9542c;            /* chart lines, bars and dots (not for small text) */
+  --eyebrow: #96570a;         /* marigold, dark enough to read */
+  --focus: #2f6ea8;
+  --sun: #f0a63a;             /* marigold */
+  --sky: #2f6ea8;
+  --pine: #1d4337;            /* footer band */
+  --flags: linear-gradient(90deg, #2f6ea8 0 20%, #d8cfbd 20% 40%, #c8402a 40% 60%, #2e8b57 60% 80%, #f0a63a 80%);
+
+  --shadow-sm: 0 1px 2px rgba(70, 50, 20, .05), 0 6px 18px -8px rgba(70, 50, 20, .14);
+  --shadow: 0 2px 6px rgba(70, 50, 20, .05), 0 22px 44px -20px rgba(70, 50, 20, .26);
 
   /* season colours, same as AC.SEASONS in data.js */
   --s-winter: #2f7fd8;
@@ -56,8 +67,8 @@
   :root { --gutter: 40px; }
 }
 
-/* every page is dark now; .dark is kept on the sections that always were */
-.dark { background: var(--bg); color: var(--fg); }
+/* .dark is kept as a hook on sections that used to be dark; they follow the page now */
+.dark { color: var(--fg); }
 
 /* ---------------------------------------------------------------------------
    Base
@@ -71,8 +82,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + 16px);
-  /* top overscroll matches the black hero, bottom matches the light footer */
-  background: linear-gradient(#000 50%, #f5f5f7 50%);
+  /* top overscroll matches the page, bottom matches the green footer */
+  background: linear-gradient(#fbf7f0 50%, #1d4337 50%);
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -83,15 +94,28 @@ body {
   min-height: 100vh;
   font-family: var(--font);
   font-size: 17px;
-  line-height: 1.47059;
-  letter-spacing: -.022em;
+  line-height: 1.5;
+  letter-spacing: -.008em;
   color: var(--fg);
-  background: var(--bg);
+  /* a soft morning-sky glow at the top of the page */
+  background: radial-gradient(1100px 520px at 85% -120px, #dfeaee 0%, rgba(223, 234, 238, 0) 70%) no-repeat, var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 body.no-scroll { overflow: hidden; }
+/* a faint paper grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media print { body::after { display: none; } }
 
 img, svg { display: block; max-width: 100%; }
 picture { display: contents; }
@@ -105,7 +129,7 @@ sup { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .1em;
 sup a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-::selection { background: rgba(255, 156, 138, .32); }
+::selection { background: rgba(240, 166, 58, .35); }
 
 .sr-only {
   position: absolute !important;
@@ -137,17 +161,28 @@ sup a { color: inherit; }
    Type helpers
    ------------------------------------------------------------------------ */
 .eyebrow {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: -.01em;
+  letter-spacing: .01em;
   color: var(--eyebrow);
+}
+/* a small string of prayer flags before each section label */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 5px;
+  margin-right: 10px;
+  border-radius: 1px;
+  background: var(--flags);
+  vertical-align: .2em;
 }
 .section-title {
   font-size: clamp(32px, 2.4vw + 18px, 52px);
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -.03em;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -.015em;
   text-wrap: balance;
 }
 .lead {
@@ -193,11 +228,11 @@ sup a { color: inherit; }
 }
 .btn:active { scale: .97; }
 .btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.btn--primary { background: var(--accent); color: #fff; }
-.btn--primary:hover { background: var(--accent-hover); }
-/* the second button beside a red one: light, so it shows on the dark page */
-.btn--light { background: #f5f5f7; color: #1d1d1f; }
-.btn--light:hover { background: #fff; }
+.btn--primary { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 18px -10px rgba(184, 57, 29, .7); }
+.btn--primary:hover { background: var(--accent-hover); box-shadow: 0 10px 22px -10px rgba(157, 47, 23, .8); }
+/* the second button beside a red one: white with a hairline */
+.btn--light { background: #fff; color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+.btn--light:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--fg-3), var(--shadow-sm); }
 .btn--ghost { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn--ghost:hover { background: var(--accent-soft); }
 .btn--glass {
@@ -241,12 +276,13 @@ sup a { color: inherit; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(66, 66, 69, .72);
-  color: rgba(255, 255, 255, .8);
+  background: #fff;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-sm);
   cursor: pointer;
   transition: background-color .25s, color .25s, opacity .25s, scale .2s;
 }
-.round-btn:hover { background: rgba(86, 86, 90, .86); color: #fff; }
+.round-btn:hover { background: var(--fg); color: #fff; }
 .round-btn:active { scale: .94; }
 .round-btn:disabled { opacity: .42; cursor: default; }
 .round-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -265,8 +301,8 @@ sup a { color: inherit; }
 }
 .pill:hover, .chip:hover { border-color: var(--fg-3); }
 .pill:active, .chip:active { scale: .96; }
-/* picked: white, as on the segmented controls */
-.pill[aria-pressed="true"], .chip[aria-pressed="true"] { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }
+/* picked: filled with ink */
+.pill[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
 .plus {
   position: absolute;
@@ -305,7 +341,7 @@ sup a { color: inherit; }
   height: 24px;
   margin: 0 2px;
   border-radius: 50%;
-  background: #333336;
+  background: var(--fg);
   color: #fff;
   vertical-align: -5px;
 }
@@ -317,3 +353,27 @@ sup a { color: inherit; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-up { from { opacity: 0; translate: 0 10px; } }
+
+/* ---------------------------------------------------------------------------
+   Headlines in Young Serif (a single weight: never synthesised bold).
+   "html" lifts these above the page stylesheets that load later.
+   ------------------------------------------------------------------------ */
+html :is(h1, .section-title, .hero__title, .phero__title, .cta__title, .statement__title,
+  .nowcard__title, .post__title, .prose h2, .post__body h2, .band__title, .mj__title, .mx__title,
+  .quote__title, .kcard__title, .xtile__title, .btile__title, .carbon__title, .promise__big,
+  .call__title, .tday-now__title, .founder__quote, .nat__big, .pfact__big, .tile__fig, .ctile__fig,
+  .flow__fig, .stat__n, .cmp__big, .cmp__name, .pcard__title, .pager .link-chevron) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.012em;
+}
+
+/* ---------------------------------------------------------------------------
+   White cards on the paper page lift off it with a soft, warm shadow.
+   :where() keeps this at zero specificity, so a card's own shadow wins.
+   ------------------------------------------------------------------------ */
+:where(.promise, .call, .noscript, .fyear, .facts, .tile:not(.tile--photo), .tcard, .person, .cred, .review,
+  .pack__panel, .pack__always, .heights, .nat, .ctile, .flow__item, .step, .summary, .wi__item, .askcard,
+  .stat, .post__note, .pcard, .tperson, .tcheck label, .tweather, .trip-note, .meter) {
+  box-shadow: var(--shadow-sm);
+}

@@ -10,13 +10,13 @@
 /* ---------------------------------------------------------------------------
    The year
    ------------------------------------------------------------------------ */
-.year { --hi: #f0715c; --lo: #4a9bf0; --yg: 30px; padding: var(--sec-pad) 0 calc(var(--sec-pad) * .5); }
+.year { --hi: #d9542c; --lo: #2f6ea8; --yg: 30px; padding: var(--sec-pad) 0 calc(var(--sec-pad) * .5); }
 .year__now { margin-top: 16px; font-size: 17px; }
 .year__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .no-js .year__stage { display: none; }
 
 /* the month's photo, with the month and season in a frosted badge */
-.year__frame { position: relative; display: none; overflow: hidden; border-radius: var(--r-xl); background: #161617; }
+.year__frame { position: relative; display: none; overflow: hidden; border-radius: var(--r-xl); background: var(--bg-3); box-shadow: var(--shadow); }
 .year__frame img {
   position: absolute;
   inset: 0;
@@ -45,38 +45,38 @@
   font-size: 13px;
   font-weight: 600;
 }
-.year__badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #f5f5f7); transition: background-color .6s var(--ease); }
+.year__badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #fff); transition: background-color .6s var(--ease); }
 .year__badge:empty { display: none; }
 
 /* the chart: typical high (coral) and low (blue) in Thimphu, drawn up to the
    month you're reading. Its x positions come from the month links below it. */
 .year__chart { position: relative; height: 150px; }
 .year__chart svg { width: 100%; height: 100%; overflow: visible; }
-.yc-grid line { stroke: rgba(255, 255, 255, .08); stroke-width: 1; }
-.yc-grid text { fill: #6e6e73; font-size: 10px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.yc-grid line { stroke: var(--ink-a); stroke-width: 1; }
+.yc-grid text { fill: var(--fg-3); font-size: 10px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .yc-band { fill: url(#yc-band); }
-.yc-base { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yc-base { fill: none; stroke: rgba(28, 43, 39, .16); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .yc-hi, .yc-lo { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .yc-hi { stroke: var(--hi); }
 .yc-lo { stroke: var(--lo); }
-.yc-now { stroke: rgba(255, 255, 255, .3); stroke-width: 1; }
-.yc-dot { stroke: #000; stroke-width: 2; }
-.yc-dot--hi { fill: var(--hi); filter: drop-shadow(0 0 6px rgba(240, 113, 92, .7)); }
-.yc-dot--lo { fill: var(--lo); filter: drop-shadow(0 0 6px rgba(74, 155, 240, .7)); }
+.yc-now { stroke: rgba(28, 43, 39, .3); stroke-width: 1; }
+.yc-dot { stroke: var(--bg); stroke-width: 2; }
+.yc-dot--hi { fill: var(--hi); filter: drop-shadow(0 1px 4px rgba(217, 84, 44, .45)); }
+.yc-dot--lo { fill: var(--lo); filter: drop-shadow(0 1px 4px rgba(47, 110, 168, .45)); }
 .yc-val {
-  fill: #f5f5f7;
+  fill: var(--fg);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   paint-order: stroke;
-  stroke: #000;
+  stroke: var(--bg);
   stroke-width: 4px;
   stroke-linejoin: round;
 }
 .yc-hover { opacity: 0; transition: opacity .2s; pointer-events: none; }
 .yc-hover.is-on { opacity: 1; }
-.yc-hover line { stroke: rgba(255, 255, 255, .45); stroke-width: 1; }
+.yc-hover line { stroke: rgba(28, 43, 39, .4); stroke-width: 1; }
 .yc-hit { fill: transparent; cursor: pointer; }
 
 /* the reading for one month, on hover or when a month link has focus */
@@ -90,20 +90,20 @@
   min-width: 128px;
   padding: 9px 12px 10px;
   border-radius: 14px;
-  background: rgba(44, 44, 46, .9);
+  background: rgba(28, 43, 39, .94);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 30px -10px rgba(0, 0, 0, .8);
   font-size: 13px;
   line-height: 1.3;
-  color: #a1a1a6;
+  color: rgba(255, 255, 255, .72);
   pointer-events: none;
   translate: -50% calc(-100% - 10px);
 }
 .year__tip[hidden] { display: none; }
-.year__tip b { margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #f5f5f7; }
+.year__tip b { margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #fff; }
 .year__tip span { display: flex; align-items: center; gap: 7px; }
-.year__tip strong { font-size: 15px; font-weight: 600; color: #f5f5f7; font-variant-numeric: tabular-nums; }
+.year__tip strong { font-size: 15px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
 .year__tip i { flex: none; width: 12px; height: 2px; border-radius: 1px; }
 .year__tip .k-hi { background: var(--hi); }
 .year__tip .k-lo { background: var(--lo); }
@@ -119,7 +119,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: -.01em;
-  color: #86868b;
+  color: var(--fg-3);
   text-decoration: none;
   transition: color .3s var(--ease);
 }
@@ -135,8 +135,8 @@
   opacity: .32;
   transition: opacity .3s var(--ease);
 }
-.year__index a:hover, .year__index a:focus-visible { color: #f5f5f7; text-decoration: none; }
-.year__index a.is-active { color: #f5f5f7; }
+.year__index a:hover, .year__index a:focus-visible { color: var(--fg); text-decoration: none; }
+.year__index a.is-active { color: var(--fg); }
 .year__index a.is-active::before { opacity: 1; }
 .year__index .i1 { display: none; }
 
@@ -148,7 +148,7 @@
    the page's scroll-padding for the nav): just under the bar on phones, and
    about in the middle on desktop, as components/seasons.js does */
 .month { scroll-margin-top: calc(var(--stage-h, 0px) - 4px); }
-.month__img { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 22px; object-fit: cover; border-radius: var(--r-lg); background: #161617; }
+.month__img { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 22px; object-fit: cover; border-radius: var(--r-lg); background: var(--bg-3); }
 .month__name {
   display: flex;
   flex-wrap: wrap;
@@ -162,30 +162,30 @@
 }
 .month__name:focus { outline: none; }
 .month__name:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
-.month__season { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: #86868b; }
+.month__season { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--fg-3); }
 .month__season::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .month__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.month__meta span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; background: #1d1d1f; font-size: 13px; color: #d2d2d7; font-variant-numeric: tabular-nums; }
+.month__meta span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .month__meta i { width: 10px; height: 2px; border-radius: 1px; }
 .month__meta .hi i { background: var(--hi); }
 .month__meta .lo i { background: var(--lo); }
-.month__meta .is-now { background: #f5f5f7; color: #1d1d1f; font-weight: 600; }
-.month__text { margin-bottom: 22px; font-size: clamp(17px, .3vw + 16px, 19px); line-height: 1.45; color: #86868b; text-wrap: pretty; }
-.month__text strong { font-weight: 600; color: #f5f5f7; }
+.month__meta .is-now { background: var(--fg); box-shadow: none; color: var(--bg); font-weight: 600; }
+.month__text { margin-bottom: 22px; font-size: clamp(17px, .3vw + 16px, 19px); line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
+.month__text strong { font-weight: 600; color: var(--fg); }
 
 .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
-.meter { padding: 12px 14px 14px; border-radius: 16px; background: #161617; }
-.meter__label { font-size: 12px; font-weight: 600; color: #86868b; }
-.meter__val { margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: #f5f5f7; }
+.meter { padding: 12px 14px 14px; border-radius: 16px; background: var(--bg-2); }
+.meter__label { font-size: 12px; font-weight: 600; color: var(--fg-3); }
+.meter__val { margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--fg); }
 .meter__bars { display: flex; gap: 4px; margin-top: 10px; }
-.meter__bars i { flex: 1; height: 4px; border-radius: 2px; background: #2c2c2e; background: color-mix(in srgb, var(--c) 24%, #161617); }
+.meter__bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); background: color-mix(in srgb, var(--c) 18%, #fff); }
 .meter__bars i.on { background: var(--c); }
 
-.month__h { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #86868b; }
+.month__h { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
 .month__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.month__tags li { padding: 5px 12px; border: 1px solid #424245; border-radius: 99px; font-size: 13px; line-height: 1.35; color: #a1a1a6; }
+.month__tags li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.35; color: var(--fg-2); }
 .month__plan { font-size: 17px; }
-.year__note { margin-top: 40px; font-size: 13px; color: #6e6e73; }
+.year__note { margin-top: 40px; font-size: 13px; color: var(--fg-3); }
 
 /* Phones and tablets: the chart and months in a frosted bar under the nav */
 @media (max-width: 900px) {
@@ -196,10 +196,10 @@
     z-index: 3;
     margin-inline: calc(-1 * var(--gutter));
     padding: 10px var(--gutter) 2px;
-    background: rgba(0, 0, 0, .8);
+    background: rgba(251, 247, 240, .9);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    border-bottom: 1px solid var(--ink-a);
   }
   .year__chart { height: 96px; }
   .year__index a { padding: 9px 0 6px; font-size: 11px; }
@@ -257,7 +257,8 @@
   padding: clamp(22px, 2.4vw, 32px);
   overflow: hidden;
   border-radius: var(--r-xl);
-  background: #161617;
+  background: var(--bg-3);
+  box-shadow: var(--shadow);
   color: #fff;
   isolation: isolate;
 }
@@ -289,7 +290,7 @@
   text-decoration: none;
   transition: background-color .25s, color .25s, scale .2s;
 }
-.btile__months a:hover { background: #f5f5f7; color: #1d1d1f; text-decoration: none; }
+.btile__months a:hover { background: #fff; color: var(--fg); text-decoration: none; }
 .btile__months a:active { scale: .95; }
 @media (min-width: 735px) {
   .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

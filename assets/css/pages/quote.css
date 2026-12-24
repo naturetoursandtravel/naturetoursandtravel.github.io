@@ -12,9 +12,9 @@
   padding: clamp(28px, 5vw, 72px);
   overflow: hidden;
   border-radius: var(--r-xl);
-  background: #fbfbfd;
+  background: #fff;
   color: #1d1d1f;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+  box-shadow: 0 0 0 1px var(--line-2), 0 40px 90px -40px rgba(70, 50, 20, .35);
 }
 .quote__stamp {
   position: absolute;

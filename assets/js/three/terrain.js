@@ -131,6 +131,7 @@
     }`;
   const TERRAIN_FS = `
     uniform vec3 uLight;
+    uniform vec3 uBg;
     uniform float uFogNear;
     uniform float uFogFar;
     uniform vec3 uFocus;
@@ -144,23 +145,25 @@
       float diff = clamp(dot(n, uLight), 0.0, 1.0);
       float slope = 1.0 - n.y;
       float e = vElev;
-      vec3 c = mix(vec3(0.060, 0.061, 0.066), vec3(0.105, 0.118, 0.108), smoothstep(150.0, 1500.0, e));
-      c = mix(c, vec3(0.165, 0.168, 0.176), smoothstep(2900.0, 4400.0, e));
+      // a light relief map: sage valleys, green forest, bare rock, then snow
+      vec3 c = mix(vec3(0.86, 0.87, 0.76), vec3(0.64, 0.73, 0.56), smoothstep(150.0, 1800.0, e));
+      c = mix(c, vec3(0.45, 0.58, 0.45), smoothstep(1800.0, 3200.0, e));
+      c = mix(c, vec3(0.71, 0.69, 0.65), smoothstep(3400.0, 4600.0, e));
       float snowLine = 5050.0 + slope * 1300.0;
-      c = mix(c, vec3(0.74, 0.76, 0.80), smoothstep(snowLine - 350.0, snowLine + 350.0, e));
-      vec3 col = c * (0.42 + 1.18 * diff);
+      c = mix(c, vec3(0.99, 0.99, 1.0), smoothstep(snowLine - 350.0, snowLine + 350.0, e));
+      vec3 col = c * (0.6 + 0.55 * diff);
       float ce = e / 500.0;
       float w = fwidth(ce);
       float line = 1.0 - smoothstep(0.0, 1.4 * w, abs(fract(ce + 0.5) - 0.5));
-      col += vec3(line) * 0.055 * smoothstep(250.0, 700.0, e) * (1.0 - smoothstep(0.06, 0.22, w));
+      col -= vec3(line) * 0.045 * smoothstep(250.0, 700.0, e) * (1.0 - smoothstep(0.06, 0.22, w));
       if (uFocusR > 0.0) {
         float dd = distance(vWorld.xz, uFocus.xz);
-        col *= mix(1.0, 0.5, smoothstep(uFocusR, uFocusR * 2.8, dd));
+        col = mix(col, uBg, 0.55 * smoothstep(uFocusR, uFocusR * 2.8, dd));
       }
       // the edges of the data fade out: widest along the top (north), where the horizon is
       float edge = min(min(smoothstep(0.0, 0.07, vUv.x), smoothstep(0.0, 0.07, 1.0 - vUv.x)), min(smoothstep(0.0, 0.3, vUv.y), smoothstep(0.0, 0.09, 1.0 - vUv.y)));
       float fog = smoothstep(uFogNear, uFogFar, distance(vWorld, cameraPosition));
-      col = mix(col, vec3(0.0), max(fog, 1.0 - edge));
+      col = mix(col, uBg, max(fog, 1.0 - edge));
       gl_FragColor = vec4(col, 1.0);
     }`;
   const ROUTE_VS = `
@@ -290,6 +293,7 @@
     tGeo.computeVertexNormals();
     const tUni = {
       uLight: { value: new T.Vector3(-.62, .66, .42).normalize() },
+      uBg: { value: new T.Vector3(.945, .925, .886) }, // the frame's colour (#f1ece2, map3d.css)
       uFogNear: { value: 200 }, uFogFar: { value: 600 },
       uFocus: { value: new T.Vector3() }, uFocusR: { value: 0 }
     };
@@ -297,7 +301,7 @@
     scene.add(terrain);
 
     const worldAt = (lat, lon, lift = 0) => new T.Vector3(toX(lon), heightAt(lat, lon) / 1000 * EXAG + lift, toZ(lat));
-    const DATA = colour(getComputedStyle(doc.documentElement).getPropertyValue('--data').trim() || '#f0715c');
+    const DATA = colour(getComputedStyle(doc.documentElement).getPropertyValue('--data').trim() || '#d9542c');
 
     /* routes */
     const routes = {};

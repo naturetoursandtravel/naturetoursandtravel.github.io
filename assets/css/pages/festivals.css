@@ -23,7 +23,7 @@
 }
 .fyear__all:hover { border-color: var(--fg-3); }
 .fyear__all:active { scale: .96; }
-.fyear__all[aria-pressed="true"] { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }
+.fyear__all[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
 /* On a phone the strip is wider than the screen and scrolls sideways */
 .fyear__scroll { margin: 0 calc(clamp(20px, 2.4vw, 32px) * -1); padding: 0 clamp(20px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; }
@@ -34,8 +34,8 @@
 .fyear__cols { position: absolute; inset: 0; display: grid; }
 .fyear__cols span { border-left: 1px solid var(--line-2); transition: background-color .25s; }
 .fyear__cols span:first-child { border-left: 0; }
-.fyear__cols span.is-hover { background: rgba(255, 255, 255, .035); }
-.fyear__cols span.is-sel { background: rgba(240, 113, 92, .1); }
+.fyear__cols span.is-hover { background: rgba(28, 43, 39, .035); }
+.fyear__cols span.is-sel { background: rgba(217, 84, 44, .08); }
 .fyear__bars { position: relative; height: calc(var(--lanes) * 16px - 6px); }
 .fyear__mark {
   position: absolute;
@@ -48,7 +48,7 @@
   transform-origin: left center;
   transition: opacity .3s var(--ease), transform .7s var(--ease-out) calc(var(--i, 0) * 28ms), box-shadow .2s;
 }
-.fyear__mark.is-hot { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px #f5f5f7; }
+.fyear__mark.is-hot { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--fg); }
 .fyear.is-filtered .fyear__mark:not(.is-in) { opacity: .18; }
 .js .fyear:not(.is-drawn) .fyear__mark { transform: scaleX(0); }
 
@@ -62,8 +62,8 @@
   gap: 1px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: rgba(245, 245, 247, .96);
-  color: #1d1d1f;
+  background: rgba(28, 43, 39, .94);
+  color: #fff;
   font-size: 13px;
   line-height: 1.3;
   white-space: nowrap;
@@ -73,7 +73,7 @@
   transition: opacity .15s, translate .15s;
 }
 .fyear__tip b { font-weight: 600; }
-.fyear__tip span { color: #6e6e73; font-variant-numeric: tabular-nums; }
+.fyear__tip span { color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; }
 .fyear__tip.is-on { opacity: 1; translate: -50% -100%; }
 
 .fyear__months { display: grid; margin-top: 10px; }
@@ -96,10 +96,10 @@
 .fyear__months button { cursor: pointer; transition: background-color .2s, color .2s, scale .2s; }
 .fyear__months button:hover { background: var(--bg-3); }
 .fyear__months button:active { scale: .95; }
-.fyear__months button[aria-pressed="true"] { background: #f5f5f7; color: #1d1d1f; }
+.fyear__months button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .fyear__n { font-size: 12px; font-style: normal; font-weight: 600; color: var(--data); font-variant-numeric: tabular-nums; }
-.fyear__months button[aria-pressed="true"] .fyear__n { color: #b8402c; }
-.fyear__none { color: #6e6e73; font-weight: 500; }
+.fyear__months button[aria-pressed="true"] .fyear__n { color: #f5c37a; }
+.fyear__none { color: var(--fg-3); font-weight: 500; }
 .fyear__none::after { content: ""; height: 14px; } /* where the count is on the others */
 .fyear__years { display: grid; margin-top: 8px; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
 .fyear__years span { padding: 8px 0 0 2px; border-top: 1px solid var(--line); }
@@ -157,8 +157,8 @@
 .fcal__where { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--fg-3); }
 .fcal__see { display: block; color: var(--fg-2); }
 .fcal__tags { margin-top: 8px; }
-.fcal__tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: rgba(255, 214, 10, .12); color: #ffd60a; font-size: 12px; font-weight: 600; }
-.fcal__tag--fixed { background: rgba(48, 209, 88, .12); color: #30d158; }
+.fcal__tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: rgba(240, 166, 58, .18); color: #8a5d00; font-size: 12px; font-weight: 600; }
+.fcal__tag--fixed { background: rgba(46, 139, 87, .12); color: #237a4b; }
 
 @media (max-width: 599px) {
   .fcal__item { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }

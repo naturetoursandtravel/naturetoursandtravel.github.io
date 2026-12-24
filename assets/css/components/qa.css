@@ -25,10 +25,10 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f7' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 13px no-repeat;
+  background: var(--bg-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c2b27' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 13px no-repeat;
   transition: rotate .4s var(--ease-out), background-color .2s;
 }
-.qa summary:hover::after { background-color: #2c2c2e; }
+.qa summary:hover::after { background-color: var(--ctrl); }
 .qa[open] summary::after { rotate: 45deg; }
 .qa__a { padding: 0 56px 26px 0; font-size: 17px; line-height: 1.5; color: var(--fg-3); }
 .qa__a strong { color: var(--fg); }

@@ -23,7 +23,8 @@
   <meta name="description" content="Who we are: a tour company in Paro, Bhutan. Our guides, our licence, reviews from past guests, how quickly we reply, and a 15-minute call before you decide anything.">
   <meta property="og:title" content="About us · Nature Tours and Travels Paro">
   <meta property="og:description" content="Who we are: a tour company in Paro, Bhutan. Our guides, our licence, reviews from past guests, how quickly we reply, and a 15-minute call before you decide anything.">
-  <meta property="og:image" content="assets/photos/paroAerial-1600.webp">
+  <meta property="og:image" content="https://naturetoursandtravel.github.io/assets/photos/paroAerial-1600.webp">
+  <link rel="canonical" href="https://naturetoursandtravel.github.io/about.html">
   <link rel="stylesheet" href="assets/css/pages/content.css">
   <link rel="stylesheet" href="assets/css/components/owner.css">
 <!-- jsonld -->
@@ -33,7 +34,7 @@
  "@graph": [
   {
    "@type": "TravelAgency",
-   "@id": "/#organization",
+   "@id": "https://naturetoursandtravel.github.io/#organization",
    "name": "Nature Tours and Travels Paro",
    "description": "Private tours, treks and festival trips in Bhutan, planned and guided from Paro.",
    "email": "dorjichencho463@gmail.com",
@@ -47,13 +48,16 @@
     "@type": "Country",
     "name": "Bhutan"
    },
-   "priceRange": "Price on request"
+   "priceRange": "Price on request",
+   "url": "https://naturetoursandtravel.github.io/",
+   "logo": "https://naturetoursandtravel.github.io/assets/img/favicon.svg",
+   "image": "https://naturetoursandtravel.github.io/assets/photos/og.jpg"
   },
   {
    "@type": "AboutPage",
    "name": "About Nature Tours and Travels Paro",
    "mainEntity": {
-    "@id": "/#organization"
+    "@id": "https://naturetoursandtravel.github.io/#organization"
    }
   },
   {
@@ -63,13 +67,13 @@
      "@type": "ListItem",
      "position": 1,
      "name": "Home",
-     "item": "index.html"
+     "item": "https://naturetoursandtravel.github.io/"
     },
     {
      "@type": "ListItem",
      "position": 2,
      "name": "About us",
-     "item": "about.html"
+     "item": "https://naturetoursandtravel.github.io/about.html"
     }
    ]
   }

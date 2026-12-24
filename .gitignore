@@ -1,0 +1,9 @@
+# Private: the owner's ID number and personal details
+owner_details.txt
+
+# macOS
+.DS_Store
+
+# Build tools
+node_modules/
+map-work/

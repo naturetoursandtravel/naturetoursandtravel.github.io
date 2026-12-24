@@ -1,0 +1,61 @@
+<!--page
+{
+  "title": "Journal",
+  "description": "Straight answers to the questions people ask a tour company in Paro most: is Bhutan worth US$100 a day, how hard the Tiger’s Nest hike is, and how to come by road from India.",
+  "search": "The journal of a Bhutan tour company: a list of articles answering common questions, such as whether Bhutan is worth its daily fee, how hard the Tiger's Nest hike is and how to travel to Bhutan by road from India, plus short guide videos. Dark page with a misty valley photo and large rounded cards with photos.",
+  "css": ["pages/content", "pages/article", "components/owner"],
+  "js": ["components/owner-blocks"],
+  "nav": "journal.html",
+  "crumbs": [["Journal"]],
+  "image": "hazySunrise"
+}
+-->
+<!-- ============================== JOURNAL ============================== -->
+<section class="phero phero--photo" aria-labelledby="journal-title">
+  <div class="phero__media"><img src="assets/photos/hazySunrise-800.webp" srcset="assets/photos/hazySunrise-800.webp 800w, assets/photos/hazySunrise-1600.webp 1600w" sizes="100vw" alt="Morning mist over the Paro valley, with a dzong in the distance" fetchpriority="high" decoding="async"></div>
+  <div class="phero__inner wrap">
+    <p class="crumbs">Journal</p>
+    <h1 class="phero__title" id="journal-title">Questions we get asked, answered properly.</h1>
+    <p class="phero__lead">The things people ask us most before they book, written up at more length than fits in an email.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="posts-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="posts-title">Articles</h2>
+    <div class="posts">
+      <a class="pcard pcard--big" href="tigers-nest-hike.html">
+        <span class="pcard__media"><img src="assets/photos/tigerAaron-800.webp" srcset="assets/photos/tigerAaron-800.webp 800w, assets/photos/tigerAaron-1600.webp 1600w" sizes="(min-width: 900px) 60vw, 100vw" alt="Tiger’s Nest monastery on its cliff, seen from the trail" loading="lazy" decoding="async"></span>
+        <span class="pcard__body">
+          <span class="pcard__meta">Walking · 6 min read</span>
+          <span class="pcard__title">How hard is the Tiger’s Nest hike?</span>
+          <span class="pcard__text">About 500 m up and 4 to 5 hours there and back. What each part of the trail is like, how fit you need to be and how to make it easier.</span>
+        </span>
+      </a>
+      <a class="pcard" href="is-bhutan-worth-it.html">
+        <span class="pcard__media"><img src="assets/photos/autumnTerraces-800.webp" srcset="assets/photos/autumnTerraces-800.webp 800w, assets/photos/autumnTerraces-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" alt="Golden rice terraces and farmhouses on a hillside in autumn" loading="lazy" decoding="async"></span>
+        <span class="pcard__body">
+          <span class="pcard__meta">Money · 6 min read</span>
+          <span class="pcard__title">Is Bhutan worth US$100 a day?</span>
+          <span class="pcard__text">What the daily fee pays for, what it means for your trip, and who we think it isn’t worth it for.</span>
+        </span>
+      </a>
+      <a class="pcard" href="bhutan-by-road-from-india.html">
+        <span class="pcard__media"><img src="assets/photos/riverBlue-800.webp" srcset="assets/photos/riverBlue-800.webp 800w, assets/photos/riverBlue-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" alt="A clear river running through a wooded valley in the evening" loading="lazy" decoding="async"></span>
+        <span class="pcard__body">
+          <span class="pcard__meta">Getting here · 5 min read</span>
+          <span class="pcard__title">Bhutan by road from India</span>
+          <span class="pcard__text">From Bagdogra, New Jalpaiguri or Hasimara to the border at Phuentsholing, the free permit, and the long drive up to Thimphu.</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-owner-section aria-labelledby="films-title">
+  <div class="wrap">
+    <h2 class="band__title" id="films-title">Short films from our guides</h2>
+    <p class="band__text">A minute or two each: what a day on the road looks like, how to tie a gho, the walk up to Tiger’s Nest.</p>
+    <div data-owner="videos"></div>
+  </div>
+</section>

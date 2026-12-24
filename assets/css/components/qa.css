@@ -1,0 +1,43 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: questions and answers
+   <details class="qa"> lists: the FAQ page, "Good to know" on the pages for
+   each kind of traveller, and the regional pages.
+   ========================================================================== */
+.qa { border-bottom: 1px solid var(--line-2); }
+.qa:first-of-type { border-top: 1px solid var(--line-2); }
+.qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: clamp(19px, .5vw + 15px, 23px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  list-style: none;
+  cursor: pointer;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f7' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / 13px no-repeat;
+  transition: rotate .4s var(--ease-out), background-color .2s;
+}
+.qa summary:hover::after { background-color: #2c2c2e; }
+.qa[open] summary::after { rotate: 45deg; }
+.qa__a { padding: 0 56px 26px 0; font-size: 17px; line-height: 1.5; color: var(--fg-3); }
+.qa__a strong { color: var(--fg); }
+.qa__a .link-chevron { margin-left: 4px; }
+@media (max-width: 734px) {
+  .qa__a { padding-right: 0; }
+}
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .qa::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete; }
+  .qa[open]::details-content { block-size: auto; }
+}

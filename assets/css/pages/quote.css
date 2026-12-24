@@ -1,0 +1,97 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: the sample quote (sample-quote.html)
+   The quote is shown as the document guests receive: a light sheet on the
+   dark page, marked SAMPLE, with our own prices blurred.
+   ========================================================================== */
+[data-owner="sample-quote"] { max-width: 960px; margin: 0 auto 24px; }
+
+.quote {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 72px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #fbfbfd;
+  color: #1d1d1f;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.quote__stamp {
+  position: absolute;
+  top: 30px;
+  right: -52px;
+  rotate: 38deg;
+  padding: 7px 64px;
+  background: var(--data);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.quote__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; padding-bottom: 24px; border-bottom: 1px solid #d2d2d7; }
+.quote__brand { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.quote__small { margin-top: 4px; font-size: 13px; line-height: 1.45; color: #6e6e73; }
+.quote__ref { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.quote__ref dt { font-size: 12px; font-weight: 600; color: #6e6e73; }
+.quote__ref dd { margin-top: 2px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.quote__title { margin-top: 36px; font-size: clamp(26px, 1.8vw + 16px, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.quote__intro { max-width: 60ch; margin-top: 12px; font-size: 17px; line-height: 1.5; color: #424245; }
+.quote__h { margin: 44px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #6e6e73; }
+
+/* the days */
+.qday { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 20px; padding: 18px 0; border-top: 1px solid #e8e8ed; }
+.qday__n { display: grid; gap: 2px; align-content: start; }
+.qday__n strong { font-size: 15px; font-weight: 700; }
+.qday__n span { font-size: 13px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+.qday__title { font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.qday__text { margin-top: 4px; font-size: 15px; line-height: 1.5; color: #424245; }
+.qday__stay { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 10px; font-size: 14px; color: #6e6e73; }
+.qday__stay span:first-child { font-weight: 600; color: #1d1d1f; }
+.qday__stay span:first-child::after { content: " ·"; font-weight: 400; color: #86868b; }
+@media (max-width: 599px) { .qday { grid-template-columns: minmax(0, 1fr); } .qday__n { display: flex; gap: 10px; align-items: baseline; } }
+
+/* included and not */
+.quote__cols { display: grid; gap: 0 48px; }
+@media (min-width: 760px) { .quote__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qlist-inc li, .qlist-exc li { position: relative; padding: 9px 0 9px 28px; border-top: 1px solid #e8e8ed; font-size: 15px; line-height: 1.45; color: #424245; }
+.qlist-inc li::before, .qlist-exc li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 14px; border-radius: 50%; }
+.qlist-inc li::before { background: #34c759 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.2l2 2 4-4.4'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.qlist-exc li::before { background: #d2d2d7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.5 7h5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+/* the price */
+.qprice { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.qprice th, .qprice td { padding: 12px 12px 12px 0; border-bottom: 1px solid #e8e8ed; text-align: left; vertical-align: top; }
+.qprice thead th { padding-top: 0; font-size: 12px; font-weight: 600; color: #6e6e73; }
+.qprice tbody th { font-weight: 600; }
+.qprice td:nth-child(2) { color: #6e6e73; }
+.qprice td:last-child, .qprice th:last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qprice .is-gov th::after { content: "Government fee"; display: block; width: max-content; margin-top: 4px; padding: 1px 7px; border-radius: 99px; background: #e8f6ec; color: #1f7a3a; font-size: 11px; font-weight: 600; }
+.qprice tfoot th, .qprice tfoot td { padding-top: 16px; border-top: 2px solid #1d1d1f; border-bottom: 0; font-size: 17px; font-weight: 700; color: #1d1d1f; }
+.q__amt { font-weight: 600; }
+.q__amt--hidden span[aria-hidden] { display: inline-block; filter: blur(5px); user-select: none; -webkit-user-select: none; }
+.quote__pricenote { max-width: 70ch; margin-top: 14px; }
+/* on a phone the detail goes under the item, in two columns instead of three */
+.qprice__d { display: none; }
+@media (max-width: 599px) {
+  .qprice thead th:nth-child(2), .qprice td:nth-child(2) { display: none; }
+  .qprice__d { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: #6e6e73; }
+  .qprice tfoot .qprice__d { font-size: 13px; font-weight: 400; }
+  .quote__brand { max-width: calc(100% - 56px); }
+}
+
+/* terms: the owner's own text, or the draft placeholders */
+.quote__terms p { font-size: 15px; line-height: 1.5; color: #424245; }
+.quote__terms p + p { margin-top: 8px; }
+.quote .ticks { margin-top: 12px; gap: 8px; }
+.quote .ticks li { font-size: 15px; color: #424245; }
+.quote .refunds div { border-color: #e8e8ed; }
+.quote .refunds dt { color: #1d1d1f; }
+.quote .refunds dd { color: #6e6e73; }
+.quote .todo { background: #f5f5f7; border-color: #d2d2d7; }
+.quote .todo__label { color: #1d1d1f; }
+.quote .todo__hint { color: #6e6e73; }
+.quote .todo code { color: #b8402c; }
+
+.quote__foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid #d2d2d7; font-size: 15px; line-height: 1.5; color: #424245; }
+.quote__foot a { color: #b8402c; }

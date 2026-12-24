@@ -1,0 +1,312 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: layout
+   Every page. Nav, contact band, footer, notes, next-page link, toast, reduced motion.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Nav, mobile menu
+   ------------------------------------------------------------------------ */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  color: #f5f5f7;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  transition: color .45s var(--ease), border-color .45s var(--ease);
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(22, 22, 23, .8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  transition: opacity .45s var(--ease), background-color .45s var(--ease);
+}
+/* see-through at the top of the page (body.top-dark, on every page) */
+.top-dark .nav.is-top { color: #f5f5f7; border-bottom-color: transparent; }
+.top-dark .nav.is-top::before { opacity: 0; }
+.nav.menu-open { color: #f5f5f7; border-bottom-color: rgba(255, 255, 255, .08); }
+.nav.menu-open::before { opacity: 1; background: #000; }
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  width: min(var(--wrap), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+.brand__mark { width: 28px; height: 28px; flex: none; }
+/* Two-line wordmark: "Nature Tours" over "and Travels Paro" */
+.brand__text { display: grid; line-height: 1.05; letter-spacing: -.015em; }
+.brand__sub { margin-top: 2px; font-size: .74em; font-weight: 500; line-height: 1; letter-spacing: -.005em; opacity: .66; }
+.brand__flag { transform-box: fill-box; transform-origin: 50% 0; }
+.brand:hover .brand__flag { animation: flag-wave .9s var(--ease) calc(var(--f) * 70ms); }
+@keyframes flag-wave {
+  0%, 100% { transform: skewX(0); }
+  30% { transform: skewX(-12deg); }
+  65% { transform: skewX(8deg); }
+}
+
+.nav__links { display: flex; gap: clamp(18px, 2.4vw, 34px); margin-inline: auto; font-size: 13px; letter-spacing: -.01em; }
+.nav__links a { padding: 8px 0; color: inherit; opacity: .8; text-decoration: none; transition: opacity .2s; }
+.nav__links a:hover, .nav__links a[aria-current] { opacity: 1; }
+.nav__links a[aria-current] { font-weight: 600; }
+
+.nav__end { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.nav__clock { font-size: 12px; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: .72; }
+.nav__clock span { margin-right: 3px; opacity: .8; }
+
+.nav__burger {
+  position: relative;
+  display: none;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.nav__burger span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform .4s var(--ease-out);
+}
+.nav__burger span:first-child { top: 16px; }
+.nav__burger span:last-child { top: 23px; }
+.nav__burger[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: 49;
+  padding: 16px var(--gutter) 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #000;
+  color: #f5f5f7;
+}
+.mobile-menu nav { display: grid; gap: 2px; }
+.mobile-menu a {
+  padding: 8px 0;
+  color: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  animation: menu-in .5s var(--ease-out) calc(var(--i) * 35ms + 60ms) both;
+}
+.mobile-menu a.mobile-menu__cta { color: #ff9c8a; }
+/* the second list: smaller, under a line */
+.mobile-menu .mobile-menu__more { gap: 0; margin-top: 20px; padding-top: 14px; border-top: 1px solid #2c2c2e; }
+.mobile-menu .mobile-menu__more a { padding: 9px 0; font-size: 17px; font-weight: 500; letter-spacing: -.01em; color: #a1a1a6; }
+.mobile-menu .mobile-menu__more a:hover { color: #f5f5f7; }
+.mobile-menu__dz { margin-top: 32px; font-size: 14px; color: #86868b; animation: menu-in .5s var(--ease-out) .35s both; }
+.mobile-menu__dz .dz { margin-right: 6px; font-size: 18px; color: #d2d2d7; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px); } }
+
+@media (max-width: 1100px) { .nav__clock { display: none; } }
+@media (max-width: 900px) {
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
+}
+@media (min-width: 901px) { .mobile-menu { display: none !important; } }
+
+/* ---------------------------------------------------------------------------
+   Sections. The page is black all the way down, so two plain sections in a
+   row would leave a double gap: the second starts at half its usual padding.
+   Sections with a photo behind them (the hero and the contact band) keep theirs.
+   ------------------------------------------------------------------------ */
+main > section:not(.hero):not(.cta) + section:not(.cta) { padding-top: calc(var(--sec-pad) * .5); }
+
+/* ---------------------------------------------------------------------------
+   Closing call to action
+   ------------------------------------------------------------------------ */
+.cta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(90vh, 860px);
+  padding: var(--sec-pad) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+.cta__bg { position: absolute; inset: 0; z-index: -2; }
+.cta__bg img { width: 100%; height: 100%; object-fit: cover; }
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, .55) 75%), linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .5));
+}
+.cta__inner { max-width: 760px; color: #fff; }
+.cta__dz { margin-bottom: 4px; font-size: clamp(24px, 1.6vw + 14px, 34px); line-height: 1.6; color: rgba(255, 255, 255, .78); }
+.cta__title { margin-bottom: 14px; font-size: clamp(40px, 4vw + 16px, 76px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.cta__text { max-width: 32ch; margin: 0 auto 28px; font-size: clamp(18px, .6vw + 15px, 22px); line-height: 1.4; letter-spacing: -.012em; color: rgba(255, 255, 255, .88); }
+.cta__time { margin: -16px 0 28px; font-size: 15px; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; }
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.cta__contact { margin-top: 28px; font-size: 15px; color: rgba(255, 255, 255, .75); }
+.cta__contact a { color: #fff; }
+
+/* ---------------------------------------------------------------------------
+   Footer: light, as on Apple's own dark product pages. The notes above it
+   share its colours.
+   ------------------------------------------------------------------------ */
+.footer, .notes {
+  color-scheme: light;
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73;
+  --fg-3: #86868b;
+  --bg: #fff;
+  --bg-2: #f5f5f7;
+  --line: #d2d2d7;
+  --line-2: #e8e8ed;
+  --link: #9e2a1c;
+  --focus: #9e2a1c;
+}
+.footer {
+  padding: 40px 0 32px;
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+.footer a { color: #424245; }
+/* Prayer flags along the top of the footer: drawn in CSS, moving in 3D where the
+   browser can (assets/js/three/flags.js) */
+.footer__flags {
+  position: relative;
+  height: clamp(84px, 5vw + 56px, 120px);
+  margin: -16px 0 4px;
+  background:
+    linear-gradient(#8e8e93, #8e8e93) 0 14px / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, #1f7bff 0 36px, transparent 36px 46px, #fff 46px 82px, transparent 82px 92px, #ff3b30 92px 128px, transparent 128px 138px, #30c85e 138px 174px, transparent 174px 184px, #ffcc00 184px 220px, transparent 220px 230px) 5px 15px / 100% 46px no-repeat;
+}
+.footer__flags.is-ready { background: none; }
+.footer__flags-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.footnotes { display: grid; gap: 10px; margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid #d2d2d7; list-style: none; }
+.footnotes sup { margin: 0 2px 0 0; font-size: .85em; vertical-align: baseline; }
+.footer__cols { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px 28px; padding: 8px 0 32px; }
+.footer__brand { display: grid; gap: 10px; align-content: start; }
+.brand--footer { color: #1d1d1f; font-size: 15px; }
+.footer h2 { margin-bottom: 10px; font-size: 12px; font-weight: 600; color: #1d1d1f; }
+.footer ul { display: grid; gap: 9px; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 16px; border-top: 1px solid #d2d2d7; }
+.footer__dev, .credits { max-width: 90ch; margin-top: 12px; }
+@media (max-width: 999px) {
+  .footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 734px) {
+  .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------------------------------------------------------------------------
+   Page notes: a page's footnotes, set at the top of the footer
+   ------------------------------------------------------------------------ */
+.notes { padding-top: 40px; background: #f5f5f7; color: #6e6e73; font-size: 12px; line-height: 1.4; letter-spacing: -.01em; }
+.notes a { color: #424245; }
+.notes .footnotes { margin-bottom: 0; }
+.notes + .footer { padding-top: 24px; }
+
+/* ---------------------------------------------------------------------------
+   Next page: a link at the end of a page's content
+   ------------------------------------------------------------------------ */
+.pager { display: flex; justify-content: flex-end; margin-top: clamp(48px, 5vw, 80px); padding-top: 22px; border-top: 1px solid var(--line-2); }
+.pager a { display: grid; justify-items: end; gap: 4px; text-align: right; text-decoration: none; }
+.pager small { font-size: 13px; color: var(--fg-3); }
+.pager .link-chevron { font-size: clamp(21px, .8vw + 17px, 28px); font-weight: 700; letter-spacing: -.025em; }
+
+/* ---------------------------------------------------------------------------
+   Toast
+   ------------------------------------------------------------------------ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 120;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: rgba(44, 44, 46, .86);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 30px -8px rgba(0, 0, 0, .8);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(100% + 140px));
+  transition: transform .55s var(--spring), opacity .3s var(--ease);
+}
+.toast:empty { visibility: hidden; }
+.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+body.has-bar .toast { bottom: 88px; }
+
+/* ---------------------------------------------------------------------------
+   Moving between pages: a short cross-fade, with the nav held still
+   (browsers with cross-document view transitions; others just load the page)
+   ------------------------------------------------------------------------ */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: var(--ease); }
+
+/* ---------------------------------------------------------------------------
+   Section headings and a few blocks rise into place as they scroll into
+   view (browsers with scroll-driven animations; others show them as they are).
+   Screens only, so nothing is printed half faded.
+   ------------------------------------------------------------------------ */
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main .sec-head, .statement .wrap > *, .road__chart, .nowcard, .year-strip, .pass__box,
+    .ctile, .btile, .cmp, .faq__group, .askcard, .how .steps > li, .pager {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  .brand:hover .brand__flag { animation: none; }
+  @view-transition { navigation: none; }
+}

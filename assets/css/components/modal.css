@@ -1,0 +1,114 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: details pop-up
+   For itineraries and things to do. Home, Trips, Places and Plan pages.
+   A dark sheet, like the rest of the site.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Modal (journeys & experiences)
+   ------------------------------------------------------------------------ */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 40px 20px; }
+.modal[hidden] { display: none; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade-in .35s var(--ease) both; }
+.modal__sheet {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-xl);
+  background: #1d1d1f;
+  color: #f5f5f7;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 100px -30px rgba(0, 0, 0, .9);
+  animation: sheet-in .5s var(--ease-out) both;
+}
+.modal.is-closing .modal__backdrop { animation: fade-out .3s var(--ease) both; }
+.modal.is-closing .modal__sheet { animation: sheet-out .3s var(--ease) both; }
+.modal__close {
+  position: sticky;
+  top: 16px;
+  z-index: 3;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 16px 16px -52px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(44, 44, 46, .72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .2s, scale .2s;
+}
+.modal__close:hover { background: rgba(72, 72, 74, .9); }
+.modal__close:active { scale: .92; }
+.modal__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+@media (max-width: 734px) {
+  .modal { align-items: end; padding: 0; }
+  .modal__sheet { max-height: 94dvh; border-radius: 22px 22px 0 0; animation-name: sheet-up; }
+  .modal.is-closing .modal__sheet { animation-name: sheet-down; }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-down { to { transform: translateY(100%); } }
+
+.mj__hero, .mx__media { aspect-ratio: 2 / 1; overflow: hidden; background: #000; }
+.mj__hero img, .mx__media img { width: 100%; height: 100%; object-fit: cover; }
+.mj__body, .mx__body { padding: clamp(24px, 4vw, 56px); }
+.mj .eyebrow, .mx .eyebrow { font-size: 15px; }
+.mj__title, .mx__title { font-size: clamp(32px, 2.4vw + 18px, 50px); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.mj__tag { margin-top: 8px; font-size: clamp(19px, .6vw + 15px, 24px); line-height: 1.3; font-weight: 600; letter-spacing: -.015em; color: #86868b; }
+.mj__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 28px 0 24px; }
+.mj__facts div, .mx__facts div { padding: 14px 16px; border-radius: 16px; background: #2c2c2e; }
+.mj__facts dt, .mx__facts dt { font-size: 12px; color: #98989d; }
+.mj__facts dd, .mx__facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; line-height: 1.3; font-weight: 600; }
+.mj__route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.mj__route span { padding: 6px 12px; border-radius: 99px; background: #2c2c2e; font-size: 14px; font-weight: 600; }
+.mj__route i { font-style: normal; color: #86868b; }
+.mj__h { margin: 36px 0 14px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+.ticks { display: grid; gap: 10px; }
+.ticks li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; line-height: 1.4; }
+.ticks li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--data) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.ticks--soft li { font-size: 15px; color: #a1a1a6; }
+.ticks--soft li::before { background: #48484a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.mj__plan li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #38383a; }
+.mj__day { padding-top: 2px; font-size: 13px; font-weight: 700; color: var(--link); font-variant-numeric: tabular-nums; }
+.mj__plan h4 { font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
+.mj__plan p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: #98989d; }
+.mj__plan .mj__night { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #86868b; }
+.mj__night svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.mj__note { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: #2c2c2e; font-size: 15px; line-height: 1.45; color: #a1a1a6; }
+.mj__cta, .mx__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.mx__body > p:not(.eyebrow) { margin-top: 16px; font-size: 19px; line-height: 1.5; letter-spacing: -.015em; color: #a1a1a6; }
+.mx__body > p:first-of-type:not(.eyebrow) { margin-top: 20px; }
+.mx__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.mx__add[aria-pressed="true"] { background: #f5f5f7; color: #1d1d1f; }
+/* things to do: on wide screens the photo sits beside the text, so the whole
+   card, button included, fits on a laptop screen without scrolling */
+@media (min-width: 900px) {
+  .mx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: min(600px, calc(100dvh - 80px)); }
+  .mx__media { aspect-ratio: auto; }
+  .mx__body { align-self: center; padding: 56px 52px 52px 48px; }
+  .mx__title { font-size: clamp(32px, 1.6vw + 18px, 44px); }
+  .mx__body > p:not(.eyebrow) { font-size: 17px; }
+}
+@media (max-width: 734px) {
+  .mj__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mj__plan li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .mx__facts { grid-template-columns: minmax(0, 1fr); }
+  .mj__cta .btn, .mx__cta .btn { flex: 1 1 100%; }
+}

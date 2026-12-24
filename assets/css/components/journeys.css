@@ -1,0 +1,163 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: itinerary cards
+   Cards, filter, sideways scroller, level bars, month strip. Home, Trips, Plan.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Journeys
+   ------------------------------------------------------------------------ */
+.journeys { padding: var(--sec-pad) 0; }
+
+.seg {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  isolation: isolate;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: #1d1d1f;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s;
+}
+.seg button[aria-pressed="false"] { color: #a1a1a6; }
+.seg button[aria-pressed="false"]:hover { color: #f5f5f7; }
+.seg__pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  border-radius: 999px;
+  background: #f5f5f7;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .45);
+  transition: transform .5s var(--spring), width .5s var(--spring);
+}
+.no-js .seg { display: none; }
+
+.jgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.jcard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--bg-2);
+  transition: translate .45s var(--ease-out), background-color .45s var(--ease-out);
+}
+.jcard[hidden] { display: none; }
+.jcard:hover { translate: 0 -4px; background: #1b1b1d; }
+.jcard__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #1d1d1f;
+  cursor: pointer;
+}
+.jcard__media img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--ease-out); }
+.jcard:hover .jcard__media img { scale: 1.05; }
+.jcard__days {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .42);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.jcard__days b { font-size: 15px; }
+.jcard__body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 24px; }
+.jcard__style { margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--eyebrow); }
+.jcard__name { font-size: 24px; line-height: 1.12; font-weight: 700; letter-spacing: -.025em; }
+.jcard__tag { margin-top: 6px; font-size: 15px; line-height: 1.4; letter-spacing: -.01em; color: var(--fg-2); }
+.jcard__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+.jcard__specs dt { font-size: 12px; color: var(--fg-3); }
+.jcard__specs dd { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 15px; font-weight: 600; }
+.jcard__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.jcard__actions .link-chevron { font-size: 15px; }
+
+.lvl { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.lvl i { width: 5px; border-radius: 2px; background: var(--line); }
+.lvl i:nth-child(1) { height: 6px; }
+.lvl i:nth-child(2) { height: 8px; }
+.lvl i:nth-child(3) { height: 10px; }
+.lvl i:nth-child(4) { height: 12px; }
+.lvl i:nth-child(5) { height: 14px; }
+.lvl i.on { background: var(--data); }
+
+.journeys__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 36px; }
+.journeys__more { color: var(--fg-2); }
+.jnav { display: flex; gap: 12px; }
+.no-js .jnav { display: none; }
+@media (min-width: 1069px) {
+  .jnav { display: none; }
+  .journeys__foot { justify-content: center; }
+}
+
+@media (max-width: 1068px) {
+  .jgrid {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 6px var(--gutter) 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .jgrid::-webkit-scrollbar { display: none; }
+  .jcard { flex: 0 0 min(320px, 80vw); scroll-snap-align: start; }
+  .journeys__foot { margin-top: 4px; }
+}
+
+/* Month strip (best months): in the itinerary pop-up and the comparison */
+.mstrip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 440px; }
+.mstrip span {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--line-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+.mstrip .s1 { background: rgba(240, 113, 92, .22); color: #ffb4a6; }
+.mstrip .s2 { background: var(--data); color: #1d1d1f; }
+.mstrip--mini { max-width: 240px; gap: 2px; }
+.mstrip--mini span { height: 22px; border-radius: 5px; font-size: 10px; }
+.mstrip-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12px; color: var(--fg-3); }
+.mstrip-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--line-2); }
+.mstrip-key .k1 { background: rgba(240, 113, 92, .22); }
+.mstrip-key .k2 { background: var(--data); }

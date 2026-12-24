@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<!-- The blocks between "partial:" comments are copied from the partials/ folder.
+     Edit them there, then run: node tools/sync-partials.mjs -->
+<html lang="en" class="no-js">
+<head>
+<!-- partial:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nature Tours and Travels Paro">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Dzongkha font, only the letters the site uses: sync-partials fills in the text= list -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jomolhari&amp;display=swap&amp;text=%E0%BC%8B%E0%BC%8D%E0%BD%80%E0%BD%81%E0%BD%82%E0%BD%84%E0%BD%90%E0%BD%91%E0%BD%93%E0%BD%94%E0%BD%95%E0%BD%96%E0%BD%98%E0%BD%9F%E0%BD%A0%E0%BD%A1%E0%BD%A2%E0%BD%A3%E0%BD%A4%E0%BD%A6%E0%BD%B2%E0%BD%B4%E0%BD%BA%E0%BD%BC%E0%BE%90%E0%BE%A4%E0%BE%B2">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <script>document.documentElement.className = 'js';</script>
+<!-- /partial:head -->
+  <title>Sample itineraries · Nature Tours and Travels Paro</title>
+  <meta name="claude:search" content="Thirteen sample itineraries for private tours and treks in Bhutan as photo cards, with a filter by kind of trip and a side-by-side comparison of all of them. Each card opens a day-by-day pop-up with the route, highest point and level. Dark and photo-led. Similar to a tour catalogue or travel packages page.">
+  <meta name="description" content="Thirteen sample itineraries for private tours and treks in Bhutan, from five days in the Haa valley to the Trans Bhutan Trail, and a side-by-side comparison.">
+  <meta property="og:title" content="Sample itineraries · Nature Tours and Travels Paro">
+  <meta property="og:description" content="Thirteen sample itineraries for private tours and treks in Bhutan, from five days in the Haa valley to the Trans Bhutan Trail, and a side-by-side comparison.">
+  <meta property="og:image" content="assets/photos/og.jpg">
+  <link rel="stylesheet" href="assets/css/components/journeys.css">
+  <link rel="stylesheet" href="assets/css/components/modal.css">
+  <link rel="stylesheet" href="assets/css/pages/trips.css">
+<!-- jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TravelAgency",
+   "@id": "/#organization",
+   "name": "Nature Tours and Travels Paro",
+   "description": "Private tours, treks and festival trips in Bhutan, planned and guided from Paro.",
+   "email": "dorjichencho463@gmail.com",
+   "telephone": "+975 17 60 46 18",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paro",
+    "addressCountry": "BT"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Bhutan"
+   },
+   "priceRange": "Price on request"
+  },
+  {
+   "@type": "ItemList",
+   "name": "Sample itineraries",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Paro, Thimphu and Punakha",
+      "description": "The usual first trip: the Paro valley, the capital and the warm Punakha valley.",
+      "touristType": "A first visit",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 7,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Your guide meets you at the airport. About an hour’s drive along the river to Thimphu, then Buddha Dordenma in the late afternoon."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "The Memorial Chorten, the school of traditional arts, the takin enclosure, and Tashichho Dzong, which visitors can see after office hours."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Dochula to Punakha",
+         "description": "A stop at the 108 chortens on the pass (3,100 m), then down to Punakha at 1,250 m and a walk through the rice fields to Chimi Lhakhang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha",
+         "description": "Punakha Dzong, the long suspension bridge, and a walk up to Khamsum Yulley Chorten for the view up the valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Back to Paro",
+         "description": "About 4 hours on the road. Kyichu Lhakhang, one of the oldest temples in Bhutan, then Rinpung Dzong and dinner at a farmhouse."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Tiger’s Nest",
+         "description": "2 to 3 hours up to Taktsang and about 2 down, with lunch at the cafeteria on the way. A hot stone bath in the evening if you want one."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Fly out",
+         "description": "Your guide takes you to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-heart",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Western Bhutan and Phobjikha",
+      "description": "The first-trip route plus two nights in the Phobjikha valley. Best from November to February, when the cranes are there.",
+      "touristType": "Birdwatchers, walkers and photographers",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 9,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Airport pickup and the drive to Thimphu. Buddha Dordenma in the evening."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "The Memorial Chorten, the arts school, the takin enclosure and, at weekends, the farmers’ market."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Dochula to Punakha",
+         "description": "The chortens on the pass, then down to Punakha and Chimi Lhakhang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha Dzong, then on to Phobjikha",
+         "description": "Punakha Dzong in the morning, then about 3 hours up to Phobjikha at 2,900 m."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Phobjikha",
+         "description": "Gangtey Goenpa, the crane centre, and the Gangtey nature trail: 1 to 2 hours through pine forest and across the valley floor."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Back to Punakha",
+         "description": "An easier day. Rafting on the Mo Chhu if the river is right, or a picnic by the water."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Punakha to Paro",
+         "description": "Over Dochula again. Kyichu Lhakhang and dinner at a farmhouse."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Tiger’s Nest",
+         "description": "The walk up to Taktsang, then a hot stone bath."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-cranes",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Paro to Bumthang",
+      "description": "Across the middle of Bhutan to the old temples of Bumthang, over three passes above 3,000 m.",
+      "touristType": "A longer first trip, or a second visit",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 12,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Airport pickup and an easy first afternoon in the capital."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "Buddha Dordenma, the arts school, the takin enclosure and Tashichho Dzong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Dochula to Punakha",
+         "description": "The chortens on Dochula, then Punakha Dzong, where the two rivers meet."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha to Phobjikha",
+         "description": "Up to the Phobjikha valley and Gangtey Goenpa."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Over Pele La to Trongsa",
+         "description": "Over Pele La (3,420 m), with a stop at Chendebji Chorten, to Trongsa and its dzong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Trongsa to Bumthang",
+         "description": "The tower museum above Trongsa, then over Yotong La (3,425 m) and through Chumey, where yathra wool is woven."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Bumthang",
+         "description": "Jambay Lhakhang from the 7th century, Kurjey Lhakhang and Jakar Dzong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Tang valley",
+         "description": "Mebar Tsho, the Burning Lake, and the Ogyen Choling manor museum."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly back to Paro",
+         "description": "About 30 minutes on the domestic flight when it’s running. When it isn’t, we drive back over two days."
+        },
+        {
+         "@type": "ListItem",
+         "position": 10,
+         "name": "Day 10: Paro",
+         "description": "Kyichu Lhakhang, Rinpung Dzong and dinner at a farmhouse."
+        },
+        {
+         "@type": "ListItem",
+         "position": 11,
+         "name": "Day 11: Tiger’s Nest",
+         "description": "The walk up to Taktsang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 12,
+         "name": "Day 12: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-traverse",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Paro Tshechu",
+      "description": "Built around the Paro festival in spring. We run the same trip for the Thimphu festival in autumn.",
+      "touristType": "Photographers, and anyone curious about Bhutanese Buddhism",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 8,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Airport pickup. Buddha Dordenma in the evening."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "The Memorial Chorten, the arts school and the takin enclosure. Your guide explains what you’ll see at the festival and what to wear."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Dochula to Punakha",
+         "description": "Mountain views from the pass, then Chimi Lhakhang among the rice fields."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha to Paro",
+         "description": "Punakha Dzong in the morning, then the drive to Paro."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Festival day",
+         "description": "A day at Rinpung Dzong for the masked dances, with the atsara clowns working the crowd."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Tiger’s Nest",
+         "description": "A break from the festival to walk up to Taktsang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: The thongdrel",
+         "description": "Before sunrise on the last day a huge thangka is unrolled for a few hours. Then a last morning at the dances."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-festival",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Druk Path Trek",
+      "description": "Five days walking the ridge between Paro and Thimphu, camping beside high lakes.",
+      "touristType": "Fit walkers who want a classic trek",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 9,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Airport pickup and a quiet first day to get used to the altitude."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Acclimatisation walk",
+         "description": "Up to Tiger’s Nest and back, which is good training for the days ahead."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Trek to Jele Dzong (3,480 m)",
+         "description": "Up through blue pine forest to a small dzong above the Paro valley. About 5 hours."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: To Jangchulakha (3,770 m)",
+         "description": "Along the ridge through rhododendron forest, past yak herders’ camps. About 4 hours."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: To Jimilang Tsho (3,880 m)",
+         "description": "A lake known for its big trout. On a clear day you can see Jichu Drake behind it. About 4 hours."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: To Simkota Tsho (4,110 m)",
+         "description": "Past Janetso lake to a high, exposed camp by the water. About 4 hours."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Over the top to Thimphu",
+         "description": "Over the highest point, about 4,200 m, then down past Phajoding monastery to Thimphu. A long day."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Thimphu",
+         "description": "A rest day: Buddha Dordenma, the market and a hot stone bath."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly out",
+         "description": "Drive back to Paro for your flight."
+        }
+       ]
+      },
+      "url": "trips.html#journey-drukpath",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Jomolhari Trek",
+      "description": "Up the Paro valley to base camp under Jomolhari (7,326 m), then back over two passes above 4,500 m.",
+      "touristType": "Experienced trekkers",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 12,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Airport pickup and a rest day to adjust to the altitude."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Tiger’s Nest",
+         "description": "The walk up to Taktsang, as an acclimatisation day."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Shana to Thangthangkha (3,610 m)",
+         "description": "Up the Paro Chhu through oak and rhododendron forest."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: To Jangothang (4,080 m)",
+         "description": "Past yak herders’ villages to base camp, right under Jomolhari."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Rest day at base camp",
+         "description": "Walk up to the Tshophu lakes or towards the glacier, or rest."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Over Bonte La (4,890 m)",
+         "description": "The highest pass of the trek, then down to Soi Yaksa."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Over Takhung La (4,520 m)",
+         "description": "Across high meadows to Thombu Shong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Down to Shana and Paro",
+         "description": "The last descent and the drive back to Paro."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Paro to Thimphu",
+         "description": "An easy day in the capital."
+        },
+        {
+         "@type": "ListItem",
+         "position": 10,
+         "name": "Day 10: Over Dochula to Punakha",
+         "description": "The chortens on the pass, then Punakha Dzong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 11,
+         "name": "Day 11: Punakha to Paro",
+         "description": "Back to Paro for the last night."
+        },
+        {
+         "@type": "ListItem",
+         "position": 12,
+         "name": "Day 12: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-jomolhari",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Haa Valley",
+      "description": "Over Chele La to the quiet valley west of Paro, with a night in a farmhouse.",
+      "touristType": "A short trip, or an add-on to a longer one",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 5,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Airport pickup, Rinpung Dzong and Kyichu Lhakhang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Over Chele La to Haa",
+         "description": "Over Chele La (3,988 m), one of the highest roads in Bhutan, and down to a farmhouse in Haa."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Haa valley",
+         "description": "Lhakhang Karpo and Lhakhang Nagpo, a walk up to Juneydrak hermitage and lunch at the farmhouse. Back to Paro."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Tiger’s Nest",
+         "description": "The walk up to Taktsang, then a hot stone bath."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-haa",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Western Bhutan, slowly",
+      "description": "The same ground as a first trip, with shorter drives, later starts and more time at farmhouses and temples.",
+      "touristType": "Anyone who doesn’t want to rush",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 8,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Airport pickup. Butter lamps at the Memorial Chorten in the evening."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "A morning meditation session with a monk, then the arts school."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: To Punakha",
+         "description": "A long stop at Dochula on the way down."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha valley",
+         "description": "A slow walk through the rice fields to Chimi Lhakhang and a picnic by the Mo Chhu."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Punakha to Paro",
+         "description": "Back to Paro with the afternoon free."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: A farmhouse day",
+         "description": "Cook lunch with a farming family, then a hot stone bath."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Tiger’s Nest, slowly",
+         "description": "Take as long as you like. Ponies can carry you the first half of the way up."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-slow",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "The Trans Bhutan Trail",
+      "description": "Walk the old road across Bhutan, a section at a time, with a car to meet you at the end of each day.",
+      "touristType": "Walkers who want to see the country on foot, without camping",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 13,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Your guide meets you at the airport. A gentle afternoon to get used to the altitude."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Tiger’s Nest",
+         "description": "The classic first walk, and good training: 2 to 3 hours up and about 2 down."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Chele La to Haa",
+         "description": "The trail starts in the Haa valley. Drive over the highest road pass in Bhutan, 3,988 m, then walk the first stretch along the valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Haa to Thimphu",
+         "description": "A morning walk in the Haa valley, then the drive to the capital."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Dochula to Punakha",
+         "description": "From the 108 chortens on the pass, the trail drops through forest and villages to the warm Punakha valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Punakha",
+         "description": "Punakha Dzong, the long suspension bridge, and a short walk to Chimi Lhakhang."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: To Phobjikha",
+         "description": "Drive up to the wide glacial valley and walk the Gangtey nature trail across it."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Pele La to Chendebji",
+         "description": "A long, beautiful day: from the meadows of the pass down through dwarf bamboo and old villages to the chorten at Chendebji."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Into Trongsa",
+         "description": "The trail drops to the river, crosses on a cantilever bridge and climbs up to Trongsa Dzong, the way travellers arrived for centuries."
+        },
+        {
+         "@type": "ListItem",
+         "position": 10,
+         "name": "Day 10: Over Yotong La to Bumthang",
+         "description": "Drive over the pass to the valleys with the oldest temples in Bhutan."
+        },
+        {
+         "@type": "ListItem",
+         "position": 11,
+         "name": "Day 11: Toward the Burning Lake",
+         "description": "A walk on the trail through the Tang valley to Mebartsho, the Burning Lake."
+        },
+        {
+         "@type": "ListItem",
+         "position": 12,
+         "name": "Day 12: Fly to Paro",
+         "description": "A short domestic flight back west when it runs; otherwise we drive back over two days."
+        },
+        {
+         "@type": "ListItem",
+         "position": 13,
+         "name": "Day 13: Fly out",
+         "description": "Your guide takes you to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-tbt",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Slow days and hot stone baths",
+      "description": "Meditation with monks, forest walks, an astrologer’s reading and a hot stone bath most evenings.",
+      "touristType": "Anyone who wants to rest as much as see",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 8,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Airport pickup, a slow afternoon, and a hot stone bath at a farmhouse in the evening."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Meditation and a forest walk",
+         "description": "Morning prayers and a simple meditation with a monk, then an unhurried walk through pine forest above the valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Tiger’s Nest, slowly",
+         "description": "Take all day if you like, with lunch at the cafeteria halfway. Ponies can carry you the first half of the way up."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Over Dochula to Punakha",
+         "description": "Butter lamps at a temple on the way, then down to the warm Punakha valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: Punakha",
+         "description": "A reading with a tsip, a traditional astrologer, a walk through the rice fields, and another hot stone bath."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Back over the pass to Thimphu",
+         "description": "A forest walk in the Royal Botanical Park at Lamperi on the way."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Thimphu to Paro",
+         "description": "A quiet morning at a nunnery above Thimphu, then a farmhouse dinner in Paro."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Fly out",
+         "description": "Drive to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-wellness",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Birds of the western valleys",
+      "description": "Pheasants on Chele La at dawn, the rare white-bellied heron on the Mo Chhu, and the black-necked cranes in Phobjikha.",
+      "touristType": "Birdwatchers and nature photographers",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 9,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro",
+         "description": "Your guide meets you at the airport. The river below Paro in the afternoon, where ibisbills spend the winter."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Chele La at dawn",
+         "description": "Up to the pass before sunrise, when the pheasants and monals feed beside the road. Back down through forest."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: To Thimphu",
+         "description": "Forest birding on the way and in the hills above the capital."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Over Dochula to Punakha",
+         "description": "The mixed forest on the pass in the morning, then down to the warm valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: The Mo Chhu",
+         "description": "Along the river looking for the white-bellied heron, one of the rarest birds in the world, and up into the edge of Jigme Dorji National Park."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: To Phobjikha",
+         "description": "The drive up through forest to the crane valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Phobjikha",
+         "description": "Cranes on the valley floor at first light (in winter), the crane centre, and the nature trail."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Back to Paro",
+         "description": "A long drive back west, with stops for birds on the way."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly out",
+         "description": "Your guide takes you to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-birding",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "Weaving and textiles",
+      "description": "From the textile museum in Thimphu to the wool weavers of Bumthang, with time at the loom yourself.",
+      "touristType": "Weavers, designers and anyone who loves craft",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 9,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Your guide meets you at the airport. The weekend market in the afternoon, if it’s on."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "The Royal Textile Academy and its museum, then the school of the thirteen traditional arts, where students learn weaving and embroidery."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Weaving in Thimphu",
+         "description": "A morning with a weaving family, learning how kira patterns are set up on the loom."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Over Dochula to Punakha",
+         "description": "The chortens on the pass, then Punakha Dzong."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: To Trongsa",
+         "description": "A long drive east over Pele La, past villages where women weave on their porches."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Over Yotong La to Chumey",
+         "description": "The Chumey valley is known for yathra, the thick, patterned wool cloth of Bumthang. Visit the weavers."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Bumthang",
+         "description": "Temples, and a day at the loom with a weaver if you want to try it yourself."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Fly to Paro",
+         "description": "A short domestic flight back west when it runs; otherwise two days’ drive."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly out",
+         "description": "Your guide takes you to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-textiles",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "item": {
+      "@type": "TouristTrip",
+      "name": "The lodge circuit",
+      "description": "Paro, Thimphu, Punakha, Gangtey and Bumthang, staying at the small luxury lodges in each valley.",
+      "touristType": "Travellers who want the best rooms in each valley",
+      "provider": {
+       "@id": "/#organization"
+      },
+      "itinerary": {
+       "@type": "ItemList",
+       "numberOfItems": 10,
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Day 1: Arrive in Paro, drive to Thimphu",
+         "description": "Your guide meets you at the airport and drives you to your lodge in the capital."
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "Day 2: Thimphu",
+         "description": "The Memorial Chorten, the arts school and Tashichho Dzong, at your pace."
+        },
+        {
+         "@type": "ListItem",
+         "position": 3,
+         "name": "Day 3: Over Dochula to Punakha",
+         "description": "A picnic on the pass, then the Punakha valley."
+        },
+        {
+         "@type": "ListItem",
+         "position": 4,
+         "name": "Day 4: Punakha",
+         "description": "Punakha Dzong, Khamsum Yulley Chorten, and an afternoon by the river."
+        },
+        {
+         "@type": "ListItem",
+         "position": 5,
+         "name": "Day 5: To Gangtey",
+         "description": "Up to the Phobjikha valley and a lodge looking over it."
+        },
+        {
+         "@type": "ListItem",
+         "position": 6,
+         "name": "Day 6: Gangtey",
+         "description": "The nature trail across the valley, and the cranes in winter."
+        },
+        {
+         "@type": "ListItem",
+         "position": 7,
+         "name": "Day 7: Over the passes to Bumthang",
+         "description": "A long, beautiful drive east over Pele La and Yotong La, with lunch in Trongsa."
+        },
+        {
+         "@type": "ListItem",
+         "position": 8,
+         "name": "Day 8: Bumthang",
+         "description": "Jambay and Kurjey Lhakhang, and a walk between temples."
+        },
+        {
+         "@type": "ListItem",
+         "position": 9,
+         "name": "Day 9: Fly to Paro",
+         "description": "The domestic flight west, and Tiger’s Nest the next morning or the same afternoon."
+        },
+        {
+         "@type": "ListItem",
+         "position": 10,
+         "name": "Day 10: Fly out",
+         "description": "Your guide takes you to the airport."
+        }
+       ]
+      },
+      "url": "trips.html#journey-lodges",
+      "offers": {
+       "@type": "Offer",
+       "availability": "https://schema.org/InStock",
+       "description": "Price on request: a written quote for your dates",
+       "offeredBy": {
+        "@id": "/#organization"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sample itineraries",
+     "item": "trips.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /jsonld -->
+</head>
+<body class="top-dark" data-page="trips">
+<!-- partial:header -->
+<a class="skip-link" href="#main" lang="en">Skip to content</a>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav is-top" id="nav" lang="en">
+  <div class="nav__bar">
+    <a class="brand" href="index.html" aria-label="Nature Tours and Travels Paro, home">
+      <svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg>
+      <span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="trips.html" aria-current="page">Trips</a>
+      <a href="places.html">Places</a>
+      <a href="festivals.html">Festivals</a>
+      <a href="when-to-go.html">When to go</a>
+      <a href="visas-and-fees.html">Visas &amp; fees</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <div class="nav__end">
+      <p class="nav__clock" title="Local time in Paro (UTC+6)"><span>Paro</span> <time data-paro-time>&nbsp;</time></p>
+      <a class="btn btn--primary btn--xs" href="plan.html">Plan a trip</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="trips.html" aria-current="page" style="--i:0">Trips</a>
+      <a href="places.html" style="--i:1">Places</a>
+      <a href="festivals.html" style="--i:2">Festivals</a>
+      <a href="when-to-go.html" style="--i:3">When to go</a>
+      <a href="visas-and-fees.html" style="--i:4">Visas &amp; fees</a>
+      <a href="faq.html" style="--i:5">FAQ</a>
+      <a href="plan.html" style="--i:6" class="mobile-menu__cta">Plan a trip</a>
+    </nav>
+    <nav class="mobile-menu__more" aria-label="More">
+      <a href="places.html#experiences" style="--i:7">Things to do</a>
+      <a href="plan.html#how" style="--i:8">How booking works</a>
+      <a href="regional.html" style="--i:9">From India, Bangladesh or the Maldives</a>
+      <a href="journal.html" style="--i:10">Journal</a>
+      <a href="about.html" style="--i:11">About us</a>
+    </nav>
+    <p class="mobile-menu__dz"><span class="dz" lang="dz">འབྲུག་ཡུལ</span> Druk Yul, the Bhutanese name for Bhutan</p>
+  </div>
+</header>
+<!-- /partial:header -->
+
+<main id="main">
+
+<!-- ============================== ITINERARIES ============================== -->
+<section class="journeys" id="journeys" aria-labelledby="journeys-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h1 class="section-title" id="journeys-title">Sample itineraries</h1>
+        <p class="lead">Thirteen trips to start from. All are private, and we change the days, hotels and pace to suit you.</p>
+      </div>
+      <div class="seg" id="journey-filter" role="group" aria-label="Filter itineraries">
+        <span class="seg__pill" aria-hidden="true"></span>
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="culture">Sightseeing</button>
+        <button type="button" aria-pressed="false" data-filter="festival">Festivals</button>
+        <button type="button" aria-pressed="false" data-filter="trek">Treks</button>
+        <button type="button" aria-pressed="false" data-filter="slow">Easy pace</button>
+        <button type="button" aria-pressed="false" data-filter="special">Special interest</button>
+      </div>
+    </header>
+    <div class="jgrid" id="journey-grid" data-heading="2"><noscript><p class="noscript">Turn on JavaScript to browse the itineraries, or email us and we’ll send them.</p></noscript></div>
+    <p class="sr-only" id="journey-status" aria-live="polite"></p>
+    <div class="journeys__foot">
+      <p class="journeys__more">Can’t choose? <a class="link-chevron" href="#compare">Compare them side by side</a></p>
+      <div class="jnav">
+        <button type="button" class="round-btn" data-jnav="-1" aria-label="Previous itineraries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button type="button" class="round-btn" data-jnav="1" aria-label="More itineraries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COMPARE ============================== -->
+<section class="compare" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="compare-title">Compare itineraries</h2>
+        <p class="lead">Choose an itinerary at the top of each column.</p>
+      </div>
+    </header>
+    <div class="cmp" id="compare-grid"></div>
+    <nav class="pager" aria-label="Next page"><a href="places.html"><small>Next</small><span class="link-chevron">Paro to Bumthang by road</span></a></nav>
+  </div>
+</section>
+
+<!-- partial:contact -->
+<section class="cta dark" id="contact" aria-labelledby="cta-title">
+  <div class="cta__bg">
+    <picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/photos/hazySunrise-p600.webp 600w, assets/photos/hazySunrise-p1200.webp 1200w" sizes="100vw"><img src="assets/photos/hazySunrise-1600.webp" srcset="assets/photos/hazySunrise-800.webp 800w, assets/photos/hazySunrise-1600.webp 1600w, assets/photos/hazySunrise-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="cta__inner">
+    <p class="cta__dz dz" lang="dz" aria-hidden="true">བཀྲ་ཤིས་བདེ་ལེགས།</p>
+    <h2 class="cta__title" id="cta-title">Talk to us in Paro</h2>
+    <p class="cta__text">Send us your dates and roughly what you’d like to do.</p>
+    <p class="cta__time" data-paro-time-sentence hidden></p>
+    <div class="cta__actions">
+      <a class="btn btn--primary btn--lg" href="plan.html#plan">Plan a trip</a>
+      <a class="btn btn--glass btn--lg" data-site="whatsapp" data-keep-text href="#contact">WhatsApp us</a>
+    </div>
+    <p class="cta__contact"><a data-site="email" href="#contact">dorjichencho463@gmail.com</a> · <a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+  </div>
+</section>
+<!-- /partial:contact -->
+
+</main>
+
+<aside class="notes" aria-label="Notes">
+  <div class="wrap">
+    <ol class="footnotes">
+      <li>Itineraries are samples. Every trip is private and confirmed in a written quote.</li>
+    </ol>
+  </div>
+</aside>
+
+<!-- partial:footer -->
+<footer class="footer" lang="en">
+  <div class="footer__flags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="index.html" aria-label="Nature Tours and Travels Paro, home"><svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg><span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span></a>
+        <p>Private tours and treks · Based in <span data-site="location">Paro, Bhutan</span></p>
+        <p><a data-site="email" href="#contact">dorjichencho463@gmail.com</a><br><a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+      </div>
+      <nav aria-label="Itineraries">
+        <h2>Itineraries</h2>
+        <ul role="list" id="footer-journeys"></ul>
+      </nav>
+      <nav aria-label="Plan">
+        <h2>Plan</h2>
+        <ul role="list">
+          <li><a href="plan.html">Plan a trip</a></li>
+          <li><a href="trips.html#compare">Compare itineraries</a></li>
+          <li><a href="when-to-go.html">When to go</a></li>
+          <li><a href="festivals.html">Festival dates</a></li>
+          <li><a href="visas-and-fees.html">Visas and fees</a></li>
+          <li><a href="plan.html#how">How booking works</a></li>
+          <li><a href="sample-quote.html">A sample quote</a></li>
+          <li><a href="planning-guide.html">Planning guide</a></li>
+          <li><a href="faq.html">Practical questions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ideas">
+        <h2>Ideas</h2>
+        <ul role="list">
+          <li><a href="places.html#experiences">Things to do</a></li>
+          <li><a href="honeymoon.html">Honeymoons</a></li>
+          <li><a href="families.html">Families</a></li>
+          <li><a href="solo-women.html">Women travelling solo</a></li>
+          <li><a href="slow-travel.html">An easy pace</a></li>
+          <li><a href="pilgrimage.html">Pilgrimage</a></li>
+          <li><a href="luxury.html">Luxury</a></li>
+          <li><a href="journal.html">Journal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul role="list">
+          <li><a href="about.html">About us</a></li>
+          <li><a href="about.html#guides-title">Our guides</a></li>
+          <li><a href="partners.html">For travel agents</a></li>
+          <li><a href="regional.html">From India, Bangladesh or the Maldives</a></li>
+          <li><a href="regional-hi.html" lang="hi" hreflang="hi">हिन्दी में</a></li>
+          <li><a href="regional-bn.html" lang="bn" hreflang="bn">বাংলায়</a></li>
+          <li><a href="trip.html">Your trip page</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Nature Tours and Travels Paro</p>
+      <p>Licence no. <span data-site="licence">50000188</span> · Department of Industry, Bhutan</p>
+    </div>
+    <p class="footer__dev">This site doesn’t set cookies or use analytics. Your trip plan is saved only in this browser, so it’s still there when you come back.</p>
+    <p class="credits">Photos by <span id="credits-list"></span>, on <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" lang="en"></div>
+<!-- /partial:footer -->
+<!-- partial:modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal__content" id="modal-content"></div>
+  </div>
+</div>
+<!-- /partial:modal -->
+
+<!-- partial:scripts -->
+<script src="assets/js/data/site.js" defer></script>
+<script src="assets/js/data/owner.js" defer></script>
+<script src="assets/js/data/photos.js" defer></script>
+<script src="assets/js/data/trips.js" defer></script>
+<script src="assets/js/core/utils.js" defer></script>
+<script src="assets/js/core/trip-store.js" defer></script>
+<script src="assets/js/core/site.js" defer></script>
+<!-- /partial:scripts -->
+<script src="assets/js/data/seasons.js" defer></script>
+<script src="assets/js/components/modal.js" defer></script>
+<script src="assets/js/components/journeys.js" defer></script>
+<script src="assets/js/components/compare.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!--page
+{
+  "title": "Your trip",
+  "description": "Your private trip page: the plan day by day, your hotels, your guide’s phone number, the weather and what to pack.",
+  "search": "A private trip page for one guest of a Bhutan tour company, opened from a link in their email: a countdown to the trip, the plan day by day with hotels and today's day picked out during the trip, the guide's name and phone number, a checklist for before the flight with the weather for the month, and after the trip a photo album, a review request and a yearly letter sign-up. Dark page, with a sample trip for the demo.",
+  "css": ["pages/content", "components/owner", "pages/guide", "pages/trip"],
+  "js": ["data/seasons", "components/owner-blocks", "components/signup", "components/trip"],
+  "noindex": true,
+  "crumbs": [["Your trip"]],
+  "image": "punakhaKlavins"
+}
+-->
+<!-- ============================== YOUR TRIP ==============================
+     Filled in by assets/js/components/trip.js from the code after the # in
+     the link: trip.html#k7f3-9qpx loads assets/trips/k7f3-9qpx.js
+     (make one with: node tools/new-trip.mjs). trip.html#demo is a sample. -->
+<section class="phero phero--photo trip-hero" aria-labelledby="trip-title">
+  <div class="phero__media"><img data-trip-photo src="assets/photos/punakhaKlavins-800.webp" srcset="assets/photos/punakhaKlavins-800.webp 800w, assets/photos/punakhaKlavins-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="phero__inner wrap">
+    <p class="crumbs">Your trip</p>
+    <h1 class="phero__title" id="trip-title" data-trip-title>Your trip to Bhutan</h1>
+    <p class="phero__lead" data-trip-lead>Open this page from the link in our email to see your plan.</p>
+    <p class="phero__meta" data-trip-meta hidden></p>
+    <div class="trip-count" data-trip-count hidden></div>
+  </div>
+</section>
+
+<div class="trip-demo" data-trip-demo hidden>
+  <div class="wrap">
+    <p><strong>This is a sample trip page.</strong> Every guest gets their own, at a private link. See it <a href="#demo">before the trip</a>, <a href="#demo-now">during it</a> or <a href="#demo-after">after it</a>.</p>
+  </div>
+</div>
+
+<!-- No code, or a code we can't find -->
+<section class="band" id="find" data-trip-find hidden aria-labelledby="find-title">
+  <div class="wrap">
+    <div class="getpdf">
+      <div>
+        <h2 class="band__title" id="find-title">Find your trip</h2>
+        <p class="band__text" data-trip-find-text>Your trip page is at the link in our email. You can also type the code from that link here.</p>
+      </div>
+      <form class="signup" data-trip-form novalidate>
+        <label class="signup__label" for="trip-code">Trip code</label>
+        <div class="signup__row">
+          <input class="field" id="trip-code" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. k7f3-9qpx" required>
+          <button class="btn btn--primary" type="submit">Open my trip</button>
+        </div>
+        <p class="signup__note">Just looking? <a href="#demo">See a sample trip page</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- During the trip: today -->
+<section class="band band--tight" id="today" data-trip-today hidden aria-labelledby="today-title">
+  <div class="wrap">
+    <div class="tday-now">
+      <div>
+        <p class="tday-now__kicker" data-trip-today-kicker>Today</p>
+        <h2 class="tday-now__title" id="today-title" data-trip-today-title></h2>
+        <p class="tday-now__text" data-trip-today-text></p>
+        <p class="tday-now__stay" data-trip-today-stay></p>
+      </div>
+      <div class="tday-now__call" data-trip-today-call></div>
+    </div>
+  </div>
+</section>
+
+<!-- The plan -->
+<section class="band" id="plan" data-trip-section hidden aria-labelledby="plan-title">
+  <div class="wrap split">
+    <div class="split__side">
+      <h2 class="band__title" id="plan-title">Your plan</h2>
+      <p class="band__text" data-trip-plan-text>Day by day, with where you sleep each night. Your guide may move things around for the weather or a festival; just ask.</p>
+      <div class="trip-flights" data-trip-flights></div>
+    </div>
+    <ol class="tdays" role="list" data-trip-days></ol>
+  </div>
+</section>
+
+<!-- Your guide -->
+<section class="band" id="guide" data-trip-section hidden aria-labelledby="guide-title">
+  <div class="wrap">
+    <h2 class="band__title" id="guide-title">Who’s looking after you</h2>
+    <div class="tpeople" data-trip-people></div>
+  </div>
+</section>
+
+<!-- Before the trip -->
+<section class="band" id="before" data-trip-before hidden aria-labelledby="before-title">
+  <div class="wrap">
+    <h2 class="band__title" id="before-title">Before you fly</h2>
+    <p class="band__text">Tick things off as you go. Your ticks are saved in this browser only.</p>
+    <div class="tbefore">
+      <ul class="tcheck" role="list" data-trip-check></ul>
+      <aside class="tweather" data-trip-weather aria-label="The weather for your trip"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- After the trip -->
+<section class="band" id="after" data-trip-after hidden aria-labelledby="after-title">
+  <div class="wrap">
+    <h2 class="band__title" id="after-title">Thank you for coming</h2>
+    <p class="band__text">We hope Bhutan stays with you for a long time. A few things, when you have a moment.</p>
+    <div class="tiles tiles--2 tafter">
+      <article class="tile" data-trip-album hidden>
+        <h3>Your photos</h3>
+        <p>Your guide’s photos from the trip, all in one album.</p>
+        <p><a class="btn btn--primary" data-trip-album-link href="#after" target="_blank" rel="noopener">Open the album</a></p>
+      </article>
+      <article class="tile">
+        <h3>Tell others how it was</h3>
+        <p>A few honest lines help other travellers decide, and they mean a lot to your guide and driver.</p>
+        <div data-owner="review-ask"></div>
+      </article>
+      <article class="tile">
+        <h3>Send a friend</h3>
+        <p>If you know someone who’d love Bhutan, send them our way.</p>
+        <p data-owner="referral"></p>
+      </article>
+      <article class="tile">
+        <h3>A letter from Paro, once a year</h3>
+        <p>Festival dates, what’s new in the valleys and how your guide is doing. Nothing else.</p>
+        <form class="signup" data-signup data-subject="The yearly letter from Paro, please" novalidate>
+          <label class="signup__label" for="letter-email">Your email</label>
+          <div class="signup__row">
+            <input class="field" id="letter-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            <button class="btn btn--primary" type="submit">Sign me up</button>
+          </div>
+          <div class="signup__done" hidden></div>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight" data-trip-section hidden aria-label="About this page">
+  <div class="wrap">
+    <p class="trip-private">This page is just for you. Anyone with the link can open it, so please keep the link to yourselves.</p>
+  </div>
+</section>

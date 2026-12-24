@@ -1,0 +1,358 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: home page
+   The hero, the hello in Dzongkha, the road east, things to do, right now in
+   Paro, the photo grid and the passport tabs. (Itinerary cards are in
+   components/journeys.css, the card scrollers in components/rail.css.)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Hero (a sticky scroll scene: the photo card grows to full-bleed)
+   ------------------------------------------------------------------------ */
+.hero { background: #000; color: #f5f5f7; }
+.hero__sticky {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #000; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+.hero__mist { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+@media (max-aspect-ratio: 3/4) { .hero__media img { object-position: 50% 50%; } }
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .28) 34%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .55) 100%);
+}
+/* Without the scroll scene the headline sits straight on the photo: darken the top more */
+.no-js .hero__shade { background: linear-gradient(180deg, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .58) 46%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .55) 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .hero__shade { background: linear-gradient(180deg, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .58) 46%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .55) 100%); }
+}
+
+.hero__intro {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--nav-h) + clamp(24px, 5.5vh, 64px)) var(--gutter) 0;
+  text-align: center;
+  transform-origin: 50% 0;
+}
+.hero__title {
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(40px, 4.6vw + 12px, 76px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.hero__lead {
+  max-width: 40ch;
+  margin: 18px auto 0;
+  font-size: clamp(18px, .6vw + 14px, 22px);
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  color: #d2d2d7;
+  text-wrap: balance;
+}
+.hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 28px; margin-top: 28px; }
+.hero__ctas .link-chevron { font-size: 18px; color: #f5f5f7; }
+
+.hero__caption {
+  position: absolute;
+  z-index: 2;
+  left: max(var(--gutter), (100% - var(--wrap)) / 2);
+  bottom: clamp(28px, 6vh, 64px);
+  max-width: min(420px, 100% - 2 * var(--gutter));
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .4);
+}
+.hero__caption-title { display: flex; align-items: baseline; gap: 10px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.hero__caption-title span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: rgba(255, 255, 255, .72); }
+.hero__caption-text { margin-top: 6px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .84); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero { height: 230vh; }
+  .js .hero__sticky { position: sticky; top: 0; }
+  .js .hero__media { clip-path: inset(56vh 5vw 24px 5vw round 28px); }
+  .js .hero__media img { transform: translate3d(0, 34vh, 0) scale(1.16); will-change: transform; }
+  .js .hero__shade, .js .hero__caption { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   Intro
+   ------------------------------------------------------------------------ */
+.statement { padding: clamp(96px, 12vw, 180px) 0; }
+.statement__dz { margin-bottom: 6px; font-size: clamp(24px, 1.6vw + 14px, 34px); line-height: 1.6; color: #a1a1a6; }
+.statement__title { font-size: clamp(32px, 2.4vw + 18px, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; color: #f5f5f7; text-wrap: balance; }
+.statement__text { max-width: 40ch; margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(22px, 1.4vw + 14px, 32px); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; color: #f5f5f7; text-wrap: pretty; }
+.statement__more { max-width: 52ch; margin-top: 24px; font-size: clamp(17px, .3vw + 16px, 19px); line-height: 1.5; color: #a1a1a6; }
+
+/* ---------------------------------------------------------------------------
+   Photos grid
+   ------------------------------------------------------------------------ */
+.gallery { padding: var(--sec-pad) 0; }
+.ggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(130px, 30vw, 220px); grid-auto-flow: dense; gap: 10px; }
+.g-big { grid-column: span 2; grid-row: span 2; }
+.g-tall { grid-row: span 2; }
+.g-wide { grid-column: span 2; }
+.gitem { position: relative; display: block; padding: 0; overflow: hidden; border: 0; border-radius: var(--r-md); background: #1d1d1f; cursor: zoom-in; isolation: isolate; }
+.gitem img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease-out); }
+.gitem:hover img { scale: 1.04; }
+.gitem::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .62)); pointer-events: none; }
+.gitem span { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #fff; text-align: left; }
+.gitem:focus-visible { outline-offset: -3px; }
+@media (min-width: 901px) {
+  .ggrid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 15vw, 240px); gap: 16px; }
+  .gitem span { left: 16px; right: 16px; bottom: 14px; font-size: 14px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Section heads with a link on the right (road east, passports)
+   ------------------------------------------------------------------------ */
+.sec-head__link { font-size: 17px; white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------
+   The road east: altitude profile (drawn by components/road-teaser.js)
+   and a row of the stops
+   ------------------------------------------------------------------------ */
+.road { padding: var(--sec-pad) 0; overflow: hidden; }
+.road__chart { height: clamp(200px, 14vw + 110px, 310px); margin-bottom: clamp(28px, 3vw, 48px); }
+.road__chart svg { width: 100%; height: 100%; overflow: visible; }
+/* the 3D map (road-3d.js) takes the profile's place where the browser can draw it */
+.road__map { height: clamp(380px, 40vw + 120px, 640px); margin-bottom: clamp(28px, 3vw, 48px); }
+.road.has-3d .road__chart { display: none; }
+.no-js .road__chart { display: none; }
+
+.rd-grid line { stroke: rgba(255, 255, 255, .08); stroke-width: 1; }
+.rd-grid text { fill: #6e6e73; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.rd-base { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-line { fill: none; stroke: #f0715c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rd-area { fill: url(#rd-fill); opacity: 0; transition: opacity 1.4s var(--ease); }
+.road__chart.is-filled .rd-area { opacity: 1; }
+.rd-car { fill: #fff; opacity: 0; filter: drop-shadow(0 0 7px rgba(255, 156, 138, .95)); transition: opacity .35s; }
+.rd-car.is-on { opacity: 1; }
+
+/* stops and passes appear as the line reaches them */
+.rd-pt { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease-out), transform .7s var(--spring); }
+.rd-pt.is-on { opacity: 1; transform: none; }
+.rd-stop circle { fill: #000; stroke: #f0715c; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform .45s var(--spring), fill .3s; }
+.rd-stop text { transition: opacity .3s; }
+/* a black outline keeps the names readable where they sit on the shading */
+.rd-label, .rd-pass text { paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; }
+.rd-name { fill: #f5f5f7; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+.rd-alt { fill: #86868b; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.rd-drop { stroke: rgba(240, 113, 92, .6); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; transition: opacity .3s; }
+.rd-pass path { stroke: #6e6e73; stroke-width: 1; }
+.rd-pass text { fill: #86868b; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+
+/* the stop being pointed at */
+.road__chart.has-active .rd-stop:not(.is-active) text { opacity: .3; }
+.rd-stop.is-active circle { fill: #f0715c; transform: scale(1.5); }
+.rd-stop.is-active .rd-drop { opacity: 1; }
+/* narrow screens name one stop at a time (road-teaser.js marks it is-named);
+   this comes after the rule above so it wins over it */
+.road__chart.is-small .rd-stop:not(.is-named) text { opacity: 0; }
+
+.rstop { width: clamp(240px, 20vw + 20px, 290px); }
+.rstop__link { display: flex; flex-direction: column; gap: 3px; color: inherit; text-decoration: none !important; border-radius: var(--r-lg); }
+.rstop__link:focus-visible { outline-offset: 6px; }
+.rstop__media { display: block; aspect-ratio: 4 / 5; margin-bottom: 14px; overflow: hidden; border-radius: var(--r-lg); background: #1d1d1f; }
+.rstop__media img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--ease-out); }
+.rstop__link:hover .rstop__media img { scale: 1.05; }
+.rstop__km { font-size: 13px; font-weight: 600; color: #f0715c; font-variant-numeric: tabular-nums; }
+.rstop__name { font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.rstop__name .dz { margin-left: 4px; font-size: 17px; color: #86868b; }
+.rstop__meta { font-size: 14px; line-height: 1.4; color: #a1a1a6; }
+@media (max-width: 734px) {
+  .rstop { width: 72vw; }
+}
+
+/* ---------------------------------------------------------------------------
+   Things to do: tall photo cards; "+" opens the details
+   (components/experiences.js)
+   ------------------------------------------------------------------------ */
+.know { padding: var(--sec-pad) 0; }
+.kcard {
+  position: relative;
+  width: clamp(280px, 18vw + 110px, 360px);
+  aspect-ratio: 9 / 16;
+  max-height: 640px;
+  padding: clamp(22px, 2vw, 30px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #161617;
+  color: #fff;
+  isolation: isolate;
+  cursor: pointer;
+}
+.kcard img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
+.kcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .66) 0%, rgba(0, 0, 0, .22) 30%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .3) 100%);
+}
+.kcard:hover img { scale: 1.05; }
+.kcard__kicker { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.kcard__title { max-width: 13ch; margin-top: 6px; font-size: clamp(25px, .8vw + 18px, 30px); line-height: 1.1; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+.kcard:hover .plus, .kcard .plus:focus-visible { background: #fff; color: #1d1d1f; scale: 1.1; }
+.kcard:hover .plus::before { rotate: 90deg; }
+.kcard:hover .plus::after { rotate: 180deg; }
+.kcard::after {
+  content: "✓ In the planner";
+  position: absolute;
+  left: clamp(22px, 2vw, 30px);
+  bottom: 26px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  scale: .8;
+  transition: opacity .3s, scale .45s var(--spring);
+  pointer-events: none;
+}
+.kcard.is-added::after { opacity: 1; scale: 1; }
+@media (max-width: 734px) {
+  .kcard { width: 76vw; max-height: 520px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Right now in Paro: this month (components/right-now.js) and a row of
+   months linking to the When to go page
+   ------------------------------------------------------------------------ */
+.now { --season: #f5f5f7; padding: var(--sec-pad) 0; }
+.nowcard { display: grid; overflow: hidden; border-radius: var(--r-xl); background: var(--bg-2); }
+.nowcard__media { position: relative; aspect-ratio: 4 / 3; background: #1d1d1f; }
+.nowcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nowcard__chip {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nowcard__chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--season); }
+.nowcard__chip:empty { display: none; }
+.nowcard__body { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 64px); }
+.nowcard__eyebrow { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--fg-2); }
+.nowcard__eyebrow time { font-variant-numeric: tabular-nums; color: var(--fg); }
+.nowcard__eyebrow time:not(:empty)::before { content: "·"; margin-right: 9px; color: var(--fg-3); }
+.nowcard__live { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--season); }
+.nowcard__live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: live-ring 2.2s var(--ease-out) infinite; }
+@keyframes live-ring { to { scale: 3; opacity: 0; } }
+.nowcard__title { margin-top: 12px; font-size: clamp(42px, 3vw + 24px, 68px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; }
+.nowcard__title span { display: block; max-width: 24ch; margin-top: 12px; font-size: clamp(21px, .8vw + 16px, 28px); line-height: 1.22; font-weight: 600; letter-spacing: -.02em; color: var(--fg-2); text-wrap: balance; }
+.nowcard__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 28px; }
+.nowcard__facts div { padding: 12px 14px; border-radius: 14px; background: var(--bg-3); }
+.nowcard__facts dt { font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.nowcard__facts dd { margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.nowcard__fests { margin-top: 22px; }
+.nowcard__fests p { font-size: 13px; font-weight: 600; color: var(--fg-2); }
+.nowcard__fests ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.nowcard__fests li { padding: 5px 12px; border: 1px solid #424245; border-radius: 99px; font-size: 13px; line-height: 1.3; color: #a1a1a6; }
+.nowcard__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+@media (min-width: 901px) {
+  .nowcard { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+  .nowcard__media { aspect-ratio: auto; min-height: 540px; }
+}
+@media (max-width: 600px) {
+  .nowcard__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.year-strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 6px; margin-top: 28px; }
+.year-strip__season { grid-row: 1; overflow: hidden; padding-left: 2px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--c); }
+.year-strip__season--end { grid-column: 12 / 13; }
+.year-strip a {
+  position: relative;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border-radius: 12px;
+  background: #1d1d1f;
+  background: color-mix(in srgb, var(--c) 20%, #161617);
+  color: #f5f5f7;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .25s, color .25s, scale .2s;
+}
+.year-strip a:hover { background: var(--c); color: #fff; }
+.year-strip a:active { scale: .95; }
+.year-strip a.is-now { background: var(--c); color: #fff; }
+.year-strip a.is-now::after { content: ""; position: absolute; bottom: -10px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+@media (max-width: 600px) {
+  .year-strip { column-gap: 3px; }
+  .year-strip a { height: 40px; border-radius: 9px; font-size: 11px; }
+  .year-strip__season { font-size: 11px; }
+  /* December's column is too narrow for its label: it spans Nov–Dec, set right */
+  .year-strip__season--end { grid-column: 11 / 13; padding: 0 2px 0 0; text-align: right; }
+}
+
+/* ---------------------------------------------------------------------------
+   Where's your passport from? (components/passport.js makes the tabs work;
+   without scripts every panel shows, one under the other)
+   ------------------------------------------------------------------------ */
+.pass { padding: var(--sec-pad) 0; }
+.pass__box { padding: clamp(20px, 3.4vw, 52px); border-radius: var(--r-xl); background: var(--bg-2); }
+.pass__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(30px, 3.4vw, 48px); }
+.ptab {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: background-color .25s, border-color .25s, color .25s, scale .2s;
+}
+.ptab:hover { border-color: var(--fg-3); }
+.ptab:active { scale: .97; }
+.ptab[aria-selected="true"] { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }
+.no-js .pass__tabs { display: none; }
+
+.ppanel + .ppanel { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line-2); }
+.ppanel__title { margin-bottom: 18px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+.is-tabs .ppanel + .ppanel { margin-top: 0; padding-top: 0; border-top: 0; }
+.is-tabs .ppanel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ppanel__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pfact { display: flex; flex-direction: column; padding-right: clamp(20px, 3vw, 44px); }
+.pfact + .pfact { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid #38383a; }
+.pfact dt { font-size: 15px; font-weight: 600; color: var(--fg-2); }
+.pfact__big { margin-top: 6px; font-size: clamp(34px, 2.2vw + 20px, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; color: var(--fg); text-wrap: balance; }
+.pfact__text { max-width: 34ch; margin-top: 12px; font-size: 16px; line-height: 1.45; color: var(--fg-2); text-wrap: pretty; }
+.ppanel__cta { margin-top: clamp(28px, 3vw, 40px); }
+.ppanel.is-swapped .pfact, .ppanel.is-swapped .ppanel__cta { animation: fade-up .5s var(--ease-out) both; }
+.ppanel.is-swapped .pfact:nth-child(2) { animation-delay: .05s; }
+.ppanel.is-swapped .pfact:nth-child(3) { animation-delay: .1s; }
+.ppanel.is-swapped .ppanel__cta { animation-delay: .14s; }
+@media (max-width: 734px) {
+  .pass__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ptab { padding-inline: 12px; }
+  .ppanel__facts { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .pfact { padding: 0; }
+  .pfact + .pfact { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}

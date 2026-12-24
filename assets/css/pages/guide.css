@@ -1,0 +1,124 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: the planning guide (planning-guide.html)
+   Season tabs for the packing list, a bar chart of heights, the PDF sign-up
+   (components/signup.js), and print styles, so the owner can make the PDF
+   with the browser's "Save as PDF".
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Packing, by season
+   ------------------------------------------------------------------------ */
+.pack { display: grid; gap: 16px; margin-top: clamp(28px, 3vw, 40px); }
+@media (min-width: 1000px) { .pack { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; } .pack__tabs { grid-column: 1 / -1; } }
+.pack__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pack__tabs button {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-height: 64px;
+  padding: 12px 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--bg-2);
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, scale .2s;
+}
+.pack__tabs button span { font-size: 13px; font-weight: 500; color: var(--fg-3); transition: color .25s; }
+.pack__tabs button::before { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--c); opacity: .55; transition: opacity .25s, height .25s; }
+.pack__tabs button:hover::before { opacity: 1; }
+.pack__tabs button:active { scale: .97; }
+.pack__tabs button[aria-selected="true"] { background: var(--c); background: color-mix(in srgb, var(--c) 76%, #000); color: #fff; } /* darkened, so white text reads */
+.pack__tabs button[aria-selected="true"] span { color: rgba(255, 255, 255, .82); }
+.pack__tabs button[aria-selected="true"]::before { opacity: 0; }
+@media (max-width: 599px) { .pack__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.pack__panel, .pack__always { padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--bg-2); }
+.pack__panel { border-top: 3px solid var(--c); }
+.pack__panel + .pack__panel { margin-top: 16px; } /* without the script, all four show */
+.js .pack__panel + .pack__panel { margin-top: 0; }
+.pack__panel.is-in { animation: pack-in .45s var(--ease-out); }
+@keyframes pack-in { from { opacity: 0; translate: 0 8px; } }
+.pack__h { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+.pack__temps { margin: 8px 0 20px; font-size: 15px; font-weight: 600; color: var(--c); filter: brightness(1.45) saturate(.9); font-variant-numeric: tabular-nums; }
+.pack__always .pack__h { margin-bottom: 20px; }
+.pack .ticks li { font-size: 16px; }
+
+/* ---------------------------------------------------------------------------
+   Heights: one bar per place, longest at the top
+   ------------------------------------------------------------------------ */
+.heights { display: grid; gap: 14px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--bg-2); }
+.heights li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; font-size: 15px; }
+.heights span { color: var(--fg-2); }
+.heights strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.heights li::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 8px;
+  width: calc(var(--h) / 4000 * 100%);
+  border-radius: 4px;
+  background: var(--data);
+  transform-origin: left center;
+  transition: transform .9s var(--ease-out);
+}
+.heights li:nth-child(2)::after { transition-delay: .06s; }
+.heights li:nth-child(3)::after { transition-delay: .12s; }
+.heights li:nth-child(4)::after { transition-delay: .18s; }
+.heights li:nth-child(5)::after { transition-delay: .24s; }
+.heights li:nth-child(6)::after { transition-delay: .3s; }
+.js .heights:not(.is-drawn) li::after { transform: scaleX(0); }
+
+/* ---------------------------------------------------------------------------
+   The PDF
+   ------------------------------------------------------------------------ */
+.getpdf { display: grid; gap: 28px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: radial-gradient(120% 140% at 0% 0%, rgba(240, 113, 92, .2), transparent 55%), var(--bg-2); }
+@media (min-width: 1000px) { .getpdf { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 56px; } }
+.getpdf .band__text { margin-top: 12px; }
+[data-owner="newsletter"] { margin-bottom: 18px; }
+
+/* the sign-up form (components/signup.js), here and on the guest trip page */
+.signup { display: grid; gap: 12px; }
+.signup__label { font-size: 13px; font-weight: 600; color: var(--fg-3); }
+.signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup__row .field { flex: 1 1 240px; min-width: 0; }
+.signup__row .btn { flex: none; min-height: 48px; }
+.signup__check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--fg-2); cursor: pointer; }
+.signup__check input { width: 18px; height: 18px; accent-color: var(--data); }
+.signup__note { font-size: 13px; color: var(--fg-3); }
+.signup .field[aria-invalid="true"] { border-color: #ff6961; box-shadow: 0 0 0 3px rgba(255, 105, 97, .18); }
+.signup__done { padding: 18px 20px; border-radius: 18px; background: var(--bg-3); font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+.signup__done strong { display: block; margin-bottom: 4px; font-size: 17px; color: var(--fg); }
+.signup__done .btn { margin: 14px 10px 0 0; }
+
+/* an enquiry form (the partners page): more fields, in pairs on wider screens */
+.enquiry { gap: 16px; }
+.enquiry label { display: grid; gap: 8px; }
+.enquiry__row { display: grid; gap: 16px; }
+@media (min-width: 600px) { .enquiry__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+textarea.field { min-height: 120px; resize: vertical; font: inherit; font-size: 16px; line-height: 1.45; }
+
+/* ---------------------------------------------------------------------------
+   Printing (Save as PDF): light paper, the text only
+   ------------------------------------------------------------------------ */
+@media print {
+  :root { --fg: #1d1d1f; --fg-2: #424245; --fg-3: #6e6e73; --bg: #fff; --bg-2: #fff; --line: #d2d2d7; --line-2: #e8e8ed; }
+  body { background: #fff; color: #1d1d1f; }
+  .nav, .toc, .footer, .toast, .skip-link, .contact, .cta, .notes, #pdf, .phero__actions, .phero__media, [data-owner] { display: none !important; }
+  .phero, .phero--photo { min-height: 0; padding: 0 0 12pt; background: none; color: #1d1d1f; }
+  .phero__title { font-size: 28pt; color: #1d1d1f; }
+  .phero__lead { color: #424245; }
+  .band { padding: 14pt 0; break-inside: avoid-page; }
+  .band__title { font-size: 18pt; }
+  .tile, .pack__panel, .pack__always, .heights { border: 1px solid #d2d2d7; break-inside: avoid; }
+  .pack__tabs { display: none; }
+  .pack__panel[hidden] { display: block !important; }
+  .pack__panel + .pack__panel { margin-top: 10pt; }
+  .heights li::after { transform: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+}

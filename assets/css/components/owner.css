@@ -1,0 +1,119 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: the owner's blocks and forms
+   "To add before launch" placeholders (components/owner-blocks.js), the reply
+   promise and office hours, "Book a 15-minute call" (components/call.js),
+   form fields and the sign-up form. Used on About, Plan, the regional pages,
+   the planning guide and the guest trip page.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   "To add before launch": shown only while AC.OWNER.draft is true, where a
+   detail only the owner can give is still missing
+   ------------------------------------------------------------------------ */
+.todo {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 20px 22px;
+  border: 1.5px dashed rgba(255, 156, 138, .45);
+  border-radius: var(--r-lg);
+  background: repeating-linear-gradient(-45deg, rgba(255, 156, 138, .035) 0 10px, transparent 10px 20px);
+  color: var(--fg-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.todo__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--link); }
+.todo__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--data); }
+.todo__label { font-size: 17px; font-weight: 600; color: var(--fg); }
+.todo__hint { color: var(--fg-3); }
+.todo code { font-size: .9em; color: #ffd2c9; overflow-wrap: anywhere; }
+.todo--inline { display: inline-grid; padding: 12px 16px; }
+.footer .todo, .notes .todo { border-color: rgba(158, 42, 28, .35); background: none; }
+
+/* The reply promise and office hours */
+.promise { display: grid; gap: 24px; padding: clamp(28px, 3.4vw, 48px); border-radius: var(--r-xl); background: var(--bg-2); }
+@media (min-width: 900px) { .promise { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
+.promise__big { font-size: clamp(32px, 2.6vw + 16px, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.promise__big em { font-style: normal; color: var(--data); }
+.promise__sub { margin-top: 12px; font-size: 17px; color: var(--fg-2); }
+.hours { display: grid; gap: 10px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--bg-3); font-size: 15px; }
+.hours__row { display: flex; justify-content: space-between; gap: 16px; }
+.hours__row span:first-child { color: var(--fg-3); }
+.hours__row strong { font-variant-numeric: tabular-nums; }
+.hours__now { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.hours__now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; }
+.hours__now.is-open::before { background: #30d158; box-shadow: 0 0 0 4px rgba(48, 209, 88, .18); }
+
+/* ---------------------------------------------------------------------------
+   Book a 15-minute call (assets/js/components/call.js)
+   ------------------------------------------------------------------------ */
+.call { display: grid; gap: clamp(24px, 3vw, 40px); padding: clamp(24px, 3vw, 44px); border-radius: var(--r-xl); background: var(--bg-2); }
+@media (min-width: 900px) { .call { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.call__title { font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; }
+.call__text { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--fg-2); }
+.call__form { display: grid; gap: 18px; }
+/* grid children default to min-width: auto, which lets the scrolling day strip push the card wider */
+.call > *, .call__form > * { min-width: 0; }
+.call__label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
+.call__days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.call__days::-webkit-scrollbar { display: none; }
+.call__day {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 62px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.call__day strong { font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.call__day span { color: var(--fg-3); }
+.call__day[aria-pressed="true"] { border-color: #f5f5f7; background: #f5f5f7; color: #1d1d1f; }
+.call__day[aria-pressed="true"] span { color: #6e6e73; }
+.call__times { display: flex; flex-wrap: wrap; gap: 8px; }
+.call__times .chip { font-variant-numeric: tabular-nums; }
+.call__times .chip.is-off { opacity: .45; }
+.call__row { display: grid; gap: 12px; }
+@media (min-width: 600px) { .call__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-3);
+  color: var(--fg);
+  font-size: 16px;
+}
+.field:focus { border-color: var(--link); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
+.call__summary { padding: 16px 18px; border-radius: 16px; background: var(--bg-3); font-size: 15px; line-height: 1.5; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.call__summary strong { color: var(--fg); }
+.call__summary .warn { display: block; margin-top: 6px; color: #ffd60a; }
+.call__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.call__note { font-size: 13px; color: var(--fg-3); }
+
+/* ---------------------------------------------------------------------------
+   Sign-up form (planning guide, yearly letter)
+   ------------------------------------------------------------------------ */
+.signup { display: grid; gap: 14px; max-width: 520px; }
+.signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup__row .field { flex: 1 1 220px; }
+.signup__note { font-size: 13px; color: var(--fg-3); }
+.signup__done { padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, .12); color: #a6f0b9; font-size: 15px; }
+
+
+.btn.is-disabled { opacity: .45; }
+
+/* A refund table (policy-cancel) */
+.refunds { display: grid; gap: 0; }
+.refunds div { display: grid; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+@media (min-width: 600px) { .refunds div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.refunds dt { font-weight: 600; color: var(--fg); }
+.refunds dd { margin: 0; color: var(--fg-2); }

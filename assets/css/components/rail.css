@@ -1,0 +1,28 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: sideways scrollers
+   Rows of cards that start in line with the page content and run off the
+   right edge, one snap point per card (home page). Behaviour is in
+   assets/js/components/rail.js.
+   ========================================================================== */
+.rail {
+  /* the gap from the screen edge to the content: cards start where headings do */
+  --rail-pad: max(var(--gutter), (100% - var(--wrap)) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-pad);
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.rail__track {
+  display: flex;
+  gap: clamp(14px, 1.4vw, 20px);
+  width: max-content;
+  margin: 0;
+  padding: 6px var(--rail-pad) 12px;
+  list-style: none;
+}
+.rail__track > * { flex: none; scroll-snap-align: start; }
+
+.rail-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }

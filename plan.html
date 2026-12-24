@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<!-- The blocks between "partial:" comments are copied from the partials/ folder.
+     Edit them there, then run: node tools/sync-partials.mjs -->
+<html lang="en" class="no-js">
+<head>
+<!-- partial:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nature Tours and Travels Paro">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Dzongkha font, only the letters the site uses: sync-partials fills in the text= list -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jomolhari&amp;display=swap&amp;text=%E0%BC%8B%E0%BC%8D%E0%BD%80%E0%BD%81%E0%BD%82%E0%BD%84%E0%BD%90%E0%BD%91%E0%BD%93%E0%BD%94%E0%BD%95%E0%BD%96%E0%BD%98%E0%BD%9F%E0%BD%A0%E0%BD%A1%E0%BD%A2%E0%BD%A3%E0%BD%A4%E0%BD%A6%E0%BD%B2%E0%BD%B4%E0%BD%BA%E0%BD%BC%E0%BE%90%E0%BE%A4%E0%BE%B2">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <script>document.documentElement.className = 'js';</script>
+<!-- /partial:head -->
+  <title>Plan a trip · Nature Tours and Travels Paro</title>
+  <meta name="claude:search" content="A trip planner for a private tour of Bhutan: pick the kind of trip, nights, month, travellers, passport and hotels, and it writes a price request to send by email or WhatsApp. A summary card beside the steps updates with each choice. Below are how booking works, what happens if something goes wrong, and a short call before booking. Dark, with photo tiles. Similar to a booking form or quote request.">
+  <meta name="description" content="Plan a private trip to Bhutan: choose the kind of trip, dates, travellers and hotels, and send it to us for a day-by-day itinerary and a price.">
+  <meta property="og:title" content="Plan a trip · Nature Tours and Travels Paro">
+  <meta property="og:description" content="Plan a private trip to Bhutan: choose the kind of trip, dates, travellers and hotels, and send it to us for a day-by-day itinerary and a price.">
+  <meta property="og:image" content="assets/photos/og.jpg">
+  <link rel="stylesheet" href="assets/css/components/journeys.css">
+  <link rel="stylesheet" href="assets/css/components/modal.css">
+  <link rel="stylesheet" href="assets/css/components/owner.css">
+  <link rel="stylesheet" href="assets/css/pages/plan.css">
+<!-- jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TravelAgency",
+   "@id": "/#organization",
+   "name": "Nature Tours and Travels Paro",
+   "description": "Private tours, treks and festival trips in Bhutan, planned and guided from Paro.",
+   "email": "dorjichencho463@gmail.com",
+   "telephone": "+975 17 60 46 18",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paro",
+    "addressCountry": "BT"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Bhutan"
+   },
+   "priceRange": "Price on request"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Plan a trip",
+     "item": "plan.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /jsonld -->
+</head>
+<body class="top-dark" data-page="plan">
+<!-- partial:header -->
+<a class="skip-link" href="#main" lang="en">Skip to content</a>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav is-top" id="nav" lang="en">
+  <div class="nav__bar">
+    <a class="brand" href="index.html" aria-label="Nature Tours and Travels Paro, home">
+      <svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg>
+      <span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="trips.html">Trips</a>
+      <a href="places.html">Places</a>
+      <a href="festivals.html">Festivals</a>
+      <a href="when-to-go.html">When to go</a>
+      <a href="visas-and-fees.html">Visas &amp; fees</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <div class="nav__end">
+      <p class="nav__clock" title="Local time in Paro (UTC+6)"><span>Paro</span> <time data-paro-time>&nbsp;</time></p>
+      <a class="btn btn--primary btn--xs" href="plan.html" aria-current="page">Plan a trip</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="trips.html" style="--i:0">Trips</a>
+      <a href="places.html" style="--i:1">Places</a>
+      <a href="festivals.html" style="--i:2">Festivals</a>
+      <a href="when-to-go.html" style="--i:3">When to go</a>
+      <a href="visas-and-fees.html" style="--i:4">Visas &amp; fees</a>
+      <a href="faq.html" style="--i:5">FAQ</a>
+      <a href="plan.html" aria-current="page" style="--i:6" class="mobile-menu__cta">Plan a trip</a>
+    </nav>
+    <nav class="mobile-menu__more" aria-label="More">
+      <a href="places.html#experiences" style="--i:7">Things to do</a>
+      <a href="plan.html#how" style="--i:8">How booking works</a>
+      <a href="regional.html" style="--i:9">From India, Bangladesh or the Maldives</a>
+      <a href="journal.html" style="--i:10">Journal</a>
+      <a href="about.html" style="--i:11">About us</a>
+    </nav>
+    <p class="mobile-menu__dz"><span class="dz" lang="dz">འབྲུག་ཡུལ</span> Druk Yul, the Bhutanese name for Bhutan</p>
+  </div>
+</header>
+<!-- /partial:header -->
+
+<main id="main">
+
+<!-- ============================== PLANNER ============================== -->
+<section class="plan" id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h1 class="section-title" id="plan-title">Plan a trip</h1>
+        <p class="lead">Choose a few options and ask us for a price. We reply with a day-by-day itinerary and one price for the whole trip.</p>
+      </div>
+    </header>
+    <form class="planner" id="planner" novalidate>
+      <div class="planner__steps">
+        <fieldset class="step">
+          <legend>Kind of trip</legend>
+          <div class="opts opts--style">
+            <label class="opt"><input type="radio" name="style" value="culture">
+              <span class="opt__box"><img src="assets/photos/dzongWall-800.webp" srcset="assets/photos/dzongWall-800.webp 800w, assets/photos/dzongWall-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>Sightseeing</b><span>Dzongs, temples, towns and valleys</span></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="festival">
+              <span class="opt__box"><img src="assets/photos/maskDancer-800.webp" srcset="assets/photos/maskDancer-800.webp 800w, assets/photos/maskDancer-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>Festivals</b><span>Plan the trip around a tshechu</span></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="trek">
+              <span class="opt__box"><img src="assets/photos/trekRidge-800.webp" srcset="assets/photos/trekRidge-800.webp 800w, assets/photos/trekRidge-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>Trekking</b><span>Camping treks with a cook and pack horses</span></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="slow">
+              <span class="opt__box"><img src="assets/photos/monkBench-800.webp" srcset="assets/photos/monkBench-800.webp 800w, assets/photos/monkBench-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>Easy pace</b><span>Short drives, farm stays, hot stone baths</span></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="mixed">
+              <span class="opt__box"><img src="assets/photos/flagsWheels-800.webp" srcset="assets/photos/flagsWheels-800.webp 800w, assets/photos/flagsWheels-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>A mix</b><span>Some sightseeing, some walking</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>How long</legend>
+          <div class="range">
+            <input type="range" id="nights" name="nights" min="3" max="16" step="1" value="7" aria-describedby="nights-out">
+            <output class="range__out" id="nights-out" for="nights"><span>7</span> <small>nights</small></output>
+          </div>
+          <div class="quick" role="group" aria-label="Common lengths">
+            <button type="button" class="pill" data-nights="4">4 nights</button>
+            <button type="button" class="pill" data-nights="6">6 nights</button>
+            <button type="button" class="pill" data-nights="8">8 nights</button>
+            <button type="button" class="pill" data-nights="11">11 nights</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>When</legend>
+          <div class="chips" id="month-chips"></div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>Who’s coming</legend>
+          <div class="travellers">
+            <div class="trow"><div><b>Adults</b><span>12 and over</span></div>
+              <div class="stepper" data-field="adults"><button type="button" data-delta="-1" aria-label="Fewer adults">−</button><output aria-live="polite">2</output><button type="button" data-delta="1" aria-label="More adults">+</button></div></div>
+            <div class="trow"><div><b>Children</b><span>6 to 11</span></div>
+              <div class="stepper" data-field="kids"><button type="button" data-delta="-1" aria-label="Fewer children">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="More children">+</button></div></div>
+            <div class="trow"><div><b>Under 6</b><span>No daily fee</span></div>
+              <div class="stepper" data-field="infants"><button type="button" data-delta="-1" aria-label="Fewer children under 6">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="More children under 6">+</button></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" id="step-pass">
+          <legend>Passports</legend>
+          <p class="step__hint">Visas and fees depend on it. A mixed group? Tell us in the notes.</p>
+          <div class="opts opts--pass">
+            <label class="opt"><input type="radio" name="pass" value="intl"><span class="opt__box opt__box--text"><span class="opt__txt"><b>International</b><span>Most passports. We apply for your visa.</span></span></span></label>
+            <label class="opt"><input type="radio" name="pass" value="regional"><span class="opt__box opt__box--text"><span class="opt__txt"><b>Regional</b><span>India, Bangladesh or the Maldives. Different entry rules and fees.</span></span></span></label>
+          </div>
+          <div class="region" id="region" hidden>
+            <p class="region__q" id="region-q">Which country?</p>
+            <div class="chips" role="group" aria-labelledby="region-q">
+              <button type="button" class="chip" data-region="india">India</button>
+              <button type="button" class="chip" data-region="bangladesh">Bangladesh</button>
+              <button type="button" class="chip" data-region="maldives">Maldives</button>
+            </div>
+            <p class="region__note" id="region-note" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>Hotels</legend>
+          <div class="opts opts--stay">
+            <label class="opt"><input type="radio" name="stay" value="comfort"><span class="opt__box opt__box--text"><span class="opt__txt"><b>3-star</b><span>Simple, clean, often family-run</span></span></span></label>
+            <label class="opt"><input type="radio" name="stay" value="boutique"><span class="opt__box opt__box--text"><span class="opt__txt"><b>4-star</b><span>More space and better food</span></span></span></label>
+            <label class="opt"><input type="radio" name="stay" value="luxury"><span class="opt__box opt__box--text"><span class="opt__txt"><b>5-star</b><span>Aman, COMO and Six Senses lodges</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>Must-sees</legend>
+          <p class="step__hint">Anything you want to make sure we include?</p>
+          <div class="chips" id="must-chips"></div>
+        </fieldset>
+
+        <fieldset class="step step--last">
+          <legend>Your details</legend>
+          <div class="fields">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="field__err" id="err-name"></p></div>
+            <div class="field"><label for="f-email">Email <span class="opt-label">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"><p class="field__err" id="err-email"></p></div>
+            <div class="field"><label for="f-country">Country <span class="opt-label">(optional)</span></label><input id="f-country" name="country" autocomplete="country-name"></div>
+            <div class="field"><label for="f-phone">WhatsApp or phone <span class="opt-label">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field field--full"><label for="f-notes">Anything else <span class="opt-label">(optional)</span></label><textarea id="f-notes" name="notes" rows="4" placeholder="Dietary needs, a birthday on the trip, anything we should know"></textarea></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="summary" id="summary" aria-labelledby="sum-title">
+        <div class="summary__media">
+          <img id="sum-img" alt="" loading="lazy" decoding="async">
+          <div class="summary__head">
+            <p>Your trip</p>
+            <h2 id="sum-title">8-day sightseeing trip</h2>
+          </div>
+        </div>
+        <div class="summary__body">
+          <div class="sum-route" id="sum-route"></div>
+          <dl class="sum-list">
+            <div><dt>When</dt><dd id="sum-when"></dd></div>
+            <div><dt>Who</dt><dd id="sum-who"></dd></div>
+            <div><dt>Passports</dt><dd id="sum-pass"></dd></div>
+            <div><dt>Hotels</dt><dd id="sum-stay"></dd></div>
+            <div><dt>Must-sees</dt><dd id="sum-must"></dd></div>
+          </dl>
+          <p class="sum-fest" id="sum-fest" hidden></p>
+          <div class="quote">
+            <p class="quote__big">Price on request</p>
+            <p class="quote__note">Send us this plan and we’ll reply with a day-by-day itinerary and one price: hotels, meals, guide, car, entrance fees, the visa or entry permit, and the government fees.</p>
+          </div>
+          <p class="sum-match" id="sum-match"></p>
+          <div class="summary__actions">
+            <p class="summary__ask">Ask us for a price</p>
+            <a class="btn btn--primary btn--lg" id="send-email" data-send="email" href="#plan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Email us</span></a>
+            <a class="btn btn--light btn--lg" id="send-wa" data-send="whatsapp" href="#plan" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.3-3.4A7.4 7.4 0 0 1 4.5 12z"/></svg><span>WhatsApp us</span></a>
+          </div>
+          <button type="button" class="link-chevron summary__copy" id="copy-trip">Copy the trip details</button>
+          <p class="summary__fine">Nothing is booked or paid at this stage.</p>
+          <div class="sent" id="sent" hidden>
+            <p class="sent__title" id="sent-title">Last step: press send</p>
+            <p class="sent__text" id="sent-text"></p>
+            <details class="sent__msg"><summary>Show the message</summary><pre id="sent-msg"></pre></details>
+          </div>
+        </div>
+      </aside>
+    </form>
+  </div>
+  <div class="plan-bar" id="plan-bar" aria-hidden="true">
+    <p><b id="bar-title">8 days</b> <span id="bar-sub">2 travellers</span></p>
+    <a class="btn btn--primary btn--sm" href="#summary" tabindex="-1">Get a price</a>
+  </div>
+</section>
+
+<!-- ============================== HOW BOOKING WORKS ============================== -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="how-title">How booking works</h2>
+      </div>
+    </header>
+    <ol class="steps" role="list">
+      <li>
+        <h3>Tell us roughly what you want</h3>
+        <p>Use the planner above, or email or WhatsApp us with your dates and how many of you are coming.</p>
+      </li>
+      <li>
+        <h3>We send an itinerary and a price</h3>
+        <p>Day by day, with the hotels named. One price covers hotels, meals, guide, car, entrance fees, the visa or entry permit, and the SDF.</p>
+      </li>
+      <li>
+        <h3>You confirm, we do the paperwork</h3>
+        <p>We arrange your visa or entry permit, pay the SDF and book the hotels. You book your flights to Paro, and we can help with those.</p>
+      </li>
+      <li>
+        <h3>We meet you at Paro airport</h3>
+        <p>Your guide and driver are waiting outside arrivals and stay with you until you fly out.</p>
+      </li>
+    </ol>
+    <p class="how__more"><a class="link-chevron" href="sample-quote.html">See what a quote looks like</a> <a class="link-chevron" href="#call">Talk it through on a 15-minute call</a></p>
+  </div>
+</section>
+
+<!-- ============================== WHAT IF ============================== -->
+<section class="whatif" id="what-if" aria-labelledby="whatif-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="whatif-title">What if…</h2>
+        <p class="lead">The questions people ask just before they book. Straight answers, and what we do about each.</p>
+      </div>
+    </header>
+    <div class="wi">
+      <article class="wi__item" id="what-if-flight">
+        <h3 class="wi__q">…the flight to Paro is cancelled by weather?</h3>
+        <div class="wi__a">
+          <p>Paro airport is in a narrow valley, and planes land only in daylight and good visibility, so flights are sometimes delayed or cancelled, most often in the monsoon months. The airline puts you on the next flight it can, and we change your plan around the new arrival time.</p>
+          <p><strong>Leave a day</strong> between your flight out of Paro and any long-haul connection, and buy travel insurance that covers delays.</p>
+          <div data-owner="policy-flight"></div>
+        </div>
+      </article>
+      <article class="wi__item" id="what-if-altitude">
+        <h3 class="wi__q">…I get altitude sickness?</h3>
+        <div class="wi__a">
+          <p>Paro is at about 2,200 m and Thimphu about 2,300 m. Most people feel nothing worse than a little breathlessness on stairs; a headache or poor sleep in the first night or two is common. It matters more on the passes above 3,000 m and on treks above 4,000 m.</p>
+          <p>Our itineraries start in the lower valleys before going higher, and our treks climb gradually. If you feel unwell, tell your guide straight away: the cure is to go down, and on a trek your guide turns back with you. There are hospitals in Paro, Thimphu and every district town. Make sure your insurance covers emergency evacuation, especially on a trek.</p>
+          <div data-owner="policy-illness"></div>
+        </div>
+      </article>
+      <article class="wi__item" id="what-if-cancel">
+        <h3 class="wi__q">…I have to cancel?</h3>
+        <div class="wi__a">
+          <p>Tell us as soon as you know, and we’ll cancel what we can before charges apply. Travel insurance with cancellation cover is worth having for a trip this far away.</p>
+          <div data-owner="policy-cancel"></div>
+        </div>
+      </article>
+      <article class="wi__item" id="what-if-pay">
+        <h3 class="wi__q">…how and when do I pay?</h3>
+        <div class="wi__a">
+          <p>The Bhutanese visa is issued only once the daily fee for every night of your stay has been paid, so that part is due before we apply for it. Everything is in your written quote first, so you know the total before you pay anything.</p>
+          <div data-owner="policy-payment"></div>
+          <p class="wi__rupees"><span data-owner="rupees" data-yes="Guests from India can pay in Indian rupees." data-no="We take payment in US dollars, including from India."></span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="callband" id="call" aria-label="Book a call">
+  <div class="wrap">
+    <div data-call></div>
+    <nav class="pager" aria-label="Next page"><a href="faq.html"><small>Next</small><span class="link-chevron">Practical questions</span></a></nav>
+  </div>
+</section>
+
+<!-- partial:contact -->
+<section class="cta dark" id="contact" aria-labelledby="cta-title">
+  <div class="cta__bg">
+    <picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/photos/hazySunrise-p600.webp 600w, assets/photos/hazySunrise-p1200.webp 1200w" sizes="100vw"><img src="assets/photos/hazySunrise-1600.webp" srcset="assets/photos/hazySunrise-800.webp 800w, assets/photos/hazySunrise-1600.webp 1600w, assets/photos/hazySunrise-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="cta__inner">
+    <p class="cta__dz dz" lang="dz" aria-hidden="true">བཀྲ་ཤིས་བདེ་ལེགས།</p>
+    <h2 class="cta__title" id="cta-title">Talk to us in Paro</h2>
+    <p class="cta__text">Send us your dates and roughly what you’d like to do.</p>
+    <p class="cta__time" data-paro-time-sentence hidden></p>
+    <div class="cta__actions">
+      <a class="btn btn--primary btn--lg" href="plan.html#plan">Plan a trip</a>
+      <a class="btn btn--glass btn--lg" data-site="whatsapp" data-keep-text href="#contact">WhatsApp us</a>
+    </div>
+    <p class="cta__contact"><a data-site="email" href="#contact">dorjichencho463@gmail.com</a> · <a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+  </div>
+</section>
+<!-- /partial:contact -->
+
+</main>
+
+<aside class="notes" aria-label="Notes">
+  <div class="wrap">
+    <ol class="footnotes">
+      <li>Itineraries are samples. Every trip is private and confirmed in a written quote.</li>
+    </ol>
+  </div>
+</aside>
+
+<!-- partial:footer -->
+<footer class="footer" lang="en">
+  <div class="footer__flags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="index.html" aria-label="Nature Tours and Travels Paro, home"><svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg><span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span></a>
+        <p>Private tours and treks · Based in <span data-site="location">Paro, Bhutan</span></p>
+        <p><a data-site="email" href="#contact">dorjichencho463@gmail.com</a><br><a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+      </div>
+      <nav aria-label="Itineraries">
+        <h2>Itineraries</h2>
+        <ul role="list" id="footer-journeys"></ul>
+      </nav>
+      <nav aria-label="Plan">
+        <h2>Plan</h2>
+        <ul role="list">
+          <li><a href="plan.html">Plan a trip</a></li>
+          <li><a href="trips.html#compare">Compare itineraries</a></li>
+          <li><a href="when-to-go.html">When to go</a></li>
+          <li><a href="festivals.html">Festival dates</a></li>
+          <li><a href="visas-and-fees.html">Visas and fees</a></li>
+          <li><a href="plan.html#how">How booking works</a></li>
+          <li><a href="sample-quote.html">A sample quote</a></li>
+          <li><a href="planning-guide.html">Planning guide</a></li>
+          <li><a href="faq.html">Practical questions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ideas">
+        <h2>Ideas</h2>
+        <ul role="list">
+          <li><a href="places.html#experiences">Things to do</a></li>
+          <li><a href="honeymoon.html">Honeymoons</a></li>
+          <li><a href="families.html">Families</a></li>
+          <li><a href="solo-women.html">Women travelling solo</a></li>
+          <li><a href="slow-travel.html">An easy pace</a></li>
+          <li><a href="pilgrimage.html">Pilgrimage</a></li>
+          <li><a href="luxury.html">Luxury</a></li>
+          <li><a href="journal.html">Journal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul role="list">
+          <li><a href="about.html">About us</a></li>
+          <li><a href="about.html#guides-title">Our guides</a></li>
+          <li><a href="partners.html">For travel agents</a></li>
+          <li><a href="regional.html">From India, Bangladesh or the Maldives</a></li>
+          <li><a href="regional-hi.html" lang="hi" hreflang="hi">हिन्दी में</a></li>
+          <li><a href="regional-bn.html" lang="bn" hreflang="bn">বাংলায়</a></li>
+          <li><a href="trip.html">Your trip page</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Nature Tours and Travels Paro</p>
+      <p>Licence no. <span data-site="licence">50000188</span> · Department of Industry, Bhutan</p>
+    </div>
+    <p class="footer__dev">This site doesn’t set cookies or use analytics. Your trip plan is saved only in this browser, so it’s still there when you come back.</p>
+    <p class="credits">Photos by <span id="credits-list"></span>, on <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" lang="en"></div>
+<!-- /partial:footer -->
+<!-- partial:modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal__content" id="modal-content"></div>
+  </div>
+</div>
+<!-- /partial:modal -->
+
+<!-- partial:scripts -->
+<script src="assets/js/data/site.js" defer></script>
+<script src="assets/js/data/owner.js" defer></script>
+<script src="assets/js/data/photos.js" defer></script>
+<script src="assets/js/data/trips.js" defer></script>
+<script src="assets/js/core/utils.js" defer></script>
+<script src="assets/js/core/trip-store.js" defer></script>
+<script src="assets/js/core/site.js" defer></script>
+<!-- /partial:scripts -->
+<script src="assets/js/data/seasons.js" defer></script>
+<script src="assets/js/data/experiences.js" defer></script>
+<script src="assets/js/components/modal.js" defer></script>
+<script src="assets/js/components/journeys.js" defer></script>
+<script src="assets/js/components/planner.js" defer></script>
+<script src="assets/js/components/owner-blocks.js" defer></script>
+<script src="assets/js/components/call.js" defer></script>
+</body>
+</html>

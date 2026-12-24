@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<!-- The blocks between "partial:" comments are copied from the partials/ folder.
+     Edit them there, then run: node tools/sync-partials.mjs -->
+<html lang="en" class="no-js">
+<head>
+<!-- partial:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nature Tours and Travels Paro">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Dzongkha font, only the letters the site uses: sync-partials fills in the text= list -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jomolhari&amp;display=swap&amp;text=%E0%BC%8B%E0%BC%8D%E0%BD%80%E0%BD%81%E0%BD%82%E0%BD%84%E0%BD%90%E0%BD%91%E0%BD%93%E0%BD%94%E0%BD%95%E0%BD%96%E0%BD%98%E0%BD%9F%E0%BD%A0%E0%BD%A1%E0%BD%A2%E0%BD%A3%E0%BD%A4%E0%BD%A6%E0%BD%B2%E0%BD%B4%E0%BD%BA%E0%BD%BC%E0%BE%90%E0%BE%A4%E0%BE%B2">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <script>document.documentElement.className = 'js';</script>
+<!-- /partial:head -->
+  <title>Nature Tours and Travels Paro</title>
+  <meta name="claude:search" content="The home page of a website for a Bhutan tour company, linking to itineraries, places, a festival calendar, visas and fees, a trip planner, a journal, regional pages in Hindi and Bengali, and a private page for each guest&#x27;s trip. It shows a 3D relief map of the road east that draws itself and can be turned, sample itineraries, things to do and a passport picker for the visa rules. Dark and photo-led, with mist over a cliffside monastery. Similar to a travel agency site.">
+  <meta name="description" content="Private tours and treks in Bhutan, run from Paro. Sample itineraries, places to see, when to go, visa and fee rules, and a trip planner that sends your plan to us for a price.">
+  <meta property="og:title" content="Nature Tours and Travels Paro">
+  <meta property="og:description" content="Private tours and treks in Bhutan, run from Paro. Sample itineraries, places to see, when to go, visa and fee rules, and a trip planner that sends your plan to us for a price.">
+  <meta property="og:image" content="assets/photos/og.jpg">
+  <link rel="stylesheet" href="assets/css/components/journeys.css">
+  <link rel="stylesheet" href="assets/css/components/modal.css">
+  <link rel="stylesheet" href="assets/css/components/lightbox.css">
+  <link rel="stylesheet" href="assets/css/components/rail.css">
+  <link rel="stylesheet" href="assets/css/components/map3d.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+<!-- jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TravelAgency",
+   "@id": "/#organization",
+   "name": "Nature Tours and Travels Paro",
+   "description": "Private tours, treks and festival trips in Bhutan, planned and guided from Paro.",
+   "email": "dorjichencho463@gmail.com",
+   "telephone": "+975 17 60 46 18",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paro",
+    "addressCountry": "BT"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Bhutan"
+   },
+   "priceRange": "Price on request"
+  },
+  {
+   "@type": "WebSite",
+   "name": "Nature Tours and Travels Paro",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- /jsonld -->
+</head>
+<body class="top-dark" data-page="home">
+<!-- partial:header -->
+<a class="skip-link" href="#main" lang="en">Skip to content</a>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav is-top" id="nav" lang="en">
+  <div class="nav__bar">
+    <a class="brand" href="index.html" aria-current="page" aria-label="Nature Tours and Travels Paro, home">
+      <svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg>
+      <span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="trips.html">Trips</a>
+      <a href="places.html">Places</a>
+      <a href="festivals.html">Festivals</a>
+      <a href="when-to-go.html">When to go</a>
+      <a href="visas-and-fees.html">Visas &amp; fees</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <div class="nav__end">
+      <p class="nav__clock" title="Local time in Paro (UTC+6)"><span>Paro</span> <time data-paro-time>&nbsp;</time></p>
+      <a class="btn btn--primary btn--xs" href="plan.html">Plan a trip</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="trips.html" style="--i:0">Trips</a>
+      <a href="places.html" style="--i:1">Places</a>
+      <a href="festivals.html" style="--i:2">Festivals</a>
+      <a href="when-to-go.html" style="--i:3">When to go</a>
+      <a href="visas-and-fees.html" style="--i:4">Visas &amp; fees</a>
+      <a href="faq.html" style="--i:5">FAQ</a>
+      <a href="plan.html" style="--i:6" class="mobile-menu__cta">Plan a trip</a>
+    </nav>
+    <nav class="mobile-menu__more" aria-label="More">
+      <a href="places.html#experiences" style="--i:7">Things to do</a>
+      <a href="plan.html#how" style="--i:8">How booking works</a>
+      <a href="regional.html" style="--i:9">From India, Bangladesh or the Maldives</a>
+      <a href="journal.html" style="--i:10">Journal</a>
+      <a href="about.html" style="--i:11">About us</a>
+    </nav>
+    <p class="mobile-menu__dz"><span class="dz" lang="dz">འབྲུག་ཡུལ</span> Druk Yul, the Bhutanese name for Bhutan</p>
+  </div>
+</header>
+<!-- /partial:header -->
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero dark" id="top" aria-labelledby="hero-title">
+  <div class="hero__sticky">
+    <div class="hero__media">
+      <picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/photos/tigerHero-p700.webp 700w, assets/photos/tigerHero-p1050.webp 1050w, assets/photos/tigerHero-p1400.webp 1400w" sizes="116vw"><img class="hero__img" src="assets/photos/tigerHero-1600.webp" srcset="assets/photos/tigerHero-800.webp 800w, assets/photos/tigerHero-1600.webp 1600w, assets/photos/tigerHero-2400.webp 2400w" sizes="116vw" alt="Taktsang, the Tiger’s Nest monastery, on a sheer cliff above a forested valley" fetchpriority="high"></picture>
+      <div class="hero__shade"></div>
+      <div class="hero__caption">
+        <p class="hero__caption-title">Taktsang, the Tiger’s Nest <span>3,120 m</span></p>
+        <p class="hero__caption-text">Built in 1692 on a cliff about 900 m above the Paro valley. It’s a 2 to 3 hour walk up from the car park; on our sightseeing trips we leave it until near the end, once you’re used to the altitude.</p>
+      </div>
+    </div>
+    <div class="hero__intro">
+      <h1 class="hero__title" id="hero-title">Private tours and treks in Bhutan, from Paro.</h1>
+      <p class="hero__lead">Your own guide, driver and car, with the days planned around you. We handle the visa or entry permit, the government fees and the hotels.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary btn--lg" href="plan.html">Plan a trip</a>
+        <a class="link-chevron" href="trips.html">See sample itineraries</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== INTRO ============================== -->
+<section class="statement dark" id="intro" aria-labelledby="statement-title">
+  <div class="wrap wrap--narrow">
+    <p class="statement__dz dz" lang="dz" aria-hidden="true">སྐུ་གཟུགས་བཟང་པོ་ལགས།</p>
+    <h2 class="statement__title" id="statement-title">Kuzuzangpo la. That’s hello in Dzongkha.</h2>
+    <p class="statement__text">We’re a Bhutanese tour company in Paro, the valley where your plane lands. We only run private trips, so the plan can change on the day: an extra hour at a festival, a different walk if it rains, a farmhouse lunch instead of a hotel buffet.</p>
+    <p class="statement__more">If the month you have in mind is wrong for what you want to do, we’ll tell you, and suggest what works instead.</p>
+  </div>
+</section>
+
+<!-- ============================== SAMPLE ITINERARIES ============================== -->
+<section class="journeys" id="trips" aria-labelledby="journeys-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="journeys-title">Sample itineraries</h2>
+        <p class="lead">One of each kind to start from. All are private, and we change the days, hotels and pace to suit you.</p>
+      </div>
+    </header>
+    <div class="jgrid" id="journey-grid" data-featured><noscript><p class="noscript">Turn on JavaScript to browse the itineraries, or email us and we’ll send them.</p></noscript></div>
+    <div class="journeys__foot">
+      <p class="journeys__more"><a class="link-chevron" href="trips.html">See every itinerary and compare them</a></p>
+      <div class="jnav">
+        <button type="button" class="round-btn" data-jnav="-1" aria-label="Previous itineraries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button type="button" class="round-btn" data-jnav="1" aria-label="More itineraries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== THE ROAD EAST ============================== -->
+<section class="road dark" id="road" aria-labelledby="road-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="road-title">The road east</h2>
+        <p class="lead">From Paro to Bumthang is 345 km and seven stops, over three passes above 3,000 m and down to the rice fields of Punakha.<sup><a href="#fn-1" aria-label="Footnote 1">1</a></sup></p>
+      </div>
+      <a class="link-chevron sec-head__link" href="places.html">Every stop on the Places page</a>
+    </header>
+    <figure class="road__chart">
+      <svg role="img" aria-label="Altitude along the road from Paro to Bumthang: 2,200 m at Paro, 3,100 m on Dochula, 1,250 m at Punakha, 2,900 m at Phobjikha, then over Pele La at 3,420 m to Trongsa at 2,200 m, and over Yotong La at 3,425 m to Bumthang at 2,600 m."></svg>
+    </figure>
+  </div>
+  <div class="rail road__rail" id="road-rail" data-rail tabindex="0" role="region" aria-label="Stops on the road east">
+    <ol class="rail__track" role="list">
+      <li class="rstop" data-stop="0">
+        <a class="rstop__link" href="places.html#stop-paro">
+          <span class="rstop__media"><img src="assets/photos/paroAerial-800.webp" srcset="assets/photos/paroAerial-800.webp 800w, assets/photos/paroAerial-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="A dzong above the green Paro valley, seen from the air" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 0</span>
+          <span class="rstop__name">Paro <span class="dz" lang="dz">སྤ་རོ།</span></span>
+          <span class="rstop__meta">2,200 m · Where you land</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="1">
+        <a class="rstop__link" href="places.html#stop-thimphu">
+          <span class="rstop__media"><img src="assets/photos/thimphuFlags-800.webp" srcset="assets/photos/thimphuFlags-800.webp 800w, assets/photos/thimphuFlags-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="The Thimphu valley seen through strings of prayer flags" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 55</span>
+          <span class="rstop__name">Thimphu <span class="dz" lang="dz">ཐིམ་ཕུ།</span></span>
+          <span class="rstop__meta">2,320 m · 1 hr from Paro</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="2">
+        <a class="rstop__link" href="places.html#stop-dochula">
+          <span class="rstop__media"><img src="assets/photos/dochulaChortens-800.webp" srcset="assets/photos/dochulaChortens-800.webp 800w, assets/photos/dochulaChortens-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="Rows of white chortens with gold tops on Dochula" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 78</span>
+          <span class="rstop__name">Dochula</span>
+          <span class="rstop__meta">3,100 m · 45 min from Thimphu</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="3">
+        <a class="rstop__link" href="places.html#stop-punakha">
+          <span class="rstop__media"><img src="assets/photos/punakhaJacaranda-800.webp" srcset="assets/photos/punakhaJacaranda-800.webp 800w, assets/photos/punakhaJacaranda-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="Punakha Dzong behind flowering trees beside the river" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 120</span>
+          <span class="rstop__name">Punakha <span class="dz" lang="dz">སྤུ་ན་ཁ།</span></span>
+          <span class="rstop__meta">1,250 m · 2 hrs from Dochula</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="4">
+        <a class="rstop__link" href="places.html#stop-phobjikha">
+          <span class="rstop__media"><img src="assets/photos/phobjikhaFarm-800.webp" srcset="assets/photos/phobjikhaFarm-800.webp 800w, assets/photos/phobjikhaFarm-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="Farmhouses at the edge of a golden field in the Phobjikha valley" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 195</span>
+          <span class="rstop__name">Phobjikha</span>
+          <span class="rstop__meta">2,900 m · 3 hrs from Punakha</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="5">
+        <a class="rstop__link" href="places.html#stop-trongsa">
+          <span class="rstop__media"><img src="assets/photos/trongsaFlags-800.webp" srcset="assets/photos/trongsaFlags-800.webp 800w, assets/photos/trongsaFlags-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="Tall prayer flags in blue, white, red, green and yellow against the mountains" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 285</span>
+          <span class="rstop__name">Trongsa <span class="dz" lang="dz">ཀྲོང་གསར།</span></span>
+          <span class="rstop__meta">2,200 m · 3.5 hrs over Pele La</span>
+        </a>
+      </li>
+      <li class="rstop" data-stop="6">
+        <a class="rstop__link" href="places.html#stop-bumthang">
+          <span class="rstop__media"><img src="assets/photos/bumthangCourtyard-800.webp" srcset="assets/photos/bumthangCourtyard-800.webp 800w, assets/photos/bumthangCourtyard-1600.webp 1600w" sizes="(min-width: 735px) 280px, 72vw" alt="Painted stairways in the courtyard of a Bumthang dzong" loading="lazy" decoding="async"></span>
+          <span class="rstop__km">km 345</span>
+          <span class="rstop__name">Bumthang <span class="dz" lang="dz">བུམ་ཐང་།</span></span>
+          <span class="rstop__meta">2,600 m · 2.5 hrs over Yotong La</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <div class="wrap rail-nav">
+    <button type="button" class="round-btn" data-rail-step="-1" aria-controls="road-rail" aria-label="Previous stops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button type="button" class="round-btn" data-rail-step="1" aria-controls="road-rail" aria-label="Next stops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+</section>
+<!-- ============================== THINGS TO DO ============================== -->
+<section class="know" id="things" aria-labelledby="know-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="know-title">Things to do</h2>
+        <p class="lead">Archery, festivals, a farmhouse kitchen, a hot stone bath. Press <span class="plus-inline" aria-hidden="true"></span> on any of them for the details, and add the ones you like to your plan.</p>
+      </div>
+    </header>
+  </div>
+  <div class="rail know__rail" id="know-rail" data-rail tabindex="0" role="region" aria-label="Things to do">
+    <ul class="rail__track" role="list">
+      <li class="kcard" data-exp="archery">
+        <img src="assets/photos/archer-800.webp" srcset="assets/photos/archer-800.webp 800w, assets/photos/archer-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="A Bhutanese archer in a gho drawing a bow" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Sport</p>
+        <h3 class="kcard__title">Watch an archery match</h3>
+        <button class="plus" type="button" aria-label="More about archery"></button>
+      </li>
+      <li class="kcard" data-exp="tshechu">
+        <img src="assets/photos/maskRedGold-800.webp" srcset="assets/photos/maskRedGold-800.webp 800w, assets/photos/maskRedGold-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="Masked dancers in red and gold silk costumes at a festival" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Festivals</p>
+        <h3 class="kcard__title">See a tshechu</h3>
+        <button class="plus" type="button" aria-label="More about tshechu festivals"></button>
+      </li>
+      <li class="kcard" data-exp="monastery">
+        <img src="assets/photos/youngMonks-800.webp" srcset="assets/photos/youngMonks-800.webp 800w, assets/photos/youngMonks-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="Two young monks in red robes sitting in a sunlit doorway" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Monasteries</p>
+        <h3 class="kcard__title">Meditate with a monk</h3>
+        <button class="plus" type="button" aria-label="More about meditating with a monk"></button>
+      </li>
+      <li class="kcard" data-exp="kitchen">
+        <img src="assets/photos/momos-800.webp" srcset="assets/photos/momos-800.webp 800w, assets/photos/momos-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="Steamed momo dumplings in bamboo baskets with a red chilli sauce" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Food</p>
+        <h3 class="kcard__title">Cook at a farmhouse</h3>
+        <button class="plus" type="button" aria-label="More about cooking at a farmhouse"></button>
+      </li>
+      <li class="kcard" data-exp="stonebath">
+        <img src="assets/photos/riverRapids-800.webp" srcset="assets/photos/riverRapids-800.webp 800w, assets/photos/riverRapids-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="A clear mountain river rushing over smooth boulders" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Farmhouses</p>
+        <h3 class="kcard__title">Have a hot stone bath</h3>
+        <button class="plus" type="button" aria-label="More about hot stone baths"></button>
+      </li>
+      <li class="kcard" data-exp="rafting">
+        <img src="assets/photos/riverBlue-800.webp" srcset="assets/photos/riverBlue-800.webp 800w, assets/photos/riverBlue-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="A turquoise glacial river flowing through a forested valley" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Rivers</p>
+        <h3 class="kcard__title">Raft the Mo Chhu</h3>
+        <button class="plus" type="button" aria-label="More about rafting"></button>
+      </li>
+      <li class="kcard" data-exp="trekking">
+        <img src="assets/photos/snowFlags-800.webp" srcset="assets/photos/snowFlags-800.webp 800w, assets/photos/snowFlags-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="Prayer flags strung between snowy pine trees on a mountain pass" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Walking</p>
+        <h3 class="kcard__title">Go trekking</h3>
+        <button class="plus" type="button" aria-label="More about trekking"></button>
+      </li>
+      <li class="kcard" data-exp="crafts">
+        <img src="assets/photos/carvings-800.webp" srcset="assets/photos/carvings-800.webp 800w, assets/photos/carvings-1600.webp 1600w" sizes="(min-width: 735px) 340px, 78vw" alt="Carved and painted woodwork on a dzong window" loading="lazy" decoding="async">
+        <p class="kcard__kicker">Crafts</p>
+        <h3 class="kcard__title">See the thirteen traditional arts</h3>
+        <button class="plus" type="button" aria-label="More about the thirteen traditional arts"></button>
+      </li>
+    </ul>
+  </div>
+  <div class="wrap rail-nav">
+    <button type="button" class="round-btn" data-rail-step="-1" aria-controls="know-rail" aria-label="Previous things to do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button type="button" class="round-btn" data-rail-step="1" aria-controls="know-rail" aria-label="Next things to do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+</section>
+<!-- ============================== RIGHT NOW ============================== -->
+<section class="now" id="now" aria-labelledby="now-title" data-fest-note="2">
+  <div class="wrap">
+    <article class="nowcard">
+      <div class="nowcard__media">
+        <img class="nowcard__img" src="assets/photos/autumnTerraces-800.webp" srcset="assets/photos/autumnTerraces-800.webp 800w, assets/photos/autumnTerraces-1600.webp 1600w" sizes="(min-width: 901px) 52vw, 100vw" alt="Golden rice terraces ready for harvest below forested hills" loading="lazy" decoding="async">
+        <span class="nowcard__chip"></span>
+      </div>
+      <div class="nowcard__body">
+        <p class="nowcard__eyebrow">When to go</p>
+        <h2 class="nowcard__title" id="now-title">Spring and autumn<span>are the busy seasons. Winter is cold, clear and quiet, and summer brings the monsoon.</span></h2>
+        <div class="nowcard__ctas">
+          <a class="btn btn--primary" href="plan.html">Plan a trip</a>
+          <a class="link-chevron" href="when-to-go.html">Month by month</a>
+        </div>
+      </div>
+    </article>
+    <nav class="year-strip" aria-label="Each month on the When to go page">
+      <span class="year-strip__season" style="grid-column: 1 / 3; --c: var(--s-winter)" aria-hidden="true">Winter</span>
+      <span class="year-strip__season" style="grid-column: 3 / 6; --c: var(--s-spring)" aria-hidden="true">Spring</span>
+      <span class="year-strip__season" style="grid-column: 6 / 9; --c: var(--s-summer)" aria-hidden="true">Summer</span>
+      <span class="year-strip__season" style="grid-column: 9 / 12; --c: var(--s-autumn)" aria-hidden="true">Autumn</span>
+      <span class="year-strip__season year-strip__season--end" style="--c: var(--s-winter)" aria-hidden="true">Winter</span>
+      <a href="when-to-go.html#january" style="--c: var(--s-winter)" aria-label="January">Jan</a>
+      <a href="when-to-go.html#february" style="--c: var(--s-winter)" aria-label="February">Feb</a>
+      <a href="when-to-go.html#march" style="--c: var(--s-spring)" aria-label="March">Mar</a>
+      <a href="when-to-go.html#april" style="--c: var(--s-spring)" aria-label="April">Apr</a>
+      <a href="when-to-go.html#may" style="--c: var(--s-spring)" aria-label="May">May</a>
+      <a href="when-to-go.html#june" style="--c: var(--s-summer)" aria-label="June">Jun</a>
+      <a href="when-to-go.html#july" style="--c: var(--s-summer)" aria-label="July">Jul</a>
+      <a href="when-to-go.html#august" style="--c: var(--s-summer)" aria-label="August">Aug</a>
+      <a href="when-to-go.html#september" style="--c: var(--s-autumn)" aria-label="September">Sep</a>
+      <a href="when-to-go.html#october" style="--c: var(--s-autumn)" aria-label="October">Oct</a>
+      <a href="when-to-go.html#november" style="--c: var(--s-autumn)" aria-label="November">Nov</a>
+      <a href="when-to-go.html#december" style="--c: var(--s-winter)" aria-label="December">Dec</a>
+    </nav>
+  </div>
+</section>
+<!-- ============================== PHOTOS ============================== -->
+<section class="gallery dark" id="photos" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="gallery-title">Photos</h2>
+        <p class="lead">Taken by photographers on Unsplash, credited at the bottom of the page.</p>
+      </div>
+    </header>
+    <div class="ggrid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ============================== PASSPORTS ============================== -->
+<section class="pass" id="passport" aria-labelledby="pass-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <h2 class="section-title" id="pass-title">Where’s your passport from?</h2>
+        <p class="lead">The visa and the daily fee depend on it, and visitors from India, Bangladesh and the Maldives have their own rules. Whichever it is, we do the paperwork.</p>
+      </div>
+      <a class="link-chevron sec-head__link" href="visas-and-fees.html">Visas, permits and fees in full</a>
+    </header>
+    <div class="pass__box">
+      <div class="pass__tabs" role="tablist" aria-label="Passport">
+      <button type="button" class="ptab" role="tab" id="pt-india" aria-controls="pp-india" aria-selected="false">India</button>
+      <button type="button" class="ptab" role="tab" id="pt-bangladesh" aria-controls="pp-bangladesh" aria-selected="false">Bangladesh</button>
+      <button type="button" class="ptab" role="tab" id="pt-maldives" aria-controls="pp-maldives" aria-selected="false">The Maldives</button>
+      <button type="button" class="ptab" role="tab" id="pt-other" aria-controls="pp-other" aria-selected="true">Anywhere else</button>
+      </div>
+      <div class="ppanel" role="tabpanel" id="pp-india" aria-labelledby="pt-india">
+        <h3 class="ppanel__title">Indian passports</h3>
+        <dl class="ppanel__facts">
+          <div class="pfact"><dt>Visa</dt><dd class="pfact__big">Not needed</dd><dd class="pfact__text">We arrange your entry permit. You can travel on a passport or a voter ID card.</dd></div>
+          <div class="pfact"><dt>Daily fee<sup><a href="#fn-3" aria-label="Footnote 3">3</a></sup></dt><dd class="pfact__big">Nu 1,200</dd><dd class="pfact__text">a night, paid to the government. The ngultrum is on par with the rupee.</dd></div>
+          <div class="pfact"><dt>With us</dt><dd class="pfact__big">All arranged</dd><dd class="pfact__text">Your permit, a licensed guide, a driver and a car, and certified hotels. We pay the fees for you and list each one in your quote.</dd></div>
+        </dl>
+        <p class="ppanel__cta"><a class="btn btn--primary" href="plan.html#regional-india">Plan a trip from India</a> <a class="link-chevron" href="regional.html">Routes, permits and fees</a> <a class="link-chevron" href="regional-hi.html" lang="hi">हिन्दी में</a></p>
+      </div>
+      <div class="ppanel" role="tabpanel" id="pp-bangladesh" aria-labelledby="pt-bangladesh">
+        <h3 class="ppanel__title">Bangladeshi passports</h3>
+        <dl class="ppanel__facts">
+          <div class="pfact"><dt>Visa</dt><dd class="pfact__big">On arrival</dd><dd class="pfact__text">You get it when you arrive, by air or by road. We prepare the papers beforehand.</dd></div>
+          <div class="pfact"><dt>Daily fee<sup><a href="#fn-3" aria-label="Footnote 3">3</a></sup></dt><dd class="pfact__big">US$15</dd><dd class="pfact__text">a night, for the first 15,000 Bangladeshi visitors each year. We confirm the rate for your dates in your quote.</dd></div>
+          <div class="pfact"><dt>With us</dt><dd class="pfact__big">All arranged</dd><dd class="pfact__text">Your visa, a licensed guide, a driver and a car, and certified hotels. We pay the fees for you and list each one in your quote.</dd></div>
+        </dl>
+        <p class="ppanel__cta"><a class="btn btn--primary" href="plan.html#regional-bangladesh">Plan a trip from Bangladesh</a> <a class="link-chevron" href="regional.html#by-road">By road from Bangladesh</a> <a class="link-chevron" href="regional-bn.html" lang="bn">বাংলায়</a></p>
+      </div>
+      <div class="ppanel" role="tabpanel" id="pp-maldives" aria-labelledby="pt-maldives">
+        <h3 class="ppanel__title">Maldivian passports</h3>
+        <dl class="ppanel__facts">
+          <div class="pfact"><dt>Visa</dt><dd class="pfact__big">On arrival</dd><dd class="pfact__text">You get it when you land in Paro. We prepare the papers beforehand.</dd></div>
+          <div class="pfact"><dt>Daily fee<sup><a href="#fn-3" aria-label="Footnote 3">3</a></sup></dt><dd class="pfact__big">In your quote</dd><dd class="pfact__text">We confirm the daily fee for Maldivian visitors when we price your trip.</dd></div>
+          <div class="pfact"><dt>With us</dt><dd class="pfact__big">All arranged</dd><dd class="pfact__text">Your visa, a licensed guide, a driver and a car, and certified hotels. We pay the fees for you and list each one in your quote.</dd></div>
+        </dl>
+        <p class="ppanel__cta"><a class="btn btn--primary" href="plan.html#regional-maldives">Plan a trip from the Maldives</a></p>
+      </div>
+      <div class="ppanel" role="tabpanel" id="pp-other" aria-labelledby="pt-other">
+        <h3 class="ppanel__title">All other passports</h3>
+        <dl class="ppanel__facts">
+          <div class="pfact"><dt>Visa</dt><dd class="pfact__big">US$40</dd><dd class="pfact__text">once per person. We apply once you’ve confirmed your trip, and it’s stamped in your passport when you land.</dd></div>
+          <div class="pfact"><dt>Daily fee<sup><a href="#fn-3" aria-label="Footnote 3">3</a></sup></dt><dd class="pfact__big">US$100</dd><dd class="pfact__text">per adult per night. Children aged 6 to 11 pay US$50, and under-6s pay nothing.</dd></div>
+          <div class="pfact"><dt>With us</dt><dd class="pfact__big">All arranged</dd><dd class="pfact__text">Your visa, a licensed guide, a driver and a car, and certified hotels. We pay the fees for you and list each one in your quote.</dd></div>
+        </dl>
+        <p class="ppanel__cta"><a class="btn btn--primary" href="plan.html">Plan a trip</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- partial:contact -->
+<section class="cta dark" id="contact" aria-labelledby="cta-title">
+  <div class="cta__bg">
+    <picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/photos/hazySunrise-p600.webp 600w, assets/photos/hazySunrise-p1200.webp 1200w" sizes="100vw"><img src="assets/photos/hazySunrise-1600.webp" srcset="assets/photos/hazySunrise-800.webp 800w, assets/photos/hazySunrise-1600.webp 1600w, assets/photos/hazySunrise-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="cta__inner">
+    <p class="cta__dz dz" lang="dz" aria-hidden="true">བཀྲ་ཤིས་བདེ་ལེགས།</p>
+    <h2 class="cta__title" id="cta-title">Talk to us in Paro</h2>
+    <p class="cta__text">Send us your dates and roughly what you’d like to do.</p>
+    <p class="cta__time" data-paro-time-sentence hidden></p>
+    <div class="cta__actions">
+      <a class="btn btn--primary btn--lg" href="plan.html#plan">Plan a trip</a>
+      <a class="btn btn--glass btn--lg" data-site="whatsapp" data-keep-text href="#contact">WhatsApp us</a>
+    </div>
+    <p class="cta__contact"><a data-site="email" href="#contact">dorjichencho463@gmail.com</a> · <a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+  </div>
+</section>
+<!-- /partial:contact -->
+
+</main>
+
+<aside class="notes" aria-label="Notes">
+  <div class="wrap">
+    <ol class="footnotes">
+      <li id="fn-1"><sup>1</sup> Altitudes and drive times are approximate and depend on the road and the weather.</li>
+      <li id="fn-2"><sup>2</sup> Festival dates follow the lunar calendar and change every year. Ask us for the dates in the year you’re travelling.</li>
+      <li id="fn-3"><sup>3</sup> Fees are set by the Royal Government of Bhutan and can change. The US$100 rate is fixed until 31 December 2029, and the US$15 rate for Bangladeshi visitors is set to run until 2027. We always quote the rate in force for your dates.</li>
+      <li>Itineraries are samples. Every trip is private and confirmed in a written quote.</li>
+    </ol>
+  </div>
+</aside>
+
+<!-- partial:footer -->
+<footer class="footer" lang="en">
+  <div class="footer__flags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="index.html" aria-label="Nature Tours and Travels Paro, home"><svg class="brand__mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#000" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M8 21Q32 37 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><polygon class="brand__flag" style="--f:0" fill="#1f7bff" points="12.4 23.84 19.6 27.04 19.6 44.04 12.4 40.84"/><polygon class="brand__flag" style="--f:1" fill="#f5f5f7" points="20.4 27.31 27.6 28.91 27.6 45.91 20.4 44.31"/><polygon class="brand__flag" style="--f:2" fill="#ff3b30" points="28.4 29 35.6 29 35.6 46 28.4 46"/><polygon class="brand__flag" style="--f:3" fill="#30c85e" points="36.4 28.91 43.6 27.31 43.6 44.31 36.4 45.91"/><polygon class="brand__flag" style="--f:4" fill="#ffcc00" points="44.4 27.04 51.6 23.84 51.6 40.84 44.4 44.04"/></svg><span class="brand__text">Nature Tours<span class="brand__sub">and Travels Paro</span></span></a>
+        <p>Private tours and treks · Based in <span data-site="location">Paro, Bhutan</span></p>
+        <p><a data-site="email" href="#contact">dorjichencho463@gmail.com</a><br><a data-site="phone" href="#contact">+975 17 60 46 18</a></p>
+      </div>
+      <nav aria-label="Itineraries">
+        <h2>Itineraries</h2>
+        <ul role="list" id="footer-journeys"></ul>
+      </nav>
+      <nav aria-label="Plan">
+        <h2>Plan</h2>
+        <ul role="list">
+          <li><a href="plan.html">Plan a trip</a></li>
+          <li><a href="trips.html#compare">Compare itineraries</a></li>
+          <li><a href="when-to-go.html">When to go</a></li>
+          <li><a href="festivals.html">Festival dates</a></li>
+          <li><a href="visas-and-fees.html">Visas and fees</a></li>
+          <li><a href="plan.html#how">How booking works</a></li>
+          <li><a href="sample-quote.html">A sample quote</a></li>
+          <li><a href="planning-guide.html">Planning guide</a></li>
+          <li><a href="faq.html">Practical questions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ideas">
+        <h2>Ideas</h2>
+        <ul role="list">
+          <li><a href="places.html#experiences">Things to do</a></li>
+          <li><a href="honeymoon.html">Honeymoons</a></li>
+          <li><a href="families.html">Families</a></li>
+          <li><a href="solo-women.html">Women travelling solo</a></li>
+          <li><a href="slow-travel.html">An easy pace</a></li>
+          <li><a href="pilgrimage.html">Pilgrimage</a></li>
+          <li><a href="luxury.html">Luxury</a></li>
+          <li><a href="journal.html">Journal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul role="list">
+          <li><a href="about.html">About us</a></li>
+          <li><a href="about.html#guides-title">Our guides</a></li>
+          <li><a href="partners.html">For travel agents</a></li>
+          <li><a href="regional.html">From India, Bangladesh or the Maldives</a></li>
+          <li><a href="regional-hi.html" lang="hi" hreflang="hi">हिन्दी में</a></li>
+          <li><a href="regional-bn.html" lang="bn" hreflang="bn">বাংলায়</a></li>
+          <li><a href="trip.html">Your trip page</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Nature Tours and Travels Paro</p>
+      <p>Licence no. <span data-site="licence">50000188</span> · Department of Industry, Bhutan</p>
+    </div>
+    <p class="footer__dev">This site doesn’t set cookies or use analytics. Your trip plan is saved only in this browser, so it’s still there when you come back.</p>
+    <p class="credits">Photos by <span id="credits-list"></span>, on <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" lang="en"></div>
+<!-- /partial:footer -->
+<!-- partial:modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal__content" id="modal-content"></div>
+  </div>
+</div>
+<!-- /partial:modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lightbox__close" type="button" data-lb="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <figure class="lightbox__fig"><img class="lightbox__img" alt=""><figcaption class="lightbox__cap"></figcaption></figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+</div>
+
+<!-- partial:scripts -->
+<script src="assets/js/data/site.js" defer></script>
+<script src="assets/js/data/owner.js" defer></script>
+<script src="assets/js/data/photos.js" defer></script>
+<script src="assets/js/data/trips.js" defer></script>
+<script src="assets/js/core/utils.js" defer></script>
+<script src="assets/js/core/trip-store.js" defer></script>
+<script src="assets/js/core/site.js" defer></script>
+<!-- /partial:scripts -->
+<script src="assets/js/data/seasons.js" defer></script>
+<script src="assets/js/data/places.js" defer></script>
+<script src="assets/js/data/experiences.js" defer></script>
+<script src="assets/js/components/modal.js" defer></script>
+<script src="assets/js/components/hero.js" defer></script>
+<script src="assets/js/components/hero-mist.js" defer></script>
+<script src="assets/js/components/journeys.js" defer></script>
+<script src="assets/js/components/rail.js" defer></script>
+<script src="assets/js/components/road-teaser.js" defer></script>
+<script src="assets/js/components/road-3d.js" defer></script>
+<script src="assets/js/components/experiences.js" defer></script>
+<script src="assets/js/components/right-now.js" defer></script>
+<script src="assets/js/components/gallery.js" defer></script>
+<script src="assets/js/components/passport.js" defer></script>
+</body>
+</html>

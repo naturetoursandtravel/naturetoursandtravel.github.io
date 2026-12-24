@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Builds assets/js/vendor/three.min.js: the parts of three.js the site uses, as one classic script that sets window.THREE",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=three.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

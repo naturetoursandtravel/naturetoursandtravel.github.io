@@ -1,0 +1,21 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: FAQ page
+   The intro and "Something else?" on the left (it stays put on wide screens),
+   the questions in groups on the right.
+   ========================================================================== */
+.faq { padding: var(--sec-pad) 0; }
+.faq__layout { display: grid; gap: clamp(40px, 5vw, 64px); }
+@media (min-width: 1000px) {
+  .faq__layout { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(56px, 6vw, 112px); align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--nav-h) + 44px); }
+}
+
+.askcard { max-width: 420px; margin-top: 32px; padding: 24px 24px 22px; border-radius: var(--r-lg); background: var(--bg-2); }
+.askcard__title { font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.askcard p { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--fg-2); }
+.askcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
+.askcard__actions a:not(.btn) { font-size: 15px; }
+.askcard .askcard__time { margin-top: 14px; font-size: 13px; color: var(--fg-3); }
+
+.faq__group + .faq__group { margin-top: clamp(44px, 4vw, 60px); }
+.faq__h { margin-bottom: 8px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--fg-2); }

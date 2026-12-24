@@ -1,0 +1,303 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: When to go page
+   The year as a scroll story, built like the road on the Places page: the
+   month's photo and a temperature chart stay put on the left while the months
+   scroll past on the right (components/seasons.js). On phones the chart rides
+   along in a slim bar at the top and each month has its own photo.
+   Then "The short version": four photo tiles that link back to the months.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   The year
+   ------------------------------------------------------------------------ */
+.year { --hi: #f0715c; --lo: #4a9bf0; --yg: 30px; padding: var(--sec-pad) 0 calc(var(--sec-pad) * .5); }
+.year__now { margin-top: 16px; font-size: 17px; }
+.year__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.no-js .year__stage { display: none; }
+
+/* the month's photo, with the month and season in a frosted badge */
+.year__frame { position: relative; display: none; overflow: hidden; border-radius: var(--r-xl); background: #161617; }
+.year__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.06;
+  transition: opacity .9s var(--ease), scale 1.8s var(--ease-out);
+}
+.year__frame img.is-active { opacity: 1; scale: 1; }
+.year__badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.year__badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #f5f5f7); transition: background-color .6s var(--ease); }
+.year__badge:empty { display: none; }
+
+/* the chart: typical high (coral) and low (blue) in Thimphu, drawn up to the
+   month you're reading. Its x positions come from the month links below it. */
+.year__chart { position: relative; height: 150px; }
+.year__chart svg { width: 100%; height: 100%; overflow: visible; }
+.yc-grid line { stroke: rgba(255, 255, 255, .08); stroke-width: 1; }
+.yc-grid text { fill: #6e6e73; font-size: 10px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.yc-band { fill: url(#yc-band); }
+.yc-base { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yc-hi, .yc-lo { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yc-hi { stroke: var(--hi); }
+.yc-lo { stroke: var(--lo); }
+.yc-now { stroke: rgba(255, 255, 255, .3); stroke-width: 1; }
+.yc-dot { stroke: #000; stroke-width: 2; }
+.yc-dot--hi { fill: var(--hi); filter: drop-shadow(0 0 6px rgba(240, 113, 92, .7)); }
+.yc-dot--lo { fill: var(--lo); filter: drop-shadow(0 0 6px rgba(74, 155, 240, .7)); }
+.yc-val {
+  fill: #f5f5f7;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.yc-hover { opacity: 0; transition: opacity .2s; pointer-events: none; }
+.yc-hover.is-on { opacity: 1; }
+.yc-hover line { stroke: rgba(255, 255, 255, .45); stroke-width: 1; }
+.yc-hit { fill: transparent; cursor: pointer; }
+
+/* the reading for one month, on hover or when a month link has focus */
+.year__tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 128px;
+  padding: 9px 12px 10px;
+  border-radius: 14px;
+  background: rgba(44, 44, 46, .9);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 30px -10px rgba(0, 0, 0, .8);
+  font-size: 13px;
+  line-height: 1.3;
+  color: #a1a1a6;
+  pointer-events: none;
+  translate: -50% calc(-100% - 10px);
+}
+.year__tip[hidden] { display: none; }
+.year__tip b { margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #f5f5f7; }
+.year__tip span { display: flex; align-items: center; gap: 7px; }
+.year__tip strong { font-size: 15px; font-weight: 600; color: #f5f5f7; font-variant-numeric: tabular-nums; }
+.year__tip i { flex: none; width: 12px; height: 2px; border-radius: 1px; }
+.year__tip .k-hi { background: var(--hi); }
+.year__tip .k-lo { background: var(--lo); }
+
+/* the months under the chart, which double as its axis; the bar above each
+   one is its season's colour */
+.year__index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; padding-left: var(--yg); }
+.year__index a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 11px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #86868b;
+  text-decoration: none;
+  transition: color .3s var(--ease);
+}
+.year__index a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: .32;
+  transition: opacity .3s var(--ease);
+}
+.year__index a:hover, .year__index a:focus-visible { color: #f5f5f7; text-decoration: none; }
+.year__index a.is-active { color: #f5f5f7; }
+.year__index a.is-active::before { opacity: 1; }
+.year__index .i1 { display: none; }
+
+/* ---------------------------------------------------------------------------
+   A month
+   ------------------------------------------------------------------------ */
+.months { display: grid; gap: 64px; }
+/* where the browser puts a month when it scrolls to #month by itself (it adds
+   the page's scroll-padding for the nav): just under the bar on phones, and
+   about in the middle on desktop, as components/seasons.js does */
+.month { scroll-margin-top: calc(var(--stage-h, 0px) - 4px); }
+.month__img { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 22px; object-fit: cover; border-radius: var(--r-lg); background: #161617; }
+.month__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+  font-size: clamp(32px, 2.2vw + 18px, 48px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.month__name:focus { outline: none; }
+.month__name:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
+.month__season { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: #86868b; }
+.month__season::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.month__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.month__meta span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; background: #1d1d1f; font-size: 13px; color: #d2d2d7; font-variant-numeric: tabular-nums; }
+.month__meta i { width: 10px; height: 2px; border-radius: 1px; }
+.month__meta .hi i { background: var(--hi); }
+.month__meta .lo i { background: var(--lo); }
+.month__meta .is-now { background: #f5f5f7; color: #1d1d1f; font-weight: 600; }
+.month__text { margin-bottom: 22px; font-size: clamp(17px, .3vw + 16px, 19px); line-height: 1.45; color: #86868b; text-wrap: pretty; }
+.month__text strong { font-weight: 600; color: #f5f5f7; }
+
+.meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
+.meter { padding: 12px 14px 14px; border-radius: 16px; background: #161617; }
+.meter__label { font-size: 12px; font-weight: 600; color: #86868b; }
+.meter__val { margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: #f5f5f7; }
+.meter__bars { display: flex; gap: 4px; margin-top: 10px; }
+.meter__bars i { flex: 1; height: 4px; border-radius: 2px; background: #2c2c2e; background: color-mix(in srgb, var(--c) 24%, #161617); }
+.meter__bars i.on { background: var(--c); }
+
+.month__h { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #86868b; }
+.month__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.month__tags li { padding: 5px 12px; border: 1px solid #424245; border-radius: 99px; font-size: 13px; line-height: 1.35; color: #a1a1a6; }
+.month__plan { font-size: 17px; }
+.year__note { margin-top: 40px; font-size: 13px; color: #6e6e73; }
+
+/* Phones and tablets: the chart and months in a frosted bar under the nav */
+@media (max-width: 900px) {
+  .year { --yg: 24px; }
+  .year__stage {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 3;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 10px var(--gutter) 2px;
+    background: rgba(0, 0, 0, .8);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+  .year__chart { height: 96px; }
+  .year__index a { padding: 9px 0 6px; font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .year__index .i3 { display: none; }
+  .year__index .i1 { display: inline; }
+  .meters { gap: 6px; }
+  .meter { padding: 10px 10px 12px; border-radius: 14px; }
+  .meter__val { font-size: 14px; }
+}
+
+/* Desktop: the photo and chart stay put while the months scroll past; the
+   month you're reading is bright, the others dimmed */
+@media (min-width: 901px) {
+  .year__body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
+  .year__stage {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: calc(100vh - var(--nav-h) - 48px);
+    min-height: 560px;
+    max-height: 920px;
+  }
+  .year__frame { display: block; flex: 1; }
+  .year__chart { flex: none; }
+  .months { gap: 0; padding-bottom: 14vh; }
+  .month {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 74vh;
+    padding: 32px 0;
+    scroll-margin-top: calc(13vh - var(--nav-h) - 16px);
+    opacity: .28;
+    transition: opacity .6s var(--ease);
+  }
+  .month.is-active { opacity: 1; }
+  .no-js .month { opacity: 1; }
+  .month__img { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   The short version: photo tiles, each with the months it's about
+   ------------------------------------------------------------------------ */
+.best { padding: calc(var(--sec-pad) * .5) 0 var(--sec-pad); }
+.bgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.btile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  padding: clamp(22px, 2.4vw, 32px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #161617;
+  color: #fff;
+  isolation: isolate;
+}
+.btile img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
+.btile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .42) 100%);
+}
+.btile:hover img { scale: 1.05; }
+.btile__kicker { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.btile__kicker sup a { color: inherit; }
+.btile__title { max-width: 16ch; margin-top: 6px; font-size: clamp(24px, 1.4vw + 12px, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+.btile__months { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 28px; }
+.btile__months a {
+  display: block;
+  min-width: 54px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .25s, color .25s, scale .2s;
+}
+.btile__months a:hover { background: #f5f5f7; color: #1d1d1f; text-decoration: none; }
+.btile__months a:active { scale: .95; }
+@media (min-width: 735px) {
+  .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btile { min-height: 480px; }
+}
+@media (min-width: 1069px) {
+  .bgrid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 500px; }
+  .btile { min-height: 0; }
+  .btile--trek, .btile--quiet { grid-column: span 7; }
+  .btile--fest, .btile--view { grid-column: span 5; }
+}

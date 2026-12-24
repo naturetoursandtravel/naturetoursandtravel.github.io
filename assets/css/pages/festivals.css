@@ -1,0 +1,166 @@
+/* =============================================================================
+   Nature Tours and Travels Paro: the festival calendar (festivals.html)
+   The year as a strip of bars you can filter by month, the list by month,
+   and the 3D map beside it (components/festival-calendar.js).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   The year strip
+   ------------------------------------------------------------------------ */
+.fyear { position: relative; margin-top: clamp(28px, 3vw, 44px); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r-xl); background: var(--bg-2); }
+.fyear__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: clamp(20px, 2vw, 28px); }
+.fyear__status { font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fyear__all {
+  min-height: 36px;
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: var(--fg);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, scale .2s;
+}
+.fyear__all:hover { border-color: var(--fg-3); }
+.fyear__all:active { scale: .96; }
+.fyear__all[aria-pressed="true"] { background: #f5f5f7; border-color: #f5f5f7; color: #1d1d1f; }
+
+/* On a phone the strip is wider than the screen and scrolls sideways */
+.fyear__scroll { margin: 0 calc(clamp(20px, 2.4vw, 32px) * -1); padding: 0 clamp(20px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; }
+.fyear__scroll::-webkit-scrollbar { display: none; }
+.fyear__track { min-width: 540px; }
+
+.fyear__plot { position: relative; padding: 14px 0 12px; cursor: default; }
+.fyear__cols { position: absolute; inset: 0; display: grid; }
+.fyear__cols span { border-left: 1px solid var(--line-2); transition: background-color .25s; }
+.fyear__cols span:first-child { border-left: 0; }
+.fyear__cols span.is-hover { background: rgba(255, 255, 255, .035); }
+.fyear__cols span.is-sel { background: rgba(240, 113, 92, .1); }
+.fyear__bars { position: relative; height: calc(var(--lanes) * 16px - 6px); }
+.fyear__mark {
+  position: absolute;
+  left: var(--x);
+  top: calc(var(--lane) * 16px);
+  width: max(var(--w), 10px);
+  height: 10px;
+  border-radius: 5px;
+  background: var(--data);
+  transform-origin: left center;
+  transition: opacity .3s var(--ease), transform .7s var(--ease-out) calc(var(--i, 0) * 28ms), box-shadow .2s;
+}
+.fyear__mark.is-hot { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px #f5f5f7; }
+.fyear.is-filtered .fyear__mark:not(.is-in) { opacity: .18; }
+.js .fyear:not(.is-drawn) .fyear__mark { transform: scaleX(0); }
+
+/* placed by the script over the bar under the pointer */
+.fyear__tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(245, 245, 247, .96);
+  color: #1d1d1f;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% calc(-100% + 4px);
+  transition: opacity .15s, translate .15s;
+}
+.fyear__tip b { font-weight: 600; }
+.fyear__tip span { color: #6e6e73; font-variant-numeric: tabular-nums; }
+.fyear__tip.is-on { opacity: 1; translate: -50% -100%; }
+
+.fyear__months { display: grid; margin-top: 10px; }
+.fyear__months button, .fyear__none {
+  min-width: 0;
+  min-height: 52px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.fyear__months button { cursor: pointer; transition: background-color .2s, color .2s, scale .2s; }
+.fyear__months button:hover { background: var(--bg-3); }
+.fyear__months button:active { scale: .95; }
+.fyear__months button[aria-pressed="true"] { background: #f5f5f7; color: #1d1d1f; }
+.fyear__n { font-size: 12px; font-style: normal; font-weight: 600; color: var(--data); font-variant-numeric: tabular-nums; }
+.fyear__months button[aria-pressed="true"] .fyear__n { color: #b8402c; }
+.fyear__none { color: #6e6e73; font-weight: 500; }
+.fyear__none::after { content: ""; height: 14px; } /* where the count is on the others */
+.fyear__years { display: grid; margin-top: 8px; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.fyear__years span { padding: 8px 0 0 2px; border-top: 1px solid var(--line); }
+.fyear__years span + span { margin-left: 6px; }
+
+/* ---------------------------------------------------------------------------
+   The map and the list beside it
+   ------------------------------------------------------------------------ */
+.fgrid { display: grid; gap: 28px; margin-top: clamp(28px, 3vw, 44px); }
+.fgrid__map { display: none; position: relative; }
+.has-3d .fgrid__map { display: block; }
+@media (min-width: 1000px) {
+  .has-3d .fgrid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .has-3d .fgrid__map { position: sticky; top: calc(var(--nav-h) + 24px); }
+}
+.fmap { height: clamp(340px, 22vw + 160px, 520px); } /* Bhutan is wide: a shorter map leaves less empty sky */
+
+.fcal__month + .fcal__month { margin-top: 30px; }
+.fcal__h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line-2); font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+.fcal__h span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--fg-3); }
+.fcal__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 16px 14px 18px;
+  margin: 0 -16px 0 -18px;
+  border-radius: 18px;
+  transition: background-color .25s;
+}
+.fcal__item.has-link { padding-right: 44px; }
+.fcal__item.has-link::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--fg-3);
+  border-right: 2px solid var(--fg-3);
+  translate: 0 -50%;
+  rotate: 45deg;
+  transition: border-color .2s, translate .25s var(--ease-out);
+}
+.fcal__item:hover, .fcal__item.is-hl, .fcal__item:focus-within { background: var(--bg-2); }
+.fcal__item.has-link:hover::after { border-color: var(--fg); translate: 3px -50%; }
+.fcal__date { display: grid; align-content: start; gap: 2px; padding-top: 1px; }
+.fcal__date strong { font-size: 22px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--data); font-variant-numeric: tabular-nums; }
+.fcal__date span { font-size: 13px; color: var(--fg-3); }
+.fcal__name { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; }
+.fcal__name a { color: inherit; text-decoration: none; }
+.fcal__name a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fcal__name a:focus-visible { outline: none; }
+.fcal__item:has(a:focus-visible) { box-shadow: 0 0 0 3px var(--focus); }
+.fcal__where { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--fg-3); }
+.fcal__see { display: block; color: var(--fg-2); }
+.fcal__tags { margin-top: 8px; }
+.fcal__tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: rgba(255, 214, 10, .12); color: #ffd60a; font-size: 12px; font-weight: 600; }
+.fcal__tag--fixed { background: rgba(48, 209, 88, .12); color: #30d158; }
+
+@media (max-width: 599px) {
+  .fcal__item { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+  .fcal__date strong { font-size: 19px; }
+}

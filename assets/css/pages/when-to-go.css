@@ -43,7 +43,7 @@
   backdrop-filter: blur(14px) saturate(160%);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .year__badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #fff); transition: background-color .6s var(--ease); }
 .year__badge:empty { display: none; }
@@ -66,7 +66,7 @@
 .yc-val {
   fill: var(--fg);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   paint-order: stroke;
@@ -101,9 +101,9 @@
   translate: -50% calc(-100% - 10px);
 }
 .year__tip[hidden] { display: none; }
-.year__tip b { margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #fff; }
+.year__tip b { margin-bottom: 2px; font-size: 13px; font-weight: 500; color: #fff; }
 .year__tip span { display: flex; align-items: center; gap: 7px; }
-.year__tip strong { font-size: 15px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.year__tip strong { font-size: 15px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
 .year__tip i { flex: none; width: 12px; height: 2px; border-radius: 1px; }
 .year__tip .k-hi { background: var(--hi); }
 .year__tip .k-lo { background: var(--lo); }
@@ -117,8 +117,8 @@
   place-items: center;
   padding: 11px 0 4px;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -.01em;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--fg-3);
   text-decoration: none;
   transition: color .3s var(--ease);
@@ -157,7 +157,7 @@
   margin-bottom: 14px;
   font-size: clamp(32px, 2.2vw + 18px, 48px);
   line-height: 1.05;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -.03em;
 }
 .month__name:focus { outline: none; }
@@ -175,13 +175,13 @@
 
 .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
 .meter { padding: 12px 14px 14px; border-radius: 16px; background: var(--bg-2); }
-.meter__label { font-size: 12px; font-weight: 600; color: var(--fg-3); }
-.meter__val { margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--fg); }
+.meter__label { font-size: 12px; font-weight: 500; color: var(--fg-3); }
+.meter__val { margin-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: 0; color: var(--fg); }
 .meter__bars { display: flex; gap: 4px; margin-top: 10px; }
 .meter__bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); background: color-mix(in srgb, var(--c) 18%, #fff); }
 .meter__bars i.on { background: var(--c); }
 
-.month__h { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
+.month__h { margin-bottom: 10px; font-size: 13px; font-weight: 500; color: var(--fg-3); }
 .month__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .month__tags li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; line-height: 1.35; color: var(--fg-2); }
 .month__plan { font-size: 17px; }
@@ -270,10 +270,9 @@
   z-index: -1;
   background: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .42) 100%);
 }
-.btile:hover img { scale: 1.05; }
-.btile__kicker { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.btile__kicker { font-size: 15px; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
 .btile__kicker sup a { color: inherit; }
-.btile__title { max-width: 16ch; margin-top: 6px; font-size: clamp(24px, 1.4vw + 12px, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+.btile__title { max-width: 16ch; margin-top: 6px; font-size: clamp(24px, 1.4vw + 12px, 34px); line-height: 1.08; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
 .btile__months { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 28px; }
 .btile__months a {
   display: block;
@@ -285,7 +284,7 @@
   backdrop-filter: blur(14px) saturate(160%);
   color: #fff;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
   text-decoration: none;
   transition: background-color .25s, color .25s, scale .2s;

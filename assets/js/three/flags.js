@@ -11,7 +11,7 @@
 
   const { REDUCE } = NT;
   const T = window.THREE;
-  const COLOURS = ['#1f7bff', '#ffffff', '#ff3b30', '#30c85e', '#ffcc00'];
+  const COLOURS = ['#2f6ea8', '#f3ecdf', '#c8402a', '#2e8b57', '#f0a63a']; // the --flags palette in base.css
   const PX = 40;                         // CSS pixels per world unit
   const FW = .9, FH = 1.15, GAP = .26;   // a flag: 36 x 46 px, 10 px apart
 

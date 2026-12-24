@@ -18,7 +18,7 @@
     const i = paroMonth();
     const m = AC.MONTHS[i];
     const s = AC.SEASONS[m.season];
-    const line = (m.note.match(/^[^.]*\./) || [m.note])[0];
+    const line = (m.note.match(/^[^.]*/) || [m.note])[0];
     const slug = m.name.toLowerCase();
     const note = /^\d+$/.test(sec.dataset.festNote || '') ? sec.dataset.festNote : ''; // the page's footnote on festival dates
     sec.style.setProperty('--season', s.color);

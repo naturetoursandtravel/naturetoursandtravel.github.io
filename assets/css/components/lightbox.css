@@ -16,7 +16,7 @@
   gap: 16px;
   padding: 64px 24px 24px;
   background: rgba(0, 0, 0, .94);
-  color: #f5f5f7;
+  color: var(--bg-3);
   animation: fade-in .3s var(--ease) both;
 }
 .lightbox[hidden] { display: none; }
@@ -30,8 +30,8 @@
   touch-action: pan-y;
 }
 @keyframes lb-in { from { opacity: 0; scale: .96; } }
-.lightbox__cap { margin-top: 14px; font-size: 15px; text-align: center; color: #d2d2d7; }
-.lightbox__cap small { display: block; margin-top: 2px; font-size: 12px; color: #86868b; }
+.lightbox__cap { margin-top: 14px; font-size: 15px; text-align: center; color: var(--line); }
+.lightbox__cap small { display: block; margin-top: 2px; font-size: 12px; color: var(--fg-3); }
 .lightbox__close, .lightbox__nav {
   display: grid;
   place-items: center;

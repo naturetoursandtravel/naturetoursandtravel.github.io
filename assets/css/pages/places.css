@@ -31,7 +31,7 @@
   backdrop-filter: blur(14px) saturate(160%);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .route__profile { position: relative; height: 120px; }
@@ -44,7 +44,7 @@
 .rp-area { fill: url(#rp-area); }
 .rp-stop circle { fill: var(--bg); stroke: rgba(28, 43, 39, .4); stroke-width: 1.5; transition: fill .3s, stroke .3s, r .3s; }
 .rp-stop.is-past circle { fill: var(--data); stroke: var(--data); }
-.rp-stop text { fill: var(--fg-3); font-size: 11px; font-weight: 600; letter-spacing: -.01em; transition: fill .3s, opacity .3s; }
+.rp-stop text { fill: var(--fg-3); font-size: 11px; font-weight: 500; letter-spacing: 0; transition: fill .3s, opacity .3s; }
 .rp-stop.is-active text { fill: var(--fg); }
 .rp-pass text { fill: var(--fg-3); font-size: 10px; font-weight: 500; letter-spacing: 0; }
 .rp-pass path { stroke: var(--fg-3); stroke-width: 1; fill: none; }
@@ -62,7 +62,7 @@
   margin-bottom: 12px;
   font-size: clamp(32px, 2.2vw + 18px, 48px);
   line-height: 1.05;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -.03em;
 }
 .stop__name .dz { font-size: .5em; color: var(--fg-3); }
@@ -142,9 +142,8 @@
   background: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, .25) 100%);
 }
 .xtile__title { text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
-.xtile:hover img { scale: 1.05; }
-.xtile__title { max-width: 15ch; font-size: clamp(24px, 1.4vw + 12px, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
-.xtile:hover .plus, .plus:focus-visible { background: #fff; color: var(--fg); scale: 1.1; }
+.xtile__title { max-width: 15ch; font-size: clamp(24px, 1.4vw + 12px, 34px); line-height: 1.08; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+.xtile:hover .plus, .plus:focus-visible { background: #fff; color: var(--fg); }
 .xtile:hover .plus::before { rotate: 90deg; }
 .xtile:hover .plus::after { rotate: 180deg; }
 .xtile::after {
@@ -158,7 +157,7 @@
   background: #fff;
   color: var(--fg);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   opacity: 0;
   scale: .8;
   transition: opacity .3s, scale .45s var(--spring);

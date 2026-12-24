@@ -1,8 +1,7 @@
 /* =============================================================================
    Nature Tours and Travels Paro: base
    Every page. Design tokens, base elements, type, buttons and controls, animations.
-   "Himalayan morning": a warm rice-paper page with a faint grain, white
-   cards, pine-ink text, dzong red for actions, marigold for highlights and
+   "Himalayan morning": a warm rice-paper page, white cards, pine-ink text, dzong red for actions, marigold for highlights and
    a five-colour prayer-flag mark beside section labels. Headlines are set in
    Young Serif, text in Figtree. The footer is a forest-green band (layout.css);
    photos keep white text over a dark shade.
@@ -57,11 +56,11 @@
   --nav-h: 52px;
   --gutter: 22px;
   --wrap: 1200px;
-  --sec-pad: clamp(88px, 10vw + 40px, 168px);
+  --sec-pad: clamp(80px, 6vw + 40px, 128px);
 
   --ease: cubic-bezier(.25, .1, .25, 1);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --spring: cubic-bezier(.22, 1, .36, 1); /* kept as a name; no overshoot */
 }
 @media (min-width: 735px) {
   :root { --gutter: 40px; }
@@ -84,6 +83,8 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 16px);
   /* top overscroll matches the page, bottom matches the green footer */
   background: linear-gradient(#fbf7f0 50%, #1d4337 50%);
+  /* Young Serif has one weight: never let the browser fake a bold one */
+  font-synthesis: style;
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -95,27 +96,14 @@ body {
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.5;
-  letter-spacing: -.008em;
+  letter-spacing: 0;
   color: var(--fg);
-  /* a soft morning-sky glow at the top of the page */
-  background: radial-gradient(1100px 520px at 85% -120px, #dfeaee 0%, rgba(223, 234, 238, 0) 70%) no-repeat, var(--bg);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 body.no-scroll { overflow: hidden; }
-/* a faint paper grain over everything */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  pointer-events: none;
-  opacity: .05;
-  mix-blend-mode: multiply;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media print { body::after { display: none; } }
 
 img, svg { display: block; max-width: 100%; }
 picture { display: contents; }
@@ -144,7 +132,7 @@ sup a { color: inherit; }
 .skip-link {
   position: fixed; left: 12px; top: 12px; z-index: 300;
   padding: 10px 16px; border-radius: 12px;
-  background: #fff; color: #1d1d1f; font-weight: 600;
+  background: #fff; color: var(--fg); font-weight: 600;
   transform: translateY(-200%);
   transition: transform .2s;
 }
@@ -163,7 +151,7 @@ sup a { color: inherit; }
 .eyebrow {
   margin-bottom: 10px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .01em;
   color: var(--eyebrow);
 }
@@ -219,7 +207,7 @@ sup a { color: inherit; }
   font-size: 17px;
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -.022em;
+  letter-spacing: -.01em;
   text-align: center;
   text-decoration: none !important;
   white-space: nowrap;
@@ -228,10 +216,10 @@ sup a { color: inherit; }
 }
 .btn:active { scale: .97; }
 .btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.btn--primary { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 18px -10px rgba(184, 57, 29, .7); }
-.btn--primary:hover { background: var(--accent-hover); box-shadow: 0 10px 22px -10px rgba(157, 47, 23, .8); }
+.btn--primary { background: var(--accent); color: #fff; font-weight: 500; box-shadow: 0 1px 2px rgba(28, 43, 39, .14); }
+.btn--primary:hover { background: var(--accent-hover); }
 /* the second button beside a red one: white with a hairline */
-.btn--light { background: #fff; color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+.btn--light { background: #fff; color: var(--fg); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
 .btn--light:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--fg-3), var(--shadow-sm); }
 .btn--ghost { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn--ghost:hover { background: var(--accent-soft); }
@@ -243,8 +231,8 @@ sup a { color: inherit; }
   backdrop-filter: blur(20px) saturate(160%);
 }
 .btn--glass:hover { background: rgba(255, 255, 255, .26); }
-.btn--xs { min-height: 28px; padding: 4px 12px; font-size: 12px; letter-spacing: -.01em; }
-.btn--sm { min-height: 36px; padding: 8px 16px; font-size: 14px; letter-spacing: -.01em; }
+.btn--xs { min-height: 28px; padding: 4px 12px; font-size: 12px; letter-spacing: 0; }
+.btn--sm { min-height: 36px; padding: 8px 16px; font-size: 14px; letter-spacing: 0; }
 .btn--lg { min-height: 50px; padding: 14px 28px; }
 
 .link-chevron {
@@ -295,7 +283,7 @@ sup a { color: inherit; }
   background: transparent;
   color: var(--fg);
   font-size: 14px;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
   cursor: pointer;
   transition: background-color .2s, border-color .2s, color .2s, scale .2s;
 }
@@ -319,7 +307,7 @@ sup a { color: inherit; }
   backdrop-filter: blur(12px) saturate(160%);
   color: #fff;
   cursor: pointer;
-  transition: background-color .25s, color .25s, scale .4s var(--spring);
+  transition: background-color .25s, color .25s;
 }
 .plus::before, .plus::after, .plus-inline::before, .plus-inline::after {
   content: "";
@@ -361,12 +349,13 @@ sup a { color: inherit; }
 html :is(h1, .section-title, .hero__title, .phero__title, .cta__title, .statement__title,
   .nowcard__title, .post__title, .prose h2, .post__body h2, .band__title, .mj__title, .mx__title,
   .quote__title, .kcard__title, .xtile__title, .btile__title, .carbon__title, .promise__big,
-  .call__title, .tday-now__title, .founder__quote, .nat__big, .pfact__big, .tile__fig, .ctile__fig,
-  .flow__fig, .stat__n, .cmp__big, .cmp__name, .pcard__title, .pager .link-chevron) {
+  .call__title, .tday-now__title, .founder__quote, .nat__big, .cmp__name, .pcard__title, .pager .link-chevron) {
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -.012em;
 }
+/* Figures stay in Figtree: Young Serif's old-style digits make "US$100" read as "US$1oo" */
+.pfact__big, .tile__fig, .ctile__fig, .flow__fig, .stat__n, .cmp__big { font-variant-numeric: lining-nums tabular-nums; }
 
 /* ---------------------------------------------------------------------------
    White cards on the paper page lift off it with a soft, warm shadow.

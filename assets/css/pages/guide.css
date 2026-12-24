@@ -24,7 +24,7 @@
   background: var(--bg-2);
   color: var(--fg);
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -.01em;
   text-align: left;
   cursor: pointer;
@@ -45,8 +45,8 @@
 .js .pack__panel + .pack__panel { margin-top: 0; }
 .pack__panel.is-in { animation: pack-in .45s var(--ease-out); }
 @keyframes pack-in { from { opacity: 0; translate: 0 8px; } }
-.pack__h { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
-.pack__temps { margin: 8px 0 20px; font-size: 15px; font-weight: 600; color: var(--c); filter: brightness(1.45) saturate(.9); font-variant-numeric: tabular-nums; }
+.pack__h { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+.pack__temps { margin: 8px 0 20px; font-size: 15px; font-weight: 500; color: var(--c); filter: brightness(1.45) saturate(.9); font-variant-numeric: tabular-nums; }
 .pack__always .pack__h { margin-bottom: 20px; }
 .pack .ticks li { font-size: 16px; }
 
@@ -56,7 +56,7 @@
 .heights { display: grid; gap: 14px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--bg-2); }
 .heights li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; font-size: 15px; }
 .heights span { color: var(--fg-2); }
-.heights strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.heights strong { font-weight: 600; font-variant-numeric: tabular-nums; }
 .heights li::after {
   content: "";
   grid-column: 1 / -1;
@@ -77,14 +77,14 @@
 /* ---------------------------------------------------------------------------
    The PDF
    ------------------------------------------------------------------------ */
-.getpdf { display: grid; gap: 28px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: radial-gradient(120% 140% at 0% 0%, rgba(240, 166, 58, .2), transparent 55%), var(--bg-2); box-shadow: var(--shadow-sm); }
+.getpdf { display: grid; gap: 28px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: var(--bg-2); box-shadow: var(--shadow-sm); }
 @media (min-width: 1000px) { .getpdf { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 56px; } }
 .getpdf .band__text { margin-top: 12px; }
 [data-owner="newsletter"] { margin-bottom: 18px; }
 
 /* the sign-up form (components/signup.js), here and on the guest trip page */
 .signup { display: grid; gap: 12px; }
-.signup__label { font-size: 13px; font-weight: 600; color: var(--fg-3); }
+.signup__label { font-size: 13px; font-weight: 500; color: var(--fg-3); }
 .signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
 .signup__row .field { flex: 1 1 240px; min-width: 0; }
 .signup__row .btn { flex: none; min-height: 48px; }
@@ -107,15 +107,15 @@ textarea.field { min-height: 120px; resize: vertical; font: inherit; font-size: 
    Printing (Save as PDF): light paper, the text only
    ------------------------------------------------------------------------ */
 @media print {
-  :root { --fg: #1d1d1f; --fg-2: #424245; --fg-3: #6e6e73; --bg: #fff; --bg-2: #fff; --line: #d2d2d7; --line-2: #e8e8ed; }
-  body { background: #fff; color: #1d1d1f; }
+  :root { --fg: var(--fg); --fg-2: var(--fg-2); --fg-3: var(--fg-3); --bg: #fff; --bg-2: #fff; --line: var(--line); --line-2: var(--line-2); }
+  body { background: #fff; color: var(--fg); }
   .nav, .toc, .footer, .toast, .skip-link, .contact, .cta, .notes, #pdf, .phero__actions, .phero__media, [data-owner] { display: none !important; }
-  .phero, .phero--photo { min-height: 0; padding: 0 0 12pt; background: none; color: #1d1d1f; }
-  .phero__title { font-size: 28pt; color: #1d1d1f; }
-  .phero__lead { color: #424245; }
+  .phero, .phero--photo { min-height: 0; padding: 0 0 12pt; background: none; color: var(--fg); }
+  .phero__title { font-size: 28pt; color: var(--fg); }
+  .phero__lead { color: var(--fg-2); }
   .band { padding: 14pt 0; break-inside: avoid-page; }
   .band__title { font-size: 18pt; }
-  .tile, .pack__panel, .pack__always, .heights { border: 1px solid #d2d2d7; break-inside: avoid; }
+  .tile, .pack__panel, .pack__always, .heights { border: 1px solid var(--line); break-inside: avoid; }
   .pack__tabs { display: none; }
   .pack__panel[hidden] { display: block !important; }
   .pack__panel + .pack__panel { margin-top: 10pt; }

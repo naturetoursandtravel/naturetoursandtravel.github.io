@@ -164,7 +164,7 @@ for (const fest of festByPage) {
     opts: {
       title: `${p.title} ${FESTIVALS.year}: dates and how to see it`,
       description: `${p.title} ${FESTIVALS.year}: ${when} at ${fest.venue}${fest.fixed ? '' : ' (provisional)'}. What happens, what to wear and the itineraries that fit, from a tour company in Paro.`,
-      search: `A festival guide page on a Bhutan tour company’s website, for ${p.title}: the ${FESTIVALS.year} dates, what happens, what to wear and itineraries that fit. Dark page with a large festival photo, a countdown, highlight tiles and a 3D relief map of the road from Paro.`,
+      search: `A festival guide page on a Bhutan tour company’s website, for ${p.title}: the ${FESTIVALS.year} dates, what happens, what to wear and itineraries that fit. Light page with a large festival photo, a countdown, highlight tiles and a 3D relief map of the road from Paro.`,
       css: ['pages/content', 'components/map3d'],
       js: ['components/place-map'],
       nav: 'festivals.html',
@@ -459,7 +459,7 @@ for (const fest of festByPage) {
   <div class="phero__media">${img('punakhaJacaranda', { alt: 'Punakha Dzong behind purple jacaranda trees in bloom', eager: true })}</div>
   <div class="phero__inner wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="plan.html">Plan a trip</a></nav>
-    <h1 class="phero__title" id="sq-title">What a quote from us looks like.</h1>
+    <h1 class="phero__title" id="sq-title">What a quote from us looks like</h1>
     <p class="phero__lead">Before you pay anything, you get a written quote like this one: every day planned, every hotel named and every fee listed. Here it is for an example trip, with our prices hidden.</p>
   </div>
 </section>

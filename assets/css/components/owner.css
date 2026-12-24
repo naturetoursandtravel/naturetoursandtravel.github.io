@@ -22,7 +22,7 @@
   font-size: 15px;
   line-height: 1.45;
 }
-.todo__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--link); }
+.todo__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--link); }
 .todo__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--data); }
 .todo__label { font-size: 17px; font-weight: 600; color: var(--fg); }
 .todo__hint { color: var(--fg-3); }
@@ -34,7 +34,7 @@
 /* The reply promise and office hours */
 .promise { display: grid; gap: 24px; padding: clamp(28px, 3.4vw, 48px); border-radius: var(--r-xl); background: var(--bg-2); }
 @media (min-width: 900px) { .promise { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
-.promise__big { font-size: clamp(32px, 2.6vw + 16px, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.promise__big { font-size: clamp(32px, 2.6vw + 16px, 56px); line-height: 1.04; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
 .promise__big em { font-style: normal; color: var(--data); }
 .promise__sub { margin-top: 12px; font-size: 17px; color: var(--fg-2); }
 .hours { display: grid; gap: 10px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--bg-3); font-size: 15px; }
@@ -50,12 +50,12 @@
    ------------------------------------------------------------------------ */
 .call { display: grid; gap: clamp(24px, 3vw, 40px); padding: clamp(24px, 3vw, 44px); border-radius: var(--r-xl); background: var(--bg-2); }
 @media (min-width: 900px) { .call { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.call__title { font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; }
+.call__title { font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -.03em; }
 .call__text { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--fg-2); }
 .call__form { display: grid; gap: 18px; }
 /* grid children default to min-width: auto, which lets the scrolling day strip push the card wider */
 .call > *, .call__form > * { min-width: 0; }
-.call__label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
+.call__label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--fg-3); }
 .call__days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .call__days::-webkit-scrollbar { display: none; }
 .call__day {

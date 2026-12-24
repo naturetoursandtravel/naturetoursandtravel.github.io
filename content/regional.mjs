@@ -20,7 +20,7 @@ export default [
     description: 'Visiting Bhutan from India, Bangladesh or the Maldives: entry permits and visas on arrival, the daily fee for each, and how to get here by road through Phuentsholing or by air to Paro.',
     search: 'A page on a Bhutan tour company’s website for visitors from India, Bangladesh and the Maldives: permits, visas on arrival and daily fees for each nationality, a 3D relief map of the overland routes from Bagdogra, New Jalpaiguri, Hasimara and the Bangladesh border to Phuentsholing and Thimphu, with flights curving in to Paro, trip ideas and FAQs. Also in Hindi and Bengali.',
     kicker: 'India · Bangladesh · the Maldives',
-    h1: 'Bhutan from next door.',
+    h1: 'Bhutan from next door',
     lead: 'Visitors from India, Bangladesh and the Maldives have their own entry rules and fees, and many come by road. Here is everything that’s different for you.',
     ctaPlan: 'Plan a trip', ctaWa: 'WhatsApp us',
     factsTitle: 'What you need', factsText: 'It depends on your passport. Whichever it is, we do the paperwork.',

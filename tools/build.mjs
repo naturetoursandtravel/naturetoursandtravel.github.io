@@ -309,7 +309,7 @@ for (const fest of festByPage) {
     opts: {
       title: `Festivals in Bhutan ${Y}: dates and where they are`,
       description: `The ${Y} dates of Bhutan’s festivals: Paro, Thimphu and Jakar tshechus, Punakha Drubchen, the Black-necked Crane Festival and more, on a calendar and a map, from a tour company in Paro.`,
-      search: `A festival calendar page on a Bhutan tour company’s website: every big festival of ${Y} on a year strip of bars you can filter by month, a list by month with dates, venues and links to a page for each, and a 3D relief map of Bhutan that shows where each festival is held. Dark page with a large photo of a masked dancer, rounded cards and practical tips for going to a festival.`,
+      search: `A festival calendar page on a Bhutan tour company’s website: every big festival of ${Y} on a year strip of bars you can filter by month, a list by month with dates, venues and links to a page for each, and a 3D relief map of Bhutan that shows where each festival is held. Light page with a large photo of a masked dancer, rounded cards and practical tips for going to a festival.`,
       css: ['pages/content', 'components/map3d', 'components/qa', 'pages/festivals'],
       js: ['components/festival-calendar'],
       nav: 'festivals.html',
@@ -446,7 +446,7 @@ for (const fest of festByPage) {
     opts: {
       title: 'What a quote looks like',
       description: 'A sample quote from a tour company in Paro: a 7-day trip to Paro, Thimphu and Punakha, day by day, with the hotels, what’s included and every fee listed. Our prices are hidden because they depend on your dates.',
-      search: 'A sample quote on a Bhutan tour company’s website, shown as a white document on a dark page: a 7-day trip for two adults with each day’s plan and overnight hotel, what is and isn’t included, a price table where the government fees are shown and the company’s prices are blurred, and the payment and cancellation terms. Marked SAMPLE.',
+      search: 'A sample quote on a Bhutan tour company’s website, shown as a white document on a light page: a 7-day trip for two adults with each day’s plan and overnight hotel, what is and isn’t included, a price table where the government fees are shown and the company’s prices are blurred, and the payment and cancellation terms. Marked SAMPLE.',
       css: ['pages/content', 'components/owner', 'pages/quote'],
       js: ['components/owner-blocks'],
       crumbs: [['Plan a trip', 'plan.html'], ['Sample quote']],
@@ -574,7 +574,7 @@ if (exists('content/travellers.mjs')) {
       opts: {
         title: t.title,
         description: t.description,
-        search: `A page on a Bhutan tour company’s website about trips for ${t.who}: how the company plans them, itineraries to start from and practical notes. Dark page with a large photo, rounded tiles and itinerary cards.`,
+        search: `A page on a Bhutan tour company’s website about trips for ${t.who}: how the company plans them, itineraries to start from and practical notes. Light page with a large photo, rounded tiles and itinerary cards.`,
         css: ['pages/content', 'components/qa'],
         crumbs: [['Trips', 'trips.html'], [t.short]],
         image: t.photo,
@@ -782,7 +782,7 @@ function render({ file, opts, main }) {
   const alt = [];
   if (SITE_URL) {
     alt.push(`  <meta property="og:url" content="${abs(file)}">`);
-    alt.push(`  <link rel="canonical" href="${abs(file)}">`);
+    if (!opts.noindex) alt.push(`  <link rel="canonical" href="${abs(file)}">`); // noindex pages get no canonical
     for (const [lang, href] of Object.entries(opts.alternates || {})) alt.push(`  <link rel="alternate" hreflang="${lang}" href="${abs(href)}">`);
   }
   const notes = opts.notes && opts.notes.length ? `
@@ -850,7 +850,10 @@ function keepPartials(fresh, file) {
 
 const built = new Map(); // file -> opts
 for (const p of pages) {
-  write(p.file, keepPartials(render(p), p.file));
+  let html = keepPartials(render(p), p.file);
+  // GitHub Pages serves 404.html at any depth (/a/b/missing), so its links and assets resolve from the root
+  if (p.file === '404.html') html = html.replace('<head>\n', '<head>\n  <base href="/">\n');
+  write(p.file, html);
   built.set(p.file, p.opts);
 }
 
@@ -969,7 +972,9 @@ function jsonld(file, html) {
 function headTags(file, html) {
   if (!SITE_URL) return html;
   const ogImage = /\n[ \t]*<meta property="og:image"[^>]*>/;
-  let h = html.replace(/(<meta property="og:image" content=")(?!https?:)([^"]+)"/, (m, a, p) => `${a}${abs(p)}"`);
+  // relative og:image becomes absolute; an old site address (e.g. github.io) is moved to SITE_URL
+  let h = html.replace(/(<meta property="og:image" content=")(?:https?:\/\/[^/"]+\/)?([^"]+)"/, (m, a, p) => `${a}${abs(p)}"`);
+  h = h.replace(/(<link rel="canonical" href=")[^"]*"/, `$1${abs(file)}"`).replace(/(<meta property="og:url" content=")[^"]*"/, `$1${abs(file)}"`);
   if (!/rel="canonical"/.test(h) && !/name="robots" content="noindex"/.test(h)) h = h.replace(ogImage, m => `${m}\n  <link rel="canonical" href="${abs(file)}">`);
   if (!/property="og:url"/.test(h)) h = h.replace(ogImage, m => `${m}\n  <meta property="og:url" content="${abs(file)}">`);
   return h;
@@ -989,7 +994,15 @@ for (const file of allPages) {
    ------------------------------------------------------------------------ */
 if (SITE_URL) {
   const listed = allPages.filter(f => !/name="robots" content="noindex"/.test(read(f)));
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(f => `  <url><loc>${abs(f)}</loc></url>`).join('\n')}\n</urlset>\n`);
+  // lastmod: the day the page last changed in git, or today while it has uncommitted changes
+  const today = new Date().toISOString().slice(0, 10);
+  const lastmod = f => {
+    try {
+      if (execFileSync('git', ['status', '--porcelain', '--', f], { cwd: root, encoding: 'utf8' }).trim()) return today;
+      return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: root, encoding: 'utf8' }).trim() || today;
+    } catch { return today; }
+  };
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(f => `  <url><loc>${abs(f)}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   // guests' trip files stay out of search engines (trip.html itself is noindex)
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /assets/trips/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 }

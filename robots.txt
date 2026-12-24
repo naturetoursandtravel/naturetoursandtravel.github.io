@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/trips/
 
-Sitemap: https://naturetoursandtravel.github.io/sitemap.xml
+Sitemap: https://naturetoursandtravel.com/sitemap.xml

@@ -20,7 +20,7 @@ window.AC = window.AC || {};
 
     /* The web address the site will live at, e.g. 'https://www.naturetoursparo.bt'.
        Used for search engines (links in structured data, the sitemap). */
-    site: 'https://naturetoursandtravel.github.io',
+    site: 'https://naturetoursandtravel.com',
 
     /* One line that says what makes you different, shown at the top of the
        About page. Some ideas are in README.md. */

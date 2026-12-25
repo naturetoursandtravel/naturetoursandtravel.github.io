@@ -44,7 +44,7 @@
 .flow__item { position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.4vw, 32px); border-radius: var(--r-xl); background: var(--bg-2); }
 .flow__item--gov { padding-block: clamp(32px, 3.4vw, 48px); background: var(--bg-2); }
 .flow__item--gov p:last-child { max-width: 70ch; }
-.flow__fig { font-size: clamp(56px, 4vw + 30px, 96px); line-height: 1; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.flow__fig { font-size: clamp(56px, 4vw + 30px, 96px); line-height: 1; font-weight: 500; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
 .flow__item h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
 .flow__item p:not(.flow__fig) { font-size: 16px; line-height: 1.5; color: var(--fg-3); }
 
@@ -57,4 +57,4 @@
 .carbon__figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .carbon__figs div { display: flex; flex-direction: column-reverse; gap: 6px; }
 .carbon__figs dt { font-size: 14px; color: #a9c2b3; }
-.carbon__figs dd { margin: 0; font-size: clamp(56px, 4vw + 26px, 88px); line-height: 1; font-weight: 600; letter-spacing: -.045em; color: #7ee2a8; font-variant-numeric: tabular-nums; }
+.carbon__figs dd { margin: 0; font-size: clamp(56px, 4vw + 26px, 88px); line-height: 1; font-weight: 600; letter-spacing: -.025em; color: #7ee2a8; font-variant-numeric: tabular-nums; }

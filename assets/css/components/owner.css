@@ -34,7 +34,7 @@
 /* The reply promise and office hours */
 .promise { display: grid; gap: 24px; padding: clamp(28px, 3.4vw, 48px); border-radius: var(--r-xl); background: var(--bg-2); }
 @media (min-width: 900px) { .promise { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
-.promise__big { font-size: clamp(32px, 2.6vw + 16px, 56px); line-height: 1.04; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.promise__big { font-size: clamp(30px, 2vw + 16px, 48px); line-height: 1.04; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
 .promise__big em { font-style: normal; color: var(--data); }
 .promise__sub { margin-top: 12px; font-size: 17px; color: var(--fg-2); }
 .hours { display: grid; gap: 10px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--bg-3); font-size: 15px; }

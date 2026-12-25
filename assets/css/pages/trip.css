@@ -5,7 +5,7 @@
 
 /* the countdown, or the day of the trip, under the greeting */
 .trip-count { display: flex; align-items: center; gap: 16px; margin-top: 26px; }
-.trip-count strong { font-size: clamp(48px, 4vw + 24px, 84px); line-height: .9; font-weight: 600; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.trip-count strong { font-size: clamp(48px, 4vw + 24px, 84px); line-height: .9; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
 .trip-count span { font-size: 15px; line-height: 1.4; color: var(--fg-2); }
 
 .trip-demo { position: relative; z-index: 2; border-bottom: 1px solid #f0d9a8; background: #fdf1d8; }

@@ -99,16 +99,6 @@
     NT.tickClock = run;
   }
 
-  /* Prayer flags along the top of the footer: three.js loads when the footer
-     comes near, on browsers that can draw it; the others keep the CSS flags. */
-  function initFlags() {
-    const host = $('.footer__flags');
-    if (!host || NT.REDUCE || !NT.can3D()) return;
-    NT.whenNear(host, () => {
-      NT.load3D('flags').then(() => NT.Flags.create(host)).catch(err => console.warn('[Nature Tours] flags:', err.message));
-    }, '300px');
-  }
-
   /* "Starts in 94 days" under a festival's dates: data-countdown="2027-03-18"
      (and data-countdown-end), counted in Bhutan time */
   function initCountdowns() {
@@ -128,5 +118,4 @@
   NT.register('footer', initFooter);
   NT.register('nav', initNav);
   NT.register('clock', initClock);
-  NT.register('flags', initFlags);
 })(window.NT);

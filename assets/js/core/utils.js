@@ -189,10 +189,9 @@ window.NT = window.NT || {};
   const JS3D = {
     three: 'assets/js/vendor/three.min.js',
     terrain: ['assets/js/data/dem.js', 'assets/js/data/geo.js', 'assets/js/three/terrain.js'],
-    flags: ['assets/js/three/flags.js'],
     mist: ['assets/js/three/mist.js']
   };
-  /* load3D('terrain', 'flags') loads three.js and the parts named */
+  /* load3D('terrain', 'mist') loads three.js and the parts named */
   const load3D = (...parts) => loadScripts([JS3D.three].concat(...parts.map(p => JS3D[p])));
 
   /* Can this browser draw the 3D parts? WebGL 2, and DecompressionStream for the

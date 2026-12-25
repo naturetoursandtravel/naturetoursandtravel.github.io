@@ -85,7 +85,7 @@ assets/
                              festivals, experiences, photos, and the maps' dem and geo
     core/                    helpers and start-up, the saved trip plan, nav and footer
     components/              one file per interactive part
-    three/                   the 3D parts: terrain (maps), flags (footer), mist (hero)
+    three/                   the 3D parts: terrain (maps), mist (hero)
     vendor/three.min.js      three.js r187, only the parts the site uses
   trips/                     guests' trip files (see Guest trip pages)
   photos/                    the photos, in WebP
@@ -116,7 +116,7 @@ The build also writes the structured data search engines read (JSON-LD, between 
 
 ## The 3D maps
 
-The pages are complete in plain HTML: every fact is in the text. three.js adds a layer on top where the browser can draw it: Bhutan in relief, with the roads drawing themselves, labels you can point at, and a map you can drag to turn. It is used for the road east on the home page, the overland routes on the regional pages, the festival calendar, each festival page and two of the articles. The mist over the home page photo and the prayer flags along the footer use it too.
+The pages are complete in plain HTML: every fact is in the text. three.js adds a layer on top where the browser can draw it: Bhutan in relief, with the roads drawing themselves, labels you can point at, and a map you can drag to turn. It is used for the road east on the home page, the overland routes on the regional pages, the festival calendar, each festival page and two of the articles. The mist over the home page photo uses it too.
 
 - Nothing 3D loads until it's about to scroll into view (`NT.whenNear`, then `NT.load3D('terrain')`, which loads `vendor/three.min.js`, `data/dem.js`, `data/geo.js` and `three/terrain.js`).
 - `NT.can3D()` decides: it needs WebGL 2, and visitors who ask to save data get the flat version. With reduced motion, maps appear without flying or drawing.
@@ -165,7 +165,7 @@ The site sends nothing itself. The planner, the agents' enquiry form and the sig
 
 **Notes.** Each page's numbered notes are at the bottom of `<main>` (or in `notes` in a content file's settings). The note on festival dates is pointed to by number from the scripts: `data-fest-note="2"` on `#now` (home) and `data-fest-note="3"` on `#story` (When to go).
 
-**Colours and type.** "Himalayan morning": a warm rice-paper page (`--bg`) with a faint grain, white cards with soft warm shadows, pine-ink text (`--fg`), dzong red for buttons (`--accent`), marigold for highlights and section labels (`--eyebrow`, `--sun`), and a forest-green footer. A small five-colour prayer-flag mark sits before each section label (`--flags`). Headlines are Young Serif, text is Figtree (both from Google Fonts). Photo heroes keep white text over a dark shade, and the 3D maps are a light relief map (`assets/js/three/terrain.js`). The tokens are at the top of `assets/css/base.css`.
+**Colours and type.** "Himalayan morning": a warm rice-paper page (`--bg`), white cards with soft warm shadows, pine-ink text (`--fg`), dzong red for buttons (`--accent`), marigold for highlights and section labels (`--eyebrow`, `--sun`), and a forest-green footer. A small five-colour prayer-flag mark sits before each section label (`--flags`). Headlines are Young Serif, text is Figtree (both from Google Fonts). Photo heroes keep white text over a dark shade, and the 3D maps are a light relief map (`assets/js/three/terrain.js`). The tokens are at the top of `assets/css/base.css`.
 
 **Photos.** Each photo has a key, such as `paroAerial`, and two files in `assets/photos/`: `paroAerial-800.webp` and `paroAerial-1600.webp`. To replace one, overwrite both files and update its line in `assets/js/data/photos.js`; the photographer's name there goes into the footer credits. `og.jpg` is the picture shown when a page is shared.
 

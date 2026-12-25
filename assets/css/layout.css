@@ -53,17 +53,11 @@ body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) .nav__clo
   white-space: nowrap;
   text-decoration: none !important;
 }
-.brand__mark { width: 28px; height: 28px; flex: none; }
+/* the logo on a white tile: reads on the light nav, over photos and on the green footer */
+.brand__mark { width: 52px; height: 36px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px var(--ink-a); }
 /* Two-line wordmark: "Nature Tours" over "and Travels Paro" */
 .brand__text { display: grid; line-height: 1.05; letter-spacing: -.015em; }
 .brand__sub { margin-top: 2px; font-size: .74em; font-weight: 500; line-height: 1; letter-spacing: -.005em; opacity: .66; }
-.brand__flag { transform-box: fill-box; transform-origin: 50% 0; }
-.brand:hover .brand__flag { animation: flag-wave .9s var(--ease) calc(var(--f) * 70ms); }
-@keyframes flag-wave {
-  0%, 100% { transform: skewX(0); }
-  30% { transform: skewX(-12deg); }
-  65% { transform: skewX(8deg); }
-}
 
 .nav__links { display: flex; gap: clamp(18px, 2.4vw, 34px); margin-inline: auto; font-size: 14px; letter-spacing: 0; }
 .nav__links a { padding: 8px 0; color: inherit; font-weight: 500; opacity: .78; text-decoration: none; transition: opacity .2s; }
@@ -191,7 +185,7 @@ main > section:not(.hero):not(.cta) + section:not(.cta) { padding-top: calc(var(
   --focus: #f5c37a;
 }
 .footer {
-  padding: 40px 0 32px;
+  padding: 48px 0 32px;
   background: var(--bg);
   color: var(--fg-2);
   font-size: 14px;
@@ -201,18 +195,6 @@ main > section:not(.hero):not(.cta) + section:not(.cta) { padding-top: calc(var(
   contain-intrinsic-size: auto 640px;
 }
 .footer a { color: var(--fg); }
-/* Prayer flags along the top of the footer: drawn in CSS, moving in 3D where the
-   browser can (assets/js/three/flags.js) */
-.footer__flags {
-  position: relative;
-  height: clamp(84px, 5vw + 56px, 120px);
-  margin: -16px 0 4px;
-  background:
-    linear-gradient(#a3b8aa, #a3b8aa) 0 14px / 100% 1px no-repeat,
-    repeating-linear-gradient(90deg, #2f6ea8 0 36px, transparent 36px 46px, #f3ecdf 46px 82px, transparent 82px 92px, #c8402a 92px 128px, transparent 128px 138px, #2e8b57 138px 174px, transparent 174px 184px, #f0a63a 184px 220px, transparent 220px 230px) 5px 15px / 100% 46px no-repeat;
-}
-.footer__flags.is-ready { background: none; }
-.footer__flags-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .footnotes { display: grid; gap: 10px; margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid var(--line); list-style: none; }
 .footnotes sup { margin: 0 2px 0 0; font-size: .85em; vertical-align: baseline; }
 .footer__cols { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px 28px; padding: 8px 0 32px; }
@@ -310,6 +292,5 @@ body.has-bar .toast { bottom: 88px; }
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
   }
-  .brand:hover .brand__flag { animation: none; }
   @view-transition { navigation: none; }
 }

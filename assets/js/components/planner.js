@@ -29,8 +29,41 @@
     bangladesh: 'You can get your visa on arrival; we prepare the papers. The first 15,000 Bangladeshi visitors each year pay a daily fee of US$15.',
     maldives: 'You can get your visa on arrival; we prepare the papers and confirm the daily fee in your quote.'
   };
-  const state = { style: 'culture', nights: 7, month: -1, adults: 2, kids: 0, infants: 0, pass: '', region: '', stay: 'boutique', musts: [], journey: null };
+  // How they reach Bhutan: most fly into Paro; many from India come by road through Phuentsholing
+  const ARRIVE = { fly: 'Flying into Paro', road: 'By road from India', unsure: 'Not sure yet' };
+  const ARRIVE_NOTES = {
+    fly: 'Drukair and Bhutan Airlines fly to Paro, from Delhi, Kolkata and other cities in the region. We can help book the flights.',
+    road: 'Most people cross at Phuentsholing, coming from Bagdogra airport or New Jalpaiguri station. <a href="bhutan-by-road-from-india.html">How the road trip works</a>',
+    unsure: 'That’s fine. We’ll suggest the easiest way in from where you live.'
+  };
+  const state = { style: 'culture', nights: 7, month: -1, date: '', arrive: '', flights: false, adults: 2, kids: 0, infants: 0, pass: '', region: '', stay: 'boutique', musts: [], journey: null };
   let form, els = {};
+
+  // Dates are calendar days in the visitor's own time zone (yyyy-mm-dd from <input type="date">)
+  function parseDate(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getMonth() === +m[2] - 1 ? d : null;
+  }
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fmtDate = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  function leaving() {
+    const d = parseDate(state.date);
+    if (!d) return null;
+    d.setDate(d.getDate() + state.nights);
+    return d;
+  }
+  function whenText() {
+    const d = parseDate(state.date);
+    if (d) return `${fmtDate(d)} to ${fmtDate(leaving())}`;
+    return state.month < 0 ? 'Flexible' : AC.MONTHS[state.month].name;
+  }
+  function arriveText() {
+    if (!state.arrive) return '';
+    return ARRIVE[state.arrive] + (state.arrive === 'fly' && state.flights ? ', help with flights' : '');
+  }
 
   // Saved plans are checked field by field, so an old or edited one can't break the form
   function load() {
@@ -38,6 +71,9 @@
     if (PLANNER_STYLES.includes(s.style)) state.style = s.style;
     if (Number.isInteger(s.nights)) state.nights = clamp(s.nights, 3, 16);
     if (Number.isInteger(s.month)) state.month = clamp(s.month, -1, 11);
+    if (typeof s.date === 'string' && parseDate(s.date) && parseDate(s.date) >= today()) state.date = s.date;
+    if (ARRIVE[s.arrive]) state.arrive = s.arrive;
+    state.flights = s.flights === true;
     Object.keys(LIMITS).forEach(k => { if (Number.isInteger(s[k])) state[k] = clamp(s[k], LIMITS[k][0], LIMITS[k][1]); });
     if (PASS[s.pass]) state.pass = s.pass;
     if (REGIONS[s.region]) state.region = s.region;
@@ -133,7 +169,18 @@
     els.regionNote.textContent = REGION_NOTES[state.region] || '';
     els.nights.value = state.nights;
     els.nights.style.setProperty('--p', `${((state.nights - 3) / 13) * 100}%`);
-    els.nightsOut.textContent = state.nights;
+    els.nightsOut.textContent = days();
+    els.nightsN.textContent = state.nights;
+    els.journeySel.value = state.journey || '';
+    const hasDate = !!state.date || els.hasDate.checked;
+    els.hasDate.checked = hasDate;
+    els.dateField.hidden = !hasDate;
+    if (els.dateIn.value !== state.date) els.dateIn.value = state.date;
+    els.dateNote.textContent = state.date ? `You’d leave on ${fmtDate(leaving())}, after ${plural(state.nights, 'night')}.` : '';
+    $$('[data-arrive]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arrive === state.arrive)));
+    els.arriveNote.innerHTML = ARRIVE_NOTES[state.arrive] || '';
+    els.flightHelp.hidden = state.arrive !== 'fly';
+    els.flights.checked = state.flights;
     $$('.quick .pill', form).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.nights === state.nights)));
     $$('#month-chips .chip', form).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.month === state.month)));
     $$('#must-chips .chip', form).forEach(b => b.setAttribute('aria-pressed', String(state.musts.includes(b.dataset.must))));
@@ -158,7 +205,9 @@
     els.label.textContent = j ? `Your trip · ${days()} days` : 'Your trip';
     els.title.textContent = title();
     els.route.innerHTML = route().map((r, i) => `<span style="animation-delay:${i * 40}ms">${esc(r)}</span>`).join('<i aria-hidden="true">→</i>');
-    els.when.textContent = state.month < 0 ? 'Flexible' : AC.MONTHS[state.month].name;
+    els.when.textContent = whenText();
+    els.arrive.textContent = arriveText() || 'Not chosen yet';
+    els.arrive.classList.toggle('is-empty', !state.arrive);
     els.who.textContent = who();
     els.pass.textContent = passText() || 'Not chosen yet';
     els.pass.classList.toggle('is-empty', !state.pass);
@@ -206,7 +255,8 @@
       `Trip: ${title()} (${plural(state.nights, 'night')})`,
       `Type of trip: ${AC.STYLES[state.style].label}`,
       `Route: ${route().join(' → ')}`,
-      `When: ${state.month < 0 ? 'Flexible' : AC.MONTHS[state.month].name}`,
+      `When: ${whenText()}`,
+      ...(state.arrive ? [`Getting there: ${arriveText()}`] : []),
       `Travellers: ${who()}`,
       ...(state.pass ? [`Passports: ${passText()}`] : []),
       `Hotels: ${STAYS[state.stay]}`,
@@ -214,7 +264,7 @@
       '',
       `Name: ${v('name')}`
     ];
-    [['email', 'Email'], ['country', 'Country'], ['phone', 'Phone'], ['notes', 'Notes']].forEach(([k, label]) => {
+    [['country', 'Country'], ['email', 'Email'], ['phone', 'WhatsApp'], ['budget', 'Budget'], ['notes', 'Notes']].forEach(([k, label]) => {
       if (v(k)) lines.push(`${label}: ${v(k)}`);
     });
     return lines.join('\n');
@@ -222,7 +272,7 @@
 
   function setError(name, msg) {
     const input = form.elements[name];
-    const field = input.closest('.field');
+    const field = input.closest('.pfield');
     field.classList.toggle('has-error', !!msg);
     input.setAttribute('aria-invalid', String(!!msg));
     const err = $(`#err-${name}`);
@@ -285,13 +335,19 @@
       nights: $('#nights'), nightsOut: $('#nights-out span'), img: $('#sum-img'), label: $('.summary__head p'),
       title: $('#sum-title'), route: $('#sum-route'), when: $('#sum-when'), who: $('#sum-who'), pass: $('#sum-pass'),
       stay: $('#sum-stay'), must: $('#sum-must'), fest: $('#sum-fest'), match: $('#sum-match'),
-      region: $('#region'), regionNote: $('#region-note'),
+      region: $('#region'), regionNote: $('#region-note'), nightsN: $('#nights-n'), journeySel: $('#f-journey'),
+      hasDate: $('#f-hasdate'), dateField: $('#date-field'), dateIn: $('#f-date'), dateNote: $('#date-note'),
+      arrive: $('#sum-arrive'), arriveNote: $('#arrive-note'), flightHelp: $('#flight-help'), flights: $('#f-flights'), lenHint: $('#len-hint'),
       barTitle: $('#bar-title'), barSub: $('#bar-sub'), sendEmail: $('#send-email'), sendWa: $('#send-wa')
     };
     load();
 
     $('#month-chips').innerHTML = '<button type="button" class="chip" data-month="-1">Flexible</button>' +
       AC.MONTHS.map((m, i) => `<button type="button" class="chip chip--m" data-month="${i}" style="--c:${AC.SEASONS[m.season].color}" aria-label="${m.name}">${m.name.slice(0, 3)}</button>`).join('');
+    els.journeySel.insertAdjacentHTML('beforeend', AC.JOURNEYS.map(j => `<option value="${j.id}">${esc(j.name)}, ${j.days} days</option>`).join(''));
+    const lens = AC.JOURNEYS.map(j => j.days);
+    els.lenHint.textContent = `Our sample itineraries run from ${Math.min(...lens)} to ${Math.max(...lens)} days. Day one is the day you land.`;
+    els.dateIn.min = iso(today());
     $('#must-chips').innerHTML = Object.entries(MUSTS).map(([k, label]) => `<button type="button" class="chip chip--must" data-must="${k}">${esc(label)}</button>`).join('');
 
     form.addEventListener('change', e => {
@@ -306,12 +362,36 @@
       state.region = b.dataset.region;
       update();
     });
+    els.journeySel.addEventListener('change', () => {
+      const j = byId[els.journeySel.value];
+      if (j) setJourney(j); else state.journey = null;
+      update();
+    });
+    els.hasDate.addEventListener('change', () => {
+      if (!els.hasDate.checked) state.date = '';
+      update();
+      if (els.hasDate.checked) els.dateIn.focus();
+    });
+    els.dateIn.addEventListener('change', () => {
+      const d = parseDate(els.dateIn.value);
+      state.date = d && d >= today() ? els.dateIn.value : '';
+      if (state.date) state.month = d.getMonth();
+      update();
+    });
+    $$('[data-arrive]', form).forEach(b => b.addEventListener('click', () => {
+      state.arrive = state.arrive === b.dataset.arrive ? '' : b.dataset.arrive;
+      if (state.arrive !== 'fly') state.flights = false;
+      update();
+    }));
+    els.flights.addEventListener('change', () => { state.flights = els.flights.checked; update(); });
     els.nights.addEventListener('input', () => { state.nights = +els.nights.value; state.journey = null; update(); });
     $$('.quick .pill', form).forEach(b => b.addEventListener('click', () => { state.nights = +b.dataset.nights; state.journey = null; update(); }));
     $('#month-chips').addEventListener('click', e => {
       const b = e.target.closest('[data-month]');
       if (!b) return;
       state.month = +b.dataset.month;
+      state.date = '';
+      els.hasDate.checked = false;
       update();
     });
     $('#must-chips').addEventListener('click', e => {
@@ -334,10 +414,10 @@
       update();
     }));
     ['name', 'email'].forEach(n => form.elements[n].addEventListener('input', () => {
-      if (form.elements[n].closest('.field').classList.contains('has-error')) setError(n, '');
+      if (form.elements[n].closest('.pfield').classList.contains('has-error')) setError(n, '');
     }));
     // keep the send links' text in step with what's typed
-    ['name', 'email', 'country', 'phone', 'notes'].forEach(n => form.elements[n].addEventListener('input', debounce(setLinks, 250)));
+    ['name', 'email', 'country', 'phone', 'budget', 'notes'].forEach(n => form.elements[n].addEventListener('input', debounce(setLinks, 250)));
     [els.sendEmail, els.sendWa].forEach(a => a.addEventListener('click', onSend));
     $('#copy-trip').addEventListener('click', copyTrip);
     form.addEventListener('submit', e => { e.preventDefault(); els.sendEmail.click(); });

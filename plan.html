@@ -147,16 +147,22 @@
 <!-- ============================== PLANNER ============================== -->
 <section class="plan" id="plan" aria-labelledby="plan-title">
   <div class="wrap">
-    <header class="sec-head">
+    <header class="sec-head plan__head">
       <div>
         <h1 class="section-title" id="plan-title">Plan a trip</h1>
-        <p class="lead">Choose a few options and ask us for a price. We reply with a day-by-day itinerary and one price for the whole trip.</p>
+        <p class="lead">Tell us roughly what you have in mind. We reply with a day-by-day itinerary, the hotels named, and one price for the whole trip.</p>
+        <ul class="assure" role="list">
+          <li>Free quote, no obligation</li>
+          <li>Nothing to pay until you confirm</li>
+          <li>Licensed tour operator in Paro, no. <span data-site="licence">50000188</span></li>
+        </ul>
       </div>
+      <p class="plan__alt">Rather talk it through? <a data-site="whatsapp" href="#contact">WhatsApp us</a> or <a href="#call">book a 15-minute call</a></p>
     </header>
     <form class="planner" id="planner" novalidate>
       <div class="planner__steps">
         <fieldset class="step">
-          <legend>Kind of trip</legend>
+          <legend>What kind of trip?</legend>
           <div class="opts opts--style">
             <label class="opt"><input type="radio" name="style" value="culture">
               <span class="opt__box"><img src="assets/photos/dzongWall-800.webp" srcset="assets/photos/dzongWall-800.webp 800w, assets/photos/dzongWall-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>Sightseeing</b><span>Dzongs, temples, towns and valleys</span></span></span></label>
@@ -169,29 +175,45 @@
             <label class="opt"><input type="radio" name="style" value="mixed">
               <span class="opt__box"><img src="assets/photos/flagsWheels-800.webp" srcset="assets/photos/flagsWheels-800.webp 800w, assets/photos/flagsWheels-1600.webp 1600w" sizes="220px" alt="" loading="lazy" decoding="async"><span class="opt__txt"><b>A mix</b><span>Some sightseeing, some walking</span></span></span></label>
           </div>
+          <div class="from-trip">
+            <label for="f-journey">Or start from one of our sample itineraries</label>
+            <select id="f-journey" class="pselect"><option value="">Choose an itinerary</option></select>
+          </div>
         </fieldset>
 
         <fieldset class="step">
-          <legend>How long</legend>
+          <legend>How long?</legend>
           <div class="range">
-            <input type="range" id="nights" name="nights" min="3" max="16" step="1" value="7" aria-describedby="nights-out">
-            <output class="range__out" id="nights-out" for="nights"><span>7</span> <small>nights</small></output>
+            <input type="range" id="nights" name="nights" min="3" max="16" step="1" value="7" aria-describedby="nights-out" aria-label="Nights in Bhutan">
+            <output class="range__out" id="nights-out" for="nights"><span>8</span> <small>days · <b id="nights-n">7</b> nights</small></output>
           </div>
           <div class="quick" role="group" aria-label="Common lengths">
-            <button type="button" class="pill" data-nights="4">4 nights</button>
-            <button type="button" class="pill" data-nights="6">6 nights</button>
-            <button type="button" class="pill" data-nights="8">8 nights</button>
-            <button type="button" class="pill" data-nights="11">11 nights</button>
+            <button type="button" class="pill" data-nights="4">5 days</button>
+            <button type="button" class="pill" data-nights="6">7 days</button>
+            <button type="button" class="pill" data-nights="8">9 days</button>
+            <button type="button" class="pill" data-nights="11">12 days</button>
           </div>
+          <p class="step__note" id="len-hint"></p>
         </fieldset>
 
         <fieldset class="step">
-          <legend>When</legend>
-          <div class="chips" id="month-chips"></div>
+          <legend>When?</legend>
+          <div class="chips" id="month-chips" role="group" aria-label="Month"></div>
+          <label class="check"><input type="checkbox" id="f-hasdate"> I know my arrival date</label>
+          <div class="pfield pfield--date" id="date-field" hidden><label for="f-date">Arriving in Bhutan on</label><input id="f-date" name="date" type="date"><p class="pfield__note" id="date-note"></p></div>
+
+          <p class="sub-q" id="arrive-q">How will you get to Bhutan?</p>
+          <div class="chips" role="group" aria-labelledby="arrive-q">
+            <button type="button" class="chip" data-arrive="fly">Flying into Paro</button>
+            <button type="button" class="chip" data-arrive="road">By road from India</button>
+            <button type="button" class="chip" data-arrive="unsure">Not sure yet</button>
+          </div>
+          <p class="step__note" id="arrive-note" aria-live="polite"></p>
+          <label class="check" id="flight-help" hidden><input type="checkbox" id="f-flights"> Please help us book the flights</label>
         </fieldset>
 
         <fieldset class="step">
-          <legend>Who’s coming</legend>
+          <legend>Who’s coming?</legend>
           <div class="travellers">
             <div class="trow"><div><b>Adults</b><span>12 and over</span></div>
               <div class="stepper" data-field="adults"><button type="button" data-delta="-1" aria-label="Fewer adults">−</button><output aria-live="polite">2</output><button type="button" data-delta="1" aria-label="More adults">+</button></div></div>
@@ -203,8 +225,8 @@
         </fieldset>
 
         <fieldset class="step" id="step-pass">
-          <legend>Passports</legend>
-          <p class="step__hint">Visas and fees depend on it. A mixed group? Tell us in the notes.</p>
+          <legend>Which passports?</legend>
+          <p class="step__hint">Visas and fees depend on it. A mixed group? Say so in the notes at the end.</p>
           <div class="opts opts--pass">
             <label class="opt"><input type="radio" name="pass" value="intl"><span class="opt__box opt__box--text"><span class="opt__txt"><b>International</b><span>Most passports. We apply for your visa.</span></span></span></label>
             <label class="opt"><input type="radio" name="pass" value="regional"><span class="opt__box opt__box--text"><span class="opt__txt"><b>Regional</b><span>India, Bangladesh or the Maldives. Different entry rules and fees.</span></span></span></label>
@@ -221,7 +243,7 @@
         </fieldset>
 
         <fieldset class="step">
-          <legend>Hotels</legend>
+          <legend>What kind of hotels?</legend>
           <div class="opts opts--stay">
             <label class="opt"><input type="radio" name="stay" value="comfort"><span class="opt__box opt__box--text"><span class="opt__txt"><b>3-star</b><span>Simple, clean, often family-run</span></span></span></label>
             <label class="opt"><input type="radio" name="stay" value="boutique"><span class="opt__box opt__box--text"><span class="opt__txt"><b>4-star</b><span>More space and better food</span></span></span></label>
@@ -230,19 +252,21 @@
         </fieldset>
 
         <fieldset class="step">
-          <legend>Must-sees</legend>
-          <p class="step__hint">Anything you want to make sure we include?</p>
+          <legend>Anything you don’t want to miss?</legend>
+          <p class="step__hint">Optional. Pick as many as you like.</p>
           <div class="chips" id="must-chips"></div>
         </fieldset>
 
         <fieldset class="step step--last">
           <legend>Your details</legend>
-          <div class="fields">
-            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="field__err" id="err-name"></p></div>
-            <div class="field"><label for="f-email">Email <span class="opt-label">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"><p class="field__err" id="err-email"></p></div>
-            <div class="field"><label for="f-country">Country <span class="opt-label">(optional)</span></label><input id="f-country" name="country" autocomplete="country-name"></div>
-            <div class="field"><label for="f-phone">WhatsApp or phone <span class="opt-label">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field field--full"><label for="f-notes">Anything else <span class="opt-label">(optional)</span></label><textarea id="f-notes" name="notes" rows="4" placeholder="Dietary needs, a birthday on the trip, anything we should know"></textarea></div>
+          <p class="step__hint">We reply to the email or WhatsApp you send this from. Add the other if you’d like both.</p>
+          <div class="pfields">
+            <div class="pfield"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="pfield__err" id="err-name"></p></div>
+            <div class="pfield"><label for="f-country">Country you live in <span class="opt-label">(optional)</span></label><input id="f-country" name="country" autocomplete="country-name"></div>
+            <div class="pfield"><label for="f-email">Email <span class="opt-label">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"><p class="pfield__err" id="err-email"></p></div>
+            <div class="pfield"><label for="f-phone">WhatsApp number <span class="opt-label">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="pfield pfield--full"><label for="f-budget">Budget, if you have one <span class="opt-label">(optional)</span></label><input id="f-budget" name="budget" placeholder="Per person or for the whole group, in any currency"></div>
+            <div class="pfield pfield--full"><label for="f-notes">Anything else <span class="opt-label">(optional)</span></label><textarea id="f-notes" name="notes" rows="4" placeholder="Dietary needs, how much walking suits you, a birthday on the trip, anything we should know"></textarea></div>
           </div>
         </fieldset>
       </div>
@@ -259,15 +283,23 @@
           <div class="sum-route" id="sum-route"></div>
           <dl class="sum-list">
             <div><dt>When</dt><dd id="sum-when"></dd></div>
+            <div><dt>Getting there</dt><dd id="sum-arrive"></dd></div>
             <div><dt>Who</dt><dd id="sum-who"></dd></div>
             <div><dt>Passports</dt><dd id="sum-pass"></dd></div>
             <div><dt>Hotels</dt><dd id="sum-stay"></dd></div>
             <div><dt>Must-sees</dt><dd id="sum-must"></dd></div>
           </dl>
           <p class="sum-fest" id="sum-fest" hidden></p>
-          <div class="quote">
-            <p class="quote__big">Price on request</p>
-            <p class="quote__note">Send us this plan and we’ll reply with a day-by-day itinerary and one price: hotels, meals, guide, car, entrance fees, the visa or entry permit, and the government fees.</p>
+          <div class="incl">
+            <p class="incl__title">Price on request. It includes</p>
+            <ul class="incl__list" role="list">
+              <li>Hotels and meals</li>
+              <li>Your own licensed guide, driver and car</li>
+              <li>Entrance fees</li>
+              <li>The visa or entry permit</li>
+              <li>The government’s daily fee</li>
+            </ul>
+            <p class="incl__not">Not included: flights to and from Bhutan, and travel insurance.</p>
           </div>
           <p class="sum-match" id="sum-match"></p>
           <div class="summary__actions">

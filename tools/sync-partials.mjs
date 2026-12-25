@@ -6,7 +6,8 @@
      <!-- partial:header -->  ...  <!-- /partial:header -->
    This script replaces what is between them with partials/header.html.
    It also marks the page's own links in the header with aria-current="page",
-   and fills in the Dzongkha letters the font has to include.
+   fills in the Dzongkha letters the font has to include, and stamps the
+   CSS and JS links with a hash of each file (tools/stamp.mjs).
 
    Usage (from the project folder, Node 18 or later, nothing to install):
      node tools/sync-partials.mjs           update the pages
@@ -15,6 +16,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stamp } from './stamp.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -53,11 +55,11 @@ let changed = 0;
 for (const file of pages) {
   const src = read(file);
   const section = (src.match(/<body[^>]*\sdata-nav="([^"]+)"/) || [])[1];
-  const out = src.replace(/<!-- partial:([\w-]+) -->[\s\S]*?<!-- \/partial:\1 -->/g, (m, name) => {
+  const out = stamp(src.replace(/<!-- partial:([\w-]+) -->[\s\S]*?<!-- \/partial:\1 -->/g, (m, name) => {
     let html = partial(name).replaceAll('{{dz-glyphs}}', glyphs);
     if (name === 'header') html = markCurrent(html, file.replace(/^\.\//, ''), section);
     return `<!-- partial:${name} -->\n${html}\n<!-- /partial:${name} -->`;
-  });
+  }));
   if (out === src) continue;
   changed++;
   if (check) console.log(`out of date: ${file}`);

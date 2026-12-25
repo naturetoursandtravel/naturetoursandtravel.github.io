@@ -76,7 +76,7 @@
 .call__day strong { font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .call__day span { color: var(--fg-3); }
 .call__day[aria-pressed="true"] { border-color: var(--fg); background: var(--fg); color: var(--bg); }
-.call__day[aria-pressed="true"] span { color: rgba(249, 247, 242, .72); }
+.call__day[aria-pressed="true"] span { color: rgba(255, 255, 255, .72); }
 .call__times { display: flex; flex-wrap: wrap; gap: 8px; }
 .call__times .chip { font-variant-numeric: tabular-nums; }
 .call__times .chip.is-off { opacity: .45; }

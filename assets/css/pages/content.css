@@ -232,7 +232,7 @@
 /* ---------------------------------------------------------------------------
    Section links for long pages (sticky above 900px)
    ------------------------------------------------------------------------ */
-.toc { position: relative; z-index: 4; border-bottom: 1px solid var(--line-2); background: rgba(249, 247, 242, .88); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+.toc { position: relative; z-index: 4; border-bottom: 1px solid var(--line-2); background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
 .toc .wrap { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
 .toc .wrap::-webkit-scrollbar { display: none; }
 .toc a { flex: none; padding: 14px 0; color: var(--fg-2); font-size: 14px; text-decoration: none; border-bottom: 2px solid transparent; }

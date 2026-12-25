@@ -33,6 +33,7 @@
      node tools/build.mjs --check   only report what is out of date
    ========================================================================== */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { stamp } from './stamp.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -44,6 +45,7 @@ const read = p => readFileSync(join(root, p), 'utf8');
 const exists = p => existsSync(join(root, p));
 let stale = 0;
 function write(file, text) {
+  if (file.endsWith('.html')) text = stamp(text);
   if (exists(file) && read(file) === text) return;
   stale++;
   if (check) console.log(`out of date: ${file}`);
@@ -983,7 +985,7 @@ function headTags(file, html) {
 const allPages = readdirSync(root).filter(f => f.endsWith('.html')).sort();
 for (const file of allPages) {
   const html = read(file);
-  let out = headTags(file, html);
+  let out = stamp(headTags(file, html));
   if (!/<!-- jsonld -->/.test(out)) out = out.replace('</head>', '<!-- jsonld -->\n<!-- /jsonld -->\n</head>');
   out = out.replace(/<!-- jsonld -->[\s\S]*?<!-- \/jsonld -->/, () => jsonld(file, html));
   if (out !== html || check) write(file, out);

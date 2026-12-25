@@ -293,7 +293,7 @@
     tGeo.computeVertexNormals();
     const tUni = {
       uLight: { value: new T.Vector3(-.62, .66, .42).normalize() },
-      uBg: { value: new T.Vector3(.949, .937, .910) }, // the frame's colour (#f2efe8, map3d.css)
+      uBg: { value: new T.Vector3(.957, .965, .976) }, // the frame's colour (#f4f6f9, map3d.css)
       uFogNear: { value: 200 }, uFogFar: { value: 600 },
       uFocus: { value: new T.Vector3() }, uFocusR: { value: 0 }
     };

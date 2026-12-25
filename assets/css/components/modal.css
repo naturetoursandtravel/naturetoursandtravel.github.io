@@ -9,7 +9,7 @@
    ------------------------------------------------------------------------ */
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 40px 20px; }
 .modal[hidden] { display: none; }
-.modal__backdrop { position: absolute; inset: 0; background: rgba(28, 43, 39, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade-in .35s var(--ease) both; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(0, 34, 75, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade-in .35s var(--ease) both; }
 .modal__sheet {
   position: relative;
   width: min(900px, 100%);

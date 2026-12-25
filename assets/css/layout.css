@@ -20,7 +20,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(251, 247, 240, .84);
+  background: rgba(249, 247, 242, .84);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   transition: opacity .45s var(--ease), background-color .45s var(--ease);
@@ -28,7 +28,7 @@
 /* see-through at the top of the page; white over a photo hero */
 .top-dark .nav.is-top { border-bottom-color: transparent; }
 .top-dark .nav.is-top::before { opacity: 0; }
-body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) { color: #fff; }
+body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) { color: #fff; --brand-sub: rgba(255, 255, 255, .8); }
 body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) .nav__clock { text-shadow: 0 1px 10px rgba(0, 0, 0, .3); }
 .nav.menu-open { color: var(--fg); border-bottom-color: var(--ink-a); }
 .nav.menu-open::before { opacity: 1; background: var(--bg); }
@@ -57,7 +57,8 @@ body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) .nav__clo
 .brand__mark { width: 52px; height: 36px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px var(--ink-a); }
 /* Two-line wordmark: "Nature Tours" over "and Travels Paro" */
 .brand__text { display: grid; line-height: 1.05; letter-spacing: -.015em; }
-.brand__sub { margin-top: 2px; font-size: .74em; font-weight: 500; line-height: 1; letter-spacing: -.005em; opacity: .66; }
+/* "and Travels Paro" in the logo's green, as "and travel" is in the logo */
+.brand__sub { margin-top: 2px; font-size: .74em; font-weight: 500; line-height: 1; letter-spacing: -.005em; color: var(--brand-sub, #17603a); }
 
 .nav__links { display: flex; gap: clamp(18px, 2.4vw, 34px); margin-inline: auto; font-size: 14px; letter-spacing: 0; }
 .nav__links a { padding: 8px 0; color: inherit; font-weight: 500; opacity: .78; text-decoration: none; transition: opacity .2s; }
@@ -114,7 +115,7 @@ body:has(main > .phero--photo:first-child) .nav.is-top:not(.menu-open) .nav__clo
   text-decoration: none;
   animation: menu-in .5s var(--ease-out) calc(var(--i) * 35ms + 60ms) both;
 }
-.mobile-menu a.mobile-menu__cta { color: var(--accent); }
+.mobile-menu a.mobile-menu__cta { color: var(--accent-ink); }
 /* the second list: smaller, under a line */
 .mobile-menu .mobile-menu__more { gap: 0; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
 .mobile-menu .mobile-menu__more a { padding: 9px 0; font-family: var(--font); font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--fg-2); }
@@ -169,20 +170,24 @@ main > section:not(.hero):not(.cta) + section:not(.cta) { padding-top: calc(var(
 .cta__contact a { color: #fff; }
 
 /* ---------------------------------------------------------------------------
-   Footer: a forest-green band under the prayer flags. The notes above it
-   share its colours.
+   Footer: the logo's scene closes every page. Navy peaks with snow caps and
+   the sun behind the highest one rise from the page, and the green hills in
+   front become the footer itself.
    ------------------------------------------------------------------------ */
-.footer, .notes {
+.ridge { height: clamp(104px, 9vw + 36px, 184px); margin-bottom: -1px; pointer-events: none; }
+.ridge svg { display: block; width: 100%; height: 100%; }
+.footer {
   color-scheme: dark;
-  --fg: #f3ecdf;
-  --fg-2: #b9cbbf;
-  --fg-3: #a3b8aa;
-  --bg: #1d4337;
-  --bg-2: #24503f;
-  --line: rgba(243, 236, 223, .18);
-  --line-2: rgba(243, 236, 223, .1);
-  --link: #f5c37a;
-  --focus: #f5c37a;
+  --fg: #f4f1e8;
+  --fg-2: #b5c9bb;
+  --fg-3: #93ab9b;
+  --bg: var(--forest);
+  --bg-2: #0a4a28;
+  --line: rgba(244, 241, 232, .16);
+  --line-2: rgba(244, 241, 232, .09);
+  --link: #ffc04d;
+  --focus: #ffc04d;
+  --brand-sub: var(--fg-2);
 }
 .footer {
   padding: 48px 0 32px;
@@ -217,8 +222,8 @@ main > section:not(.hero):not(.cta) + section:not(.cta) { padding-top: calc(var(
    ------------------------------------------------------------------------ */
 .notes { padding-top: 40px; background: var(--bg); color: var(--fg-2); font-size: 12px; line-height: 1.4; letter-spacing: 0; }
 .notes a { color: var(--fg); }
-.notes .footnotes { margin-bottom: 0; }
-.notes + .footer { padding-top: 24px; }
+.notes { padding-bottom: 32px; }
+.notes .footnotes { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 
 /* ---------------------------------------------------------------------------
    Next page: a link at the end of a page's content

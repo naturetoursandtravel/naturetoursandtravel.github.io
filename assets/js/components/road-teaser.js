@@ -65,7 +65,7 @@
       }).join('');
 
       svg.innerHTML = `<defs><linearGradient id="rd-fill" x1="0" y1="0" x2="0" y2="1">` +
-        `<stop offset="0" stop-color="#d9542c" stop-opacity=".22"/><stop offset="1" stop-color="#d9542c" stop-opacity="0"/></linearGradient></defs>` +
+        `<stop offset="0" stop-color="#cf7a00" stop-opacity=".22"/><stop offset="1" stop-color="#cf7a00" stop-opacity="0"/></linearGradient></defs>` +
         `<g class="rd-grid">${grid}</g>` +
         `<path class="rd-area" d="${d} L${f(X(kmMax))},${f(base)} L${f(X(0))},${f(base)} Z"/>` +
         `<path class="rd-base" d="${d}"/><path class="rd-line" d="${d}"/>` +

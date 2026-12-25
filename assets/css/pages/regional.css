@@ -37,7 +37,7 @@
   .has-3d .rgrid__map { position: sticky; top: calc(var(--nav-h) + 24px); }
 }
 .rmap { height: clamp(380px, 34vw + 120px, 620px); }
-.rtabs { position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255, 255, 255, .85); box-shadow: 0 2px 10px -4px rgba(70, 50, 20, .3); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.rtabs { position: absolute; right: 16px; top: 16px; z-index: 3; display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255, 255, 255, .85); box-shadow: 0 2px 10px -4px rgba(0, 34, 75, .3); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .rtabs button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: 99px; background: none; color: var(--fg-2); font-size: 14px; font-weight: 500; cursor: pointer; }
 .rtabs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .rlist__h { margin: 0 0 8px; font-size: 15px; font-weight: 500; color: var(--fg-2); }

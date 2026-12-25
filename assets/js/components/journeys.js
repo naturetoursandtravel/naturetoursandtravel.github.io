@@ -34,7 +34,7 @@
             <div><dt>Level</dt><dd>${levelHTML(j)}</dd></div>
           </dl>
           <div class="jcard__actions">
-            <button type="button" class="btn btn--primary btn--sm" data-plan="${j.id}">Plan this trip</button>
+            <button type="button" class="btn btn--light btn--sm" data-plan="${j.id}">Plan this trip</button>
             <button type="button" class="link-chevron" data-open="${j.id}">Day by day</button>
           </div>
         </div>

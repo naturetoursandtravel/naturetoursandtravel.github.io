@@ -29,7 +29,7 @@
         <div class="cmp__row"><ul class="cmp__route" role="list">${j.route.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="cmp__label">Route</p></div>
         <div class="cmp__row"><ul class="cmp__list" role="list">${j.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul><p class="cmp__label">Highlights</p></div>
         <div class="cmp__row"><p class="cmp__val">${esc(j.idealFor)}</p><p class="cmp__label">Good for</p></div>
-        <div class="cmp__row cmp__row--cta"><button type="button" class="btn btn--primary btn--sm" data-plan="${j.id}">Plan this trip</button><button type="button" class="link-chevron" data-open="${j.id}">Day by day</button></div>`;
+        <div class="cmp__row cmp__row--cta"><button type="button" class="btn btn--light btn--sm" data-plan="${j.id}">Plan this trip</button><button type="button" class="link-chevron" data-open="${j.id}">Day by day</button></div>`;
     };
     const defaults = ['heart', 'traverse', 'drukpath'].filter(id => byId[id]);
     while (defaults.length < 3) defaults.push(AC.JOURNEYS[defaults.length].id);

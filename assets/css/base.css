@@ -1,10 +1,10 @@
 /* =============================================================================
    Nature Tours and Travels Paro: base
    Every page. Design tokens, base elements, type, buttons and controls, animations.
-   "Himalayan morning": a warm rice-paper page, white cards, pine-ink text, dzong red for actions, marigold for highlights and
-   a five-colour prayer-flag mark beside section labels. Headlines are set in
-   Young Serif, text in Figtree. The footer is a forest-green band (layout.css);
-   photos keep white text over a dark shade.
+   The palette comes from the logo, read top to bottom: a light sky (the page),
+   navy mountains (the ink), the marigold sun (calls to action, used sparingly)
+   and green hills (the footer, and teal for links). Headlines are set in
+   Young Serif, text in Figtree. Photos keep white text over a dark shade.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -16,31 +16,37 @@
   --font-display: "Young Serif", Georgia, "Times New Roman", serif;
   --font-dz: "Jomolhari", "Kailasa", "Microsoft Himalaya", "Noto Serif Tibetan", "Noto Sans Tibetan", serif;
 
-  --fg: #1c2b27;              /* pine ink */
-  --fg-2: #4a5753;
-  --fg-3: #616b67;
-  --bg: #fbf7f0;              /* rice paper */
+  /* the logo's four colours */
+  --navy: #00224b;            /* the mountains and the name */
+  --sun: #fea002;             /* the sun */
+  --forest: #023f1e;          /* the hills and trees */
+  --teal: #2e8977;            /* the far hill */
+
+  --fg: var(--navy);          /* ink */
+  --fg-2: #3e4f68;
+  --fg-3: #5e6b7e;            /* the faintest text allowed (5:1 on --bg) */
+  --bg: #f9f7f2;              /* morning sky, warm white */
   --bg-2: #ffffff;            /* tiles and cards on the page */
-  --bg-3: #f5efe4;            /* panels inside a tile, photo placeholders */
-  --ctrl: #ede5d6;            /* buttons and fields inside a tile */
-  --line: #dcd2c1;
-  --line-2: #ebe3d5;
-  --ink-a: rgba(28, 43, 39, .1); /* hairlines and chart grids */
+  --bg-3: #f2efe8;            /* panels inside a tile, photo placeholders */
+  --ctrl: #e9e5dc;            /* buttons and fields inside a tile */
+  --line: #dcd7cc;
+  --line-2: #ebe7df;
+  --ink-a: rgba(0, 34, 75, .1); /* hairlines and chart grids */
 
-  --accent: #b8391d;          /* the red band painted round the top of dzong walls */
-  --accent-hover: #9d2f17;
-  --accent-soft: rgba(184, 57, 29, .08);
-  --link: #a8341b;
-  --data: #d9542c;            /* chart lines, bars and dots (not for small text) */
-  --eyebrow: #96570a;         /* marigold, dark enough to read */
+  --accent: var(--sun);       /* primary buttons: sun with navy text (7.7:1) */
+  --accent-hover: #f29200;
+  --on-accent: var(--navy);
+  --accent-soft: rgba(254, 160, 2, .14);
+  --accent-ink: #9a5800;      /* marigold dark enough for text (5.3:1) */
+  --link: #0e6b55;            /* deep teal, from the far hill (6.2:1) */
+  --data: #cf7a00;            /* chart lines, routes and dots: burnt marigold (3:1, not for text) */
+  --eyebrow: var(--accent-ink);
   --focus: #2f6ea8;
-  --sun: #f0a63a;             /* marigold */
   --sky: #2f6ea8;
-  --pine: #1d4337;            /* footer band */
-  --flags: linear-gradient(90deg, #2f6ea8 0 20%, #d8cfbd 20% 40%, #c8402a 40% 60%, #2e8b57 60% 80%, #f0a63a 80%);
+  --pine: var(--forest);
 
-  --shadow-sm: 0 1px 2px rgba(70, 50, 20, .05), 0 6px 18px -8px rgba(70, 50, 20, .14);
-  --shadow: 0 2px 6px rgba(70, 50, 20, .05), 0 22px 44px -20px rgba(70, 50, 20, .26);
+  --shadow-sm: 0 1px 2px rgba(0, 34, 75, .05), 0 6px 18px -8px rgba(0, 34, 75, .12);
+  --shadow: 0 2px 6px rgba(0, 34, 75, .05), 0 22px 44px -20px rgba(0, 34, 75, .22);
 
   /* season colours, same as AC.SEASONS in data.js */
   --s-winter: #2f7fd8;
@@ -82,7 +88,7 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + 16px);
   /* top overscroll matches the page, bottom matches the green footer */
-  background: linear-gradient(#fbf7f0 50%, #1d4337 50%);
+  background: linear-gradient(#f9f7f2 50%, #023f1e 50%);
   /* Young Serif has one weight: never let the browser fake a bold one */
   font-synthesis: style;
 }
@@ -117,7 +123,7 @@ sup { font-size: .5em; line-height: 0; vertical-align: super; margin-left: .1em;
 sup a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-::selection { background: rgba(240, 166, 58, .35); }
+::selection { background: rgba(254, 160, 2, .3); }
 
 .sr-only {
   position: absolute !important;
@@ -155,16 +161,16 @@ sup a { color: inherit; }
   letter-spacing: .01em;
   color: var(--eyebrow);
 }
-/* a small string of prayer flags before each section label */
+/* a small rising sun, as in the logo, before each section label */
 .eyebrow::before {
   content: "";
   display: inline-block;
-  width: 24px;
-  height: 5px;
+  width: 14px;
+  height: 7px;
   margin-right: 10px;
-  border-radius: 1px;
-  background: var(--flags);
-  vertical-align: .2em;
+  border-radius: 7px 7px 0 0;
+  background: var(--sun);
+  vertical-align: .18em;
 }
 .section-title {
   font-size: clamp(32px, 2.4vw + 18px, 52px);
@@ -216,13 +222,13 @@ sup a { color: inherit; }
 }
 .btn:active { scale: .97; }
 .btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.btn--primary { background: var(--accent); color: #fff; font-weight: 500; box-shadow: 0 1px 2px rgba(28, 43, 39, .14); }
+.btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 34, 75, .16); }
 .btn--primary:hover { background: var(--accent-hover); }
 /* the second button beside a red one: white with a hairline */
 .btn--light { background: #fff; color: var(--fg); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
 .btn--light:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--fg-3), var(--shadow-sm); }
 .btn--ghost { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1.5px currentColor; }
-.btn--ghost:hover { background: var(--accent-soft); }
+.btn--ghost:hover { background: rgba(0, 34, 75, .05); }
 .btn--glass {
   background: rgba(255, 255, 255, .16);
   color: #fff;

@@ -29,13 +29,13 @@
 .tday__n { display: grid; gap: 3px; align-content: start; }
 .tday__n strong { font-size: 15px; font-weight: 500; }
 .tday__n span { font-size: 13px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
-.tday__n em { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: var(--data); color: #fff; font-size: 12px; font-style: normal; font-weight: 500; }
+.tday__n em { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: var(--sun); color: var(--navy); font-size: 12px; font-style: normal; font-weight: 500; }
 .tday__title { font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
 .tday__text { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--fg-2); }
 .tday__stay { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 10px; font-size: 14px; color: var(--fg-3); }
 .tday__stay span:first-child { font-weight: 600; color: var(--fg); }
 .tday.is-past { opacity: .5; }
-.tday.is-today { border-radius: 18px; border-color: transparent; background: var(--bg-2); box-shadow: inset 0 0 0 1px rgba(217, 84, 44, .45), var(--shadow-sm); }
+.tday.is-today { border-radius: 18px; border-color: transparent; background: var(--bg-2); box-shadow: inset 0 0 0 1px rgba(207, 122, 0, .45), var(--shadow-sm); }
 .tday.is-today + .tday { border-top-color: transparent; }
 @media (max-width: 599px) { .tday { grid-template-columns: minmax(0, 1fr); } .tday__n { display: flex; gap: 10px; align-items: baseline; } .tday__n em { margin-top: 0; } }
 

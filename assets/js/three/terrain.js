@@ -293,7 +293,7 @@
     tGeo.computeVertexNormals();
     const tUni = {
       uLight: { value: new T.Vector3(-.62, .66, .42).normalize() },
-      uBg: { value: new T.Vector3(.945, .925, .886) }, // the frame's colour (#f1ece2, map3d.css)
+      uBg: { value: new T.Vector3(.949, .937, .910) }, // the frame's colour (#f2efe8, map3d.css)
       uFogNear: { value: 200 }, uFogFar: { value: 600 },
       uFocus: { value: new T.Vector3() }, uFocusR: { value: 0 }
     };
@@ -301,7 +301,7 @@
     scene.add(terrain);
 
     const worldAt = (lat, lon, lift = 0) => new T.Vector3(toX(lon), heightAt(lat, lon) / 1000 * EXAG + lift, toZ(lat));
-    const DATA = colour(getComputedStyle(doc.documentElement).getPropertyValue('--data').trim() || '#d9542c');
+    const DATA = colour(getComputedStyle(doc.documentElement).getPropertyValue('--data').trim() || '#cf7a00');
 
     /* routes */
     const routes = {};

@@ -13,7 +13,7 @@
 .phero { position: relative; padding: calc(var(--nav-h) + clamp(64px, 8vw, 128px)) 0 clamp(40px, 5vw, 72px); isolation: isolate; }
 .phero--photo { display: flex; align-items: flex-end; min-height: min(88svh, 900px); padding-bottom: clamp(44px, 6vw, 88px); overflow: hidden; }
 /* over the photo everything is white: the page's ink colours are swapped here */
-.phero--photo { --fg: #fff; --fg-2: rgba(255, 255, 255, .84); --fg-3: rgba(255, 255, 255, .72); --link: #ffd9a0; --eyebrow: #ffd9a0; color: #fff; }
+.phero--photo { --fg: #fff; --fg-2: rgba(255, 255, 255, .84); --fg-3: rgba(255, 255, 255, .72); --link: #ffd27a; --eyebrow: #ffd27a; color: #fff; }
 .phero__media { position: absolute; inset: 0; z-index: -2; background: var(--bg-3); }
 .phero__media img { width: 100%; height: 100%; object-fit: cover; animation: phero-in 1.6s var(--ease-out) both; }
 @keyframes phero-in { from { opacity: 0; scale: 1.06; } }
@@ -50,7 +50,7 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.phero__meta .phero__flag { color: #ffd9a0; }
+.phero__meta .phero__flag { color: #ffd27a; }
 .phero__flag sup a { color: inherit; }
 .phero__count { margin-top: 16px; font-size: 15px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .phero__count strong { color: var(--fg); }
@@ -141,7 +141,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9c8a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a5800' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
 .ticks li strong { color: var(--fg); }
 .ticks--big li { padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
@@ -201,7 +201,7 @@
 .person__loves { font-size: 15px; line-height: 1.45; color: var(--fg-3); }
 .person__loves strong { color: var(--fg); font-weight: 600; }
 .person.todo { padding: 0; overflow: hidden; }
-.person.todo .person__photo { border-bottom: 1.5px dashed rgba(184, 57, 29, .3); background: transparent; }
+.person.todo .person__photo { border-bottom: 1.5px dashed rgba(154, 88, 0, .3); background: transparent; }
 
 .creds { display: grid; gap: 16px; }
 @media (min-width: 735px) { .creds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -232,7 +232,7 @@
 /* ---------------------------------------------------------------------------
    Section links for long pages (sticky above 900px)
    ------------------------------------------------------------------------ */
-.toc { position: relative; z-index: 4; border-bottom: 1px solid var(--line-2); background: rgba(251, 247, 240, .88); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+.toc { position: relative; z-index: 4; border-bottom: 1px solid var(--line-2); background: rgba(249, 247, 242, .88); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
 .toc .wrap { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
 .toc .wrap::-webkit-scrollbar { display: none; }
 .toc a { flex: none; padding: 14px 0; color: var(--fg-2); font-size: 14px; text-decoration: none; border-bottom: 2px solid transparent; }

@@ -134,11 +134,11 @@
 
 .rd-grid line { stroke: var(--ink-a); stroke-width: 1; }
 .rd-grid text { fill: var(--fg-3); font-size: 11px; font-weight: 500; letter-spacing: 0; }
-.rd-base { fill: none; stroke: rgba(28, 43, 39, .14); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-base { fill: none; stroke: rgba(0, 34, 75, .14); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rd-line { fill: none; stroke: var(--data); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rd-area { fill: url(#rd-fill); opacity: 0; transition: opacity 1.4s var(--ease); }
 .road__chart.is-filled .rd-area { opacity: 1; }
-.rd-car { fill: #fff; stroke: var(--data); stroke-width: 2.5; opacity: 0; filter: drop-shadow(0 2px 6px rgba(217, 84, 44, .55)); transition: opacity .35s; }
+.rd-car { fill: #fff; stroke: var(--data); stroke-width: 2.5; opacity: 0; filter: drop-shadow(0 1px 3px rgba(0, 34, 75, .22)); transition: opacity .35s; }
 .rd-car.is-on { opacity: 1; }
 
 /* stops and passes appear as the line reaches them */
@@ -150,7 +150,7 @@
 .rd-label, .rd-pass text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .rd-name { fill: var(--fg); font-size: 13px; font-weight: 500; letter-spacing: 0; }
 .rd-alt { fill: var(--fg-3); font-size: 11px; font-weight: 500; letter-spacing: 0; }
-.rd-drop { stroke: rgba(217, 84, 44, .6); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; transition: opacity .3s; }
+.rd-drop { stroke: rgba(207, 122, 0, .6); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; transition: opacity .3s; }
 .rd-pass path { stroke: var(--fg-3); stroke-width: 1; }
 .rd-pass text { fill: var(--fg-3); font-size: 11px; font-weight: 500; letter-spacing: 0; }
 
@@ -167,7 +167,7 @@
 .rstop__link:focus-visible { outline-offset: 6px; }
 .rstop__media { display: block; aspect-ratio: 4 / 5; margin-bottom: 14px; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-3); box-shadow: var(--shadow-sm); }
 .rstop__media img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--ease-out); }
-.rstop__km { font-size: 13px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.rstop__km { font-size: 13px; font-weight: 500; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 .rstop__name { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
 .rstop__name .dz { margin-left: 4px; font-size: 17px; color: var(--fg-3); }
 .rstop__meta { font-size: 14px; line-height: 1.4; color: var(--fg-2); }

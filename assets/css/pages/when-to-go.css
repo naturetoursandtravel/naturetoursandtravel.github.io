@@ -10,7 +10,7 @@
 /* ---------------------------------------------------------------------------
    The year
    ------------------------------------------------------------------------ */
-.year { --hi: #d9542c; --lo: #2f6ea8; --yg: 30px; padding: var(--sec-pad) 0 calc(var(--sec-pad) * .5); }
+.year { --hi: var(--data); --lo: #2f6ea8; --yg: 30px; padding: var(--sec-pad) 0 calc(var(--sec-pad) * .5); }
 .year__now { margin-top: 16px; font-size: 17px; }
 .year__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .no-js .year__stage { display: none; }
@@ -55,13 +55,13 @@
 .yc-grid line { stroke: var(--ink-a); stroke-width: 1; }
 .yc-grid text { fill: var(--fg-3); font-size: 10px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .yc-band { fill: url(#yc-band); }
-.yc-base { fill: none; stroke: rgba(28, 43, 39, .16); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yc-base { fill: none; stroke: rgba(0, 34, 75, .16); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .yc-hi, .yc-lo { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .yc-hi { stroke: var(--hi); }
 .yc-lo { stroke: var(--lo); }
-.yc-now { stroke: rgba(28, 43, 39, .3); stroke-width: 1; }
+.yc-now { stroke: rgba(0, 34, 75, .3); stroke-width: 1; }
 .yc-dot { stroke: var(--bg); stroke-width: 2; }
-.yc-dot--hi { fill: var(--hi); filter: drop-shadow(0 1px 4px rgba(217, 84, 44, .45)); }
+.yc-dot--hi { fill: var(--hi); filter: drop-shadow(0 1px 3px rgba(0, 34, 75, .22)); }
 .yc-dot--lo { fill: var(--lo); filter: drop-shadow(0 1px 4px rgba(47, 110, 168, .45)); }
 .yc-val {
   fill: var(--fg);
@@ -76,7 +76,7 @@
 }
 .yc-hover { opacity: 0; transition: opacity .2s; pointer-events: none; }
 .yc-hover.is-on { opacity: 1; }
-.yc-hover line { stroke: rgba(28, 43, 39, .4); stroke-width: 1; }
+.yc-hover line { stroke: rgba(0, 34, 75, .4); stroke-width: 1; }
 .yc-hit { fill: transparent; cursor: pointer; }
 
 /* the reading for one month, on hover or when a month link has focus */
@@ -90,7 +90,7 @@
   min-width: 128px;
   padding: 9px 12px 10px;
   border-radius: 14px;
-  background: rgba(28, 43, 39, .94);
+  background: rgba(0, 34, 75, .94);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 30px -10px rgba(0, 0, 0, .8);
@@ -196,7 +196,7 @@
     z-index: 3;
     margin-inline: calc(-1 * var(--gutter));
     padding: 10px var(--gutter) 2px;
-    background: rgba(251, 247, 240, .9);
+    background: rgba(249, 247, 242, .9);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
     border-bottom: 1px solid var(--ink-a);

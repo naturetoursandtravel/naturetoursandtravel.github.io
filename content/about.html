@@ -1,8 +1,8 @@
 <!--page
 {
   "title": "About us",
-  "description": "Who we are: a tour company in Paro, Bhutan. Our guides, our licence, reviews from past guests, how quickly we reply, and a 15-minute call before you decide anything.",
-  "search": "The About page of a Bhutan tour company's website: the founder's story, the guides with the languages they speak, licences and memberships, reviews from Google and Tripadvisor, office hours shown in the visitor's own time, and a picker to request a 15-minute call. Light page with a large aerial photo of the Paro valley and rounded cards.",
+  "description": "Who we are: a tour company in Paro, Bhutan. Our licence, reviews from past guests, how quickly we reply, and a 15-minute call before you decide anything.",
+  "search": "The About page of a Bhutan tour company's website: the founder's story, licences and memberships, reviews from Google and Tripadvisor, office hours shown in the visitor's own time, and a picker to request a 15-minute call. Light page with a large aerial photo of the Paro valley and rounded cards.",
   "css": ["pages/content", "components/owner"],
   "js": ["components/owner-blocks", "components/call"],
   "image": "paroAerial"
@@ -41,14 +41,6 @@
   </div>
 </section>
 
-<section class="band" data-owner-section aria-labelledby="guides-title">
-  <div class="wrap">
-    <h2 class="band__title" id="guides-title">Meet your guides</h2>
-    <p class="band__text">The people you’ll spend your days with. Every guide in Bhutan is licensed; tell us which languages you’d like yours to speak.</p>
-    <div data-owner="guides"></div>
-  </div>
-</section>
-
 <section class="band" aria-labelledby="cred-title">
   <div class="wrap">
     <h2 class="band__title" id="cred-title">Licences and memberships</h2>
@@ -57,7 +49,7 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="rev-title">
+<section class="band" data-owner-section aria-labelledby="rev-title">
   <div class="wrap">
     <h2 class="band__title" id="rev-title">What guests say</h2>
     <p class="band__text">Only real reviews, copied word for word from Google and Tripadvisor, with a link to each so you can read the rest.</p>
@@ -65,7 +57,7 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="reply-title">
+<section class="band" data-owner-section aria-labelledby="reply-title">
   <div class="wrap">
     <h2 class="sr-only" id="reply-title">When we reply</h2>
     <div data-owner="reply"></div>
@@ -75,19 +67,6 @@
 <section class="band band--tight" id="call" aria-label="Book a call">
   <div class="wrap">
     <div data-call></div>
-  </div>
-</section>
-
-<section class="band" data-owner-section aria-labelledby="vid-title">
-  <div class="wrap">
-    <h2 class="band__title" id="vid-title">Short films</h2>
-    <div data-owner="videos"></div>
-  </div>
-</section>
-
-<section class="band band--tight" data-owner-section aria-label="Photos">
-  <div class="wrap">
-    <div data-owner="photos"></div>
   </div>
 </section>
 

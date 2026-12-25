@@ -7,7 +7,8 @@
    Nothing is invented. While AC.OWNER.draft is true, a missing item shows a
    dashed "To add before launch" box saying what to add and where. Once draft
    is false, missing items are left out, and a section marked
-   data-owner-section disappears if everything in it is missing.
+   data-owner-section disappears if everything in it is missing, and so does
+   a list item whose data-owner parts are all missing.
    ========================================================================== */
 (function (NT) {
   'use strict';
@@ -252,6 +253,10 @@
     $$('[data-owner-section]').forEach(sec => {
       const parts = $$('[data-owner]', sec);
       if (parts.length && parts.every(p => p.hidden)) sec.hidden = true;
+    });
+    // a list item goes too when what it was there to show is missing (e.g. "Our guides speak:" with no languages)
+    new Set($$('li [data-owner]').map(el => el.closest('li'))).forEach(li => {
+      if ($$('[data-owner]', li).every(p => p.hidden)) li.hidden = true;
     });
     NT.measureAll();
   }

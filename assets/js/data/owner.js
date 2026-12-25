@@ -16,7 +16,7 @@ window.AC = window.AC || {};
   'use strict';
 
   AC.OWNER = {
-    draft: true,
+    draft: false,
 
     /* The web address the site will live at, e.g. 'https://www.naturetoursparo.bt'.
        Used for search engines (links in structured data, the sitemap). */
